@@ -180,18 +180,13 @@ def main():
                                    facts["hoa_monthly"] if hoa_known else a["hoa_default_monthly"])
         gap = None if p["is_new_construction"] or not p["realtor_estimate"] else round((p["realtor_estimate"] / p["price"] - 1) * 100, 1)
         return {**p, **scored, "tax_source": "actual" if use_actual else "city assumption",
-                "hoa_source": "actual" if hoa_known else "assumed", "estimate_gap_pct": gap, "checked": True}
+                "hoa_source": "actual" if hoa_known else "assumed", "estimate_gap_pct": gap}
 
     dc = cfg["detail_check"]
     final, stop_reason = check_with_real_data(prelim, shortlist_size=cfg["shortlist_size"], min_checked=dc["min"], max_checked=dc["max"],
                                               get_facts=get_facts, rescore=rescore)
     final.sort(key=lambda c: c["rent_cushion_pct"], reverse=True)
     shortlist = collapse_same_plan(final)[: cfg["shortlist_size"]]
-    # Rent is only good to ~10%, so ranks past the first few are soft. The extended list adds unchecked near-misses (estimated tax/HOA).
-    checked_ids = {c["property_id"] for c in final}
-    unchecked = [{**p, "tax_source": "city assumption", "hoa_source": "assumed", "estimate_gap_pct": None, "checked": False}
-                 for p in prelim if p["property_id"] not in checked_ids]
-    extended = collapse_same_plan(sorted(final + unchecked, key=lambda c: c["rent_cushion_pct"], reverse=True))[: cfg["extended_size"]]
 
     cols = ["property_id", "address", "city", "zip", "county", "price", "sqft", "beds", "baths", "year_built", "estimated_monthly_rent", "rent_low", "rent_high", "breakeven_price", "discount_needed_pct",
             "breakeven_rent", "rent_cushion_pct", "monthly_cash_flow", "stress_cash_flow", "cap_rate_pct", "hoa_monthly", "hoa_source",
@@ -200,7 +195,6 @@ def main():
     write_csv(run_dir / "candidates_scored.csv", final, cols)
     write_csv(run_dir / "screened_out.csv", screened_out, ["address", "city", "price", "property_type", "year_built", "excluded_reason", "url"])
     (run_dir / "shortlist.json").write_text(json.dumps(shortlist, indent=2))
-    (run_dir / "shortlist_extended.json").write_text(json.dumps(extended, indent=2))
     write_csv(run_dir / "listings_snapshot.csv", prelim, ["property_id", "address", "city", "zip", "price", "price_reduced_amount", "list_date",
                                                           "sqft", "beds", "year_built", "estimated_monthly_rent", "rent_cushion_pct", "breakeven_price", "url"])
     funnel = (f"{len(deduped)} unique listings, {len(kept)} passed screening, {len(prelim)} after collapsing identical builder homes, "

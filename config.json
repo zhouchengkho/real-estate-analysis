@@ -94,6 +94,5 @@
   "detail_check": {
     "min": 12,
     "max": 60
-  },
-  "extended_size": 40
+  }
 }

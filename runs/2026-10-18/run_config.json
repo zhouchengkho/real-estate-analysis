@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-10-18T18:58:29",
+  "run_at": "2026-10-18T19:02:39",
   "funnel": "733 unique listings, 636 passed screening, 628 after collapsing identical builder homes, 27 checked against real tax/HOA (the rest were ruled out: even with the lowest believable tax and no HOA, none could beat the #12 pick)",
   "cities": [
     "Carrollton, TX",
@@ -96,6 +96,5 @@
   "detail_check": {
     "min": 12,
     "max": 60
-  },
-  "extended_size": 40
+  }
 }

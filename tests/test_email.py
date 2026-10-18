@@ -69,17 +69,12 @@ class TestTablePage(unittest.TestCase):
     def test_wide_table_scrolls_and_has_extra_columns(self):
         out = render_table_page([HOME], "f", CFG)
         self.assertIn("overflow-x:auto", out)
-        self.assertIn("min-width:2200px", out)
-        for header in ("Built", "Tax %", "Tax source", "Real tax/HOA checked", "Price cut", "Worst case"):
+        self.assertIn("min-width:2100px", out)
+        for header in ("Built", "Tax %", "Tax source", "Price cut", "Worst case"):
             self.assertIn(f">{header}</th>", out)
         self.assertLess(out.index(">Cash flow</th>"), out.index(">Cap rate</th>"))
         self.assertLess(out.index(">Cap rate</th>"), out.index(">Worst case</th>"))
         self.assertTrue(out.startswith("<!doctype html>"))
-
-    def test_unchecked_rows_are_marked_as_estimated(self):
-        out = render_table_page([{**HOME, "checked": True}, {**HOME, "checked": False}], "f", CFG)
-        self.assertEqual(out.count(">yes<"), 1)
-        self.assertEqual(out.count(">no (estimated)<"), 1)
 
 
 class TestSendEmail(unittest.TestCase):

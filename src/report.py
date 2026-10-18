@@ -126,14 +126,14 @@ def render_table_page(shortlist, funnel, cfg, review_text=None):
     e = html.escape
     cell = "padding:10px 14px;border-bottom:1px solid #ddd;vertical-align:top;white-space:nowrap;"
     columns = ("#", "Home", "City", "Price", "Bd", "Sqft", "Built", "Est. rent", "Rent p25-p75", "Cushion", "Cash flow", "Cap rate",
-               "Worst case", "Zero cash-flow price", "vs list", "HOA", "Tax %", "Tax source", "Real tax/HOA checked", "Listed", "Price cut", "Flags")
+               "Worst case", "Zero cash-flow price", "vs list", "HOA", "Tax %", "Tax source", "Listed", "Price cut", "Flags")
     head = "".join(f'<th style="{cell}text-align:left;background:#f3f3f3;position:sticky;top:0;">{h}</th>' for h in columns)
     rows = []
     for i, c in enumerate(shortlist, 1):
         values = (i, f'<a href="{e(c["url"])}">{e(c["address"])}</a>', e(c["city"]), f'${c["price"]:,.0f}', f'{c["beds"]:.0f}', f'{c["sqft"]:,.0f}',
                   c["year_built"], f'${c["estimated_monthly_rent"]:,.0f}', f'{c["rent_low"]:,}-{c["rent_high"]:,}', f'{c["rent_cushion_pct"]:+.1f}%',
                   money(c["monthly_cash_flow"]), f'{c["cap_rate_pct"]:.1f}%', money(c["stress_cash_flow"]), f'${c["breakeven_price"]:,.0f}',
-                  f'{-c["discount_needed_pct"]:+.0f}%', f'${c["hoa_monthly"]:.0f}', f'{c["tax_rate_pct"]:.2f}', e(c["tax_source"]), "yes" if c.get("checked") else "no (estimated)",
+                  f'{-c["discount_needed_pct"]:+.0f}%', f'${c["hoa_monthly"]:.0f}', f'{c["tax_rate_pct"]:.2f}', e(c["tax_source"]),
                   f'{days_listed(c["list_date"])}d', money(c["price_reduced_amount"]) if c.get("price_reduced_amount") else "", e(flag_text(c)))
         rows.append("<tr>" + "".join(f'<td style="{cell}">{v}</td>' for v in values) + "</tr>")
     return (
@@ -141,7 +141,5 @@ def render_table_page(shortlist, funnel, cfg, review_text=None):
         f'<title>Deal screen {datetime.date.today().isoformat()}</title></head>'
         '<body style="font-family:-apple-system,Segoe UI,Arial,sans-serif;font-size:16px;color:#222;margin:16px;">'
         f'<h2>Deal screen, {datetime.date.today().isoformat()}</h2>{_legend(funnel, cfg)}'
-        '<p style="font-size:16px;max-width:700px;">This table lists the top '+str(len(shortlist))+' by cushion. Rent is only good to about 10%, so ranks past the first few are close to a tie. '
-        'Rows marked "no (estimated)" use a guessed tax rate and HOA until checked.</p>'
-        f'<div style="overflow-x:auto;"><table style="border-collapse:collapse;font-size:16px;min-width:2200px;"><tr>{head}</tr>{"".join(rows)}</table></div>'
+        f'<div style="overflow-x:auto;"><table style="border-collapse:collapse;font-size:16px;min-width:2100px;"><tr>{head}</tr>{"".join(rows)}</table></div>'
         f'{_review_html(review_text)}</body></html>')
