@@ -20,8 +20,8 @@ HOME = {
     "breakeven_price": 290000, "discount_needed_pct": 3.3, "list_date": "2026-09-01T00:00:00Z", "price_reduced_amount": 5000,
     "year_built": 2025, "hoa_monthly": 53, "tax_rate_pct": 1.85, "tax_source": "city assumption", "rent_cushion_pct": 5.8,
 }
-CFG = {"assumptions": {"down_payment_pct": 25, "interest_rate_pct": 7.5, "loan_term_years": 30, "vacancy_rate_pct": 5, "maintenance_rate_pct": 8},
-       "stress": {"management_rate_pct": 8, "vacancy_rate_pct": 7}, "funnel": "10 listings"}
+CFG = {"assumptions": {"down_payment_pct": 25, "interest_rate_pct": 7.5, "loan_term_years": 30, "vacancy_rate_pct": 5, "maintenance_rate_pct": 8, "management_fee": {"type": "flat", "value": 120}},
+       "stress": {"vacancy_rate_pct": 7}, "funnel": "10 listings"}
 
 
 class TestRenderHtml(unittest.TestCase):
@@ -61,7 +61,7 @@ class TestEmailBodyIsReadableOnAPhone(unittest.TestCase):
         self.assertNotIn("Stress", out)
         self.assertIn("Worst case", out)
         self.assertIn("25th percentile", out)
-        self.assertIn("8% property manager", out)
+        self.assertIn("$120/month management fee", out)
         self.assertIn("not a disaster", out)
 
 
@@ -69,12 +69,17 @@ class TestTablePage(unittest.TestCase):
     def test_wide_table_scrolls_and_has_extra_columns(self):
         out = render_table_page([HOME], "f", CFG)
         self.assertIn("overflow-x:auto", out)
-        self.assertIn("min-width:1900px", out)
-        for header in ("Built", "Tax %", "Tax source", "Price cut", "Worst case"):
+        self.assertIn("min-width:2200px", out)
+        for header in ("Built", "Tax %", "Tax source", "Real tax/HOA checked", "Price cut", "Worst case"):
             self.assertIn(f">{header}</th>", out)
         self.assertLess(out.index(">Cash flow</th>"), out.index(">Cap rate</th>"))
         self.assertLess(out.index(">Cap rate</th>"), out.index(">Worst case</th>"))
         self.assertTrue(out.startswith("<!doctype html>"))
+
+    def test_unchecked_rows_are_marked_as_estimated(self):
+        out = render_table_page([{**HOME, "checked": True}, {**HOME, "checked": False}], "f", CFG)
+        self.assertEqual(out.count(">yes<"), 1)
+        self.assertEqual(out.count(">no (estimated)<"), 1)
 
 
 class TestSendEmail(unittest.TestCase):

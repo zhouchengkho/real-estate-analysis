@@ -7,11 +7,26 @@ def monthly_mortgage_payment(loan_amount, annual_rate_pct, term_years):
     return loan_amount * monthly_rate * (1 + monthly_rate) ** num_payments / ((1 + monthly_rate) ** num_payments - 1)
 
 
+def management_terms(assumptions):
+    """(flat dollars per month, percent of rent) from assumptions["management_fee"] = {"type": "flat" | "percent", "value": n}."""
+    fee = assumptions["management_fee"]
+    if fee["type"] == "flat":
+        return fee["value"], 0.0
+    if fee["type"] == "percent":
+        return 0.0, fee["value"]
+    raise ValueError(f"management_fee.type must be 'flat' or 'percent', got {fee['type']!r}")
+
+
+def describe_management(assumptions):
+    flat, pct = management_terms(assumptions)
+    return f"${flat:,.0f}/month" if flat else f"{pct:g}% of rent"
+
+
 def score_candidate(candidate, *, monthly_rent, assumptions):
     """Attach cash-flow/cap-rate/cash-on-cash metrics to a parsed candidate dict.
 
     `assumptions` keys: down_payment_pct, loan_term_years, closing_cost_pct,
-    vacancy_rate_pct, maintenance_rate_pct, management_rate_pct,
+    vacancy_rate_pct, maintenance_rate_pct, management_fee,
     property_tax_rate_pct, home_insurance_rate_pct, interest_rate_pct.
     All rates are annual percentages (e.g. 20.0 means 20%) unless noted otherwise.
     """
@@ -28,7 +43,8 @@ def score_candidate(candidate, *, monthly_rent, assumptions):
     monthly_insurance = price * assumptions["home_insurance_rate_pct"] / 100 / 12
     vacancy_reserve = monthly_rent * assumptions["vacancy_rate_pct"] / 100
     maintenance_reserve = monthly_rent * assumptions["maintenance_rate_pct"] / 100
-    management_fee = monthly_rent * assumptions["management_rate_pct"] / 100
+    management_flat, management_pct = management_terms(assumptions)
+    management_fee = monthly_rent * management_pct / 100 + management_flat
 
     operating_expenses = (
         monthly_tax + monthly_insurance + hoa_monthly + vacancy_reserve + maintenance_reserve + management_fee
@@ -36,15 +52,15 @@ def score_candidate(candidate, *, monthly_rent, assumptions):
     monthly_cash_flow = monthly_rent - operating_expenses - mortgage_payment
 
     # Rent at which cash flow is exactly zero: fixed costs divided by the share of rent left after rent-based reserves.
-    rent_share = 1 - (assumptions["vacancy_rate_pct"] + assumptions["maintenance_rate_pct"] + assumptions["management_rate_pct"]) / 100
-    breakeven_rent = (monthly_tax + monthly_insurance + hoa_monthly + mortgage_payment) / rent_share
+    rent_share = 1 - (assumptions["vacancy_rate_pct"] + assumptions["maintenance_rate_pct"] + management_pct) / 100
+    breakeven_rent = (monthly_tax + monthly_insurance + hoa_monthly + management_flat + mortgage_payment) / rent_share
 
     # Cash flow is linear in price, so the price at which it hits zero has a closed form.
     cost_per_price_dollar = (
         (1 - assumptions["down_payment_pct"] / 100) * monthly_mortgage_payment(1.0, assumptions["interest_rate_pct"], assumptions["loan_term_years"])
         + (assumptions["property_tax_rate_pct"] + assumptions["home_insurance_rate_pct"]) / 100 / 12
     )
-    breakeven_price = (monthly_rent * rent_share - hoa_monthly) / cost_per_price_dollar
+    breakeven_price = (monthly_rent * rent_share - hoa_monthly - management_flat) / cost_per_price_dollar
 
     annual_noi = (monthly_rent - operating_expenses) * 12
     cap_rate_pct = annual_noi / price * 100 if price else None

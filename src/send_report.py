@@ -29,7 +29,9 @@ def build_email(run_dir):
     top = shortlist[0]
     subject = f"Deal screen {run_dir.name}: top pick {top['address']}, {top['city']} (${top['price']:,.0f}, {'+' if top['monthly_cash_flow'] >= 0 else ''}{money(top['monthly_cash_flow'])}/mo)"
     text = report.read_text() + (f"\n\n## Review notes\n{review_text}" if review_text else "")
-    attachment = ("deal-screen-table.html", render_table_page(shortlist, cfg["funnel"], cfg, review_text).encode(), "html")
+    extended_path = run_dir / "shortlist_extended.json"
+    extended = json.loads(extended_path.read_text()) if extended_path.exists() else shortlist
+    attachment = ("deal-screen-table.html", render_table_page(extended, cfg["funnel"], cfg, review_text).encode(), "html")
     return subject, text, render_html(shortlist, cfg["funnel"], cfg, review_text), [attachment], review_text is not None
 
 

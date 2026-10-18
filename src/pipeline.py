@@ -15,11 +15,19 @@ from src.candidates import collapse_clones, collapse_same_plan, extract_detail_f
 from src.env import load_env
 from src.financials import score_candidate
 from src.realtor_client import get_details, search_listings
-from src.report import write_report
+from src.report import flag_text, write_report
 from src.rent_model import RentModel, usable_comps
 from src.request_budget import BudgetExceeded, RequestBudget
+from src.selection import check_with_real_data
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+
+STOP_TEXT = {
+    "bound": "the rest were ruled out: even with the lowest believable tax and no HOA, none could beat the #12 pick",
+    "cap": "WARNING: stopped at the call cap, so an unchecked listing might rank higher",
+    "exhausted": "every candidate was checked",
+}
 
 
 def build_arg_parser():
@@ -97,12 +105,12 @@ def fetch_rent_comps(caller, api_key, cfg):
 
 
 def score_with_stress(listing, rents, cfg, tax_rate_pct, hoa_monthly):
-    """`rents` is the model's (median, p25, p75). Stress = 25th-percentile rent plus higher vacancy and management."""
+    """`rents` is the model's (median, p25, p75). Worst case = 25th-percentile rent plus higher vacancy."""
     a = {**cfg["assumptions"], "property_tax_rate_pct": tax_rate_pct}
     rent, rent_low, rent_high = rents
     scored = score_candidate({**listing, "hoa_monthly": hoa_monthly}, monthly_rent=rent, assumptions=a)
     s = cfg["stress"]
-    stress_assumptions = {**a, "management_rate_pct": s["management_rate_pct"], "vacancy_rate_pct": s["vacancy_rate_pct"]}
+    stress_assumptions = {**a, "vacancy_rate_pct": s["vacancy_rate_pct"]}
     stress = score_candidate({**listing, "hoa_monthly": hoa_monthly}, monthly_rent=rent_low, assumptions=stress_assumptions)
     return {**scored, "stress_cash_flow": stress["monthly_cash_flow"], "hoa_monthly": hoa_monthly, "tax_rate_pct": tax_rate_pct,
             "rent_low": round(rent_low), "rent_high": round(rent_high)}
@@ -146,30 +154,44 @@ def main():
         )
         (screened_out if reason else kept).append({**listing, "excluded_reason": reason})
 
-    # Preliminary pass: guessed per-city tax and default HOA, to decide who is worth a detail call.
+    # Preliminary pass: guessed per-city tax and default HOA. Each listing also gets a best-case cushion (lowest tax we would
+    # believe, no HOA), which bounds how much real data could help it and decides who gets checked.
+    rules = cfg["tax_actual_rules"]
     model = RentModel(pooled_comps)
     prelim = []
     for listing in kept:
+        rents = model.predict_listing(listing)
         city_tax = a["property_tax_rate_pct_by_city"].get(listing["city"], a["property_tax_rate_pct"])
-        prelim.append({**listing, **score_with_stress(listing, model.predict_listing(listing), cfg, city_tax, a["hoa_default_monthly"]),
-                       "rent_method": f"regression(n={model.n})"})
+        best_tax = min(city_tax, rules["min_credible_rate_pct"]) if listing["year_built"] <= rules["max_year_built"] else city_tax
+        best_case = score_with_stress(listing, rents, cfg, best_tax, 0)["rent_cushion_pct"]
+        prelim.append({**listing, **score_with_stress(listing, rents, cfg, city_tax, a["hoa_default_monthly"]),
+                       "rent_method": f"regression(n={model.n})", "best_case_cushion": best_case})
     prelim = collapse_clones(prelim)
     prelim.sort(key=lambda c: c["rent_cushion_pct"], reverse=True)
 
-    # Detail pass: real tax rate and HOA for the best preliminary candidates only.
-    rules, final = cfg["tax_actual_rules"], []
-    for p in prelim[: cfg["detail_pool_size"]]:
-        facts = extract_detail_facts(caller.call("details", f"details_{p['property_id']}", get_details, api_key, p["property_id"]))
+    def get_facts(p):
+        return extract_detail_facts(caller.call("details", f"details_{p['property_id']}", get_details, api_key, p["property_id"]))
+
+    def rescore(p, facts):
         city_tax = a["property_tax_rate_pct_by_city"].get(p["city"], a["property_tax_rate_pct"])
         use_actual = bool(facts["tax_rate_pct"]) and facts["tax_rate_pct"] >= rules["min_credible_rate_pct"] and p["year_built"] <= rules["max_year_built"]
         hoa_known = facts["hoa_monthly"] is not None
         scored = score_with_stress(p, (p["estimated_monthly_rent"], p["rent_low"], p["rent_high"]), cfg, facts["tax_rate_pct"] if use_actual else city_tax,
                                    facts["hoa_monthly"] if hoa_known else a["hoa_default_monthly"])
         gap = None if p["is_new_construction"] or not p["realtor_estimate"] else round((p["realtor_estimate"] / p["price"] - 1) * 100, 1)
-        final.append({**p, **scored, "tax_source": "actual" if use_actual else "city assumption",
-                      "hoa_source": "actual" if hoa_known else "assumed", "estimate_gap_pct": gap})
+        return {**p, **scored, "tax_source": "actual" if use_actual else "city assumption",
+                "hoa_source": "actual" if hoa_known else "assumed", "estimate_gap_pct": gap, "checked": True}
+
+    dc = cfg["detail_check"]
+    final, stop_reason = check_with_real_data(prelim, shortlist_size=cfg["shortlist_size"], min_checked=dc["min"], max_checked=dc["max"],
+                                              get_facts=get_facts, rescore=rescore)
     final.sort(key=lambda c: c["rent_cushion_pct"], reverse=True)
     shortlist = collapse_same_plan(final)[: cfg["shortlist_size"]]
+    # Rent is only good to ~10%, so ranks past the first few are soft. The extended list adds unchecked near-misses (estimated tax/HOA).
+    checked_ids = {c["property_id"] for c in final}
+    unchecked = [{**p, "tax_source": "city assumption", "hoa_source": "assumed", "estimate_gap_pct": None, "checked": False}
+                 for p in prelim if p["property_id"] not in checked_ids]
+    extended = collapse_same_plan(sorted(final + unchecked, key=lambda c: c["rent_cushion_pct"], reverse=True))[: cfg["extended_size"]]
 
     cols = ["property_id", "address", "city", "zip", "county", "price", "sqft", "beds", "baths", "year_built", "estimated_monthly_rent", "rent_low", "rent_high", "breakeven_price", "discount_needed_pct",
             "breakeven_rent", "rent_cushion_pct", "monthly_cash_flow", "stress_cash_flow", "cap_rate_pct", "hoa_monthly", "hoa_source",
@@ -178,10 +200,11 @@ def main():
     write_csv(run_dir / "candidates_scored.csv", final, cols)
     write_csv(run_dir / "screened_out.csv", screened_out, ["address", "city", "price", "property_type", "year_built", "excluded_reason", "url"])
     (run_dir / "shortlist.json").write_text(json.dumps(shortlist, indent=2))
+    (run_dir / "shortlist_extended.json").write_text(json.dumps(extended, indent=2))
     write_csv(run_dir / "listings_snapshot.csv", prelim, ["property_id", "address", "city", "zip", "price", "price_reduced_amount", "list_date",
                                                           "sqft", "beds", "year_built", "estimated_monthly_rent", "rent_cushion_pct", "breakeven_price", "url"])
     funnel = (f"{len(deduped)} unique listings, {len(kept)} passed screening, {len(prelim)} after collapsing identical builder homes, "
-              f"top {len(final)} checked against real tax/HOA")
+              f"{len(final)} checked against real tax/HOA ({STOP_TEXT[stop_reason]})")
     (run_dir / "run_config.json").write_text(json.dumps({"run_at": datetime.datetime.now().isoformat(timespec="seconds"), "funnel": funnel, **cfg}, indent=2))
     write_report(run_dir / "report.md", shortlist, funnel, cfg)
 

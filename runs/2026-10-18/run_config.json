@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-10-18T18:49:22",
-  "funnel": "733 unique listings, 636 passed screening, 628 after collapsing identical builder homes, top 25 checked against real tax/HOA",
+  "run_at": "2026-10-18T18:58:29",
+  "funnel": "733 unique listings, 636 passed screening, 628 after collapsing identical builder homes, 27 checked against real tax/HOA (the rest were ruled out: even with the lowest believable tax and no HOA, none could beat the #12 pick)",
   "cities": [
     "Carrollton, TX",
     "Richardson, TX",
@@ -50,7 +50,6 @@
     "closing_cost_pct": 3.0,
     "vacancy_rate_pct": 5.0,
     "maintenance_rate_pct": 8.0,
-    "management_rate_pct": 0.0,
     "property_tax_rate_pct": 2.1,
     "home_insurance_rate_pct": 0.9,
     "property_tax_rate_pct_by_city": {
@@ -64,7 +63,11 @@
       "Celina": 2.05,
       "Melissa": 1.95
     },
-    "hoa_default_monthly": 50
+    "hoa_default_monthly": 50,
+    "management_fee": {
+      "type": "flat",
+      "value": 120
+    }
   },
   "rent": {
     "property_types": "House,Townhome",
@@ -78,18 +81,21 @@
     "max_days_on_market": 90
   },
   "shortlist_size": 12,
-  "detail_pool_size": 25,
   "tax_actual_rules": {
     "min_credible_rate_pct": 1.5,
     "max_year_built": 2023
   },
   "stress": {
-    "management_rate_pct": 8.0,
     "vacancy_rate_pct": 7.0
   },
   "cache_ttl_days": {
     "sale": 1,
     "rent": 30,
     "details": 180
-  }
+  },
+  "detail_check": {
+    "min": 12,
+    "max": 60
+  },
+  "extended_size": 40
 }

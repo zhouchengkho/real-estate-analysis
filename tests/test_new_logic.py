@@ -9,7 +9,7 @@ from src.financials import score_candidate
 
 ASSUMPTIONS = {
     "down_payment_pct": 20.0, "loan_term_years": 30, "closing_cost_pct": 3.0, "vacancy_rate_pct": 5.0,
-    "maintenance_rate_pct": 5.0, "management_rate_pct": 0.0, "property_tax_rate_pct": 1.2,
+    "maintenance_rate_pct": 5.0, "management_fee": {"type": "flat", "value": 0}, "property_tax_rate_pct": 1.2,
     "home_insurance_rate_pct": 0.8, "interest_rate_pct": 6.0,
 }
 
@@ -118,3 +118,52 @@ class TestDiffRuns(unittest.TestCase):
         self.assertEqual([r["price"] for r in added], ["350000"])
         self.assertEqual([r["price"] for r in removed], ["250000"])
         self.assertEqual(len(repriced), 1)
+
+
+class TestFlatManagementFee(unittest.TestCase):
+    def test_flat_fee_lowers_cash_flow_by_exactly_the_fee(self):
+        candidate = {"price": 300_000.0, "hoa_monthly": 0}
+        without = score_candidate(candidate, monthly_rent=2800.0, assumptions=ASSUMPTIONS)
+        with_fee = score_candidate(candidate, monthly_rent=2800.0, assumptions={**ASSUMPTIONS, "management_fee": {"type": "flat", "value": 120}})
+        self.assertAlmostEqual(without["monthly_cash_flow"] - with_fee["monthly_cash_flow"], 120, places=1)
+
+    def test_breakevens_account_for_the_flat_fee(self):
+        candidate = {"price": 300_000.0, "hoa_monthly": 0}
+        a = {**ASSUMPTIONS, "management_fee": {"type": "flat", "value": 120}}
+        base = score_candidate(candidate, monthly_rent=2800.0, assumptions=a)
+        at_rent = score_candidate(candidate, monthly_rent=base["breakeven_rent"], assumptions=a)
+        at_price = score_candidate({**candidate, "price": float(base["breakeven_price"])}, monthly_rent=2800.0, assumptions=a)
+        self.assertAlmostEqual(at_rent["monthly_cash_flow"], 0, delta=0.5)
+        self.assertAlmostEqual(at_price["monthly_cash_flow"], 0, delta=1.0)
+
+
+class TestManagementFeeSetting(unittest.TestCase):
+    def test_percent_fee_scales_with_rent_and_flat_fee_does_not(self):
+        candidate = {"price": 300_000.0}
+        pct = {**ASSUMPTIONS, "management_fee": {"type": "percent", "value": 10}}
+        flat = {**ASSUMPTIONS, "management_fee": {"type": "flat", "value": 250}}
+        zero = {**ASSUMPTIONS, "management_fee": {"type": "flat", "value": 0}}
+        def cut(a, rent):
+            return score_candidate(candidate, monthly_rent=rent, assumptions=zero)["monthly_cash_flow"] - score_candidate(candidate, monthly_rent=rent, assumptions=a)["monthly_cash_flow"]
+        self.assertAlmostEqual(cut(pct, 2000.0), 200.0, places=1)
+        self.assertAlmostEqual(cut(pct, 3000.0), 300.0, places=1)
+        self.assertAlmostEqual(cut(flat, 2000.0), 250.0, places=1)
+        self.assertAlmostEqual(cut(flat, 3000.0), 250.0, places=1)
+
+    def test_breakevens_are_exact_for_a_percent_fee_too(self):
+        a = {**ASSUMPTIONS, "management_fee": {"type": "percent", "value": 8}}
+        base = score_candidate({"price": 300_000.0, "hoa_monthly": 40}, monthly_rent=2800.0, assumptions=a)
+        at_rent = score_candidate({"price": 300_000.0, "hoa_monthly": 40}, monthly_rent=base["breakeven_rent"], assumptions=a)
+        at_price = score_candidate({"price": float(base["breakeven_price"]), "hoa_monthly": 40}, monthly_rent=2800.0, assumptions=a)
+        self.assertAlmostEqual(at_rent["monthly_cash_flow"], 0, delta=0.5)
+        self.assertAlmostEqual(at_price["monthly_cash_flow"], 0, delta=1.0)
+
+    def test_unknown_fee_type_is_rejected_loudly(self):
+        from src.financials import management_terms
+        with self.assertRaises(ValueError):
+            management_terms({"management_fee": {"type": "weekly", "value": 5}})
+
+    def test_description_reads_naturally_for_both_types(self):
+        from src.financials import describe_management
+        self.assertEqual(describe_management({"management_fee": {"type": "flat", "value": 120}}), "$120/month")
+        self.assertEqual(describe_management({"management_fee": {"type": "percent", "value": 8}}), "8% of rent")

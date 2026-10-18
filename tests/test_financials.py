@@ -31,7 +31,7 @@ class TestScoreCandidate(unittest.TestCase):
             "closing_cost_pct": 3.0,
             "vacancy_rate_pct": 5.0,
             "maintenance_rate_pct": 5.0,
-            "management_rate_pct": 0.0,
+            "management_fee": {"type": "flat", "value": 0},
             "property_tax_rate_pct": 1.2,
             "home_insurance_rate_pct": 0.8,
             "interest_rate_pct": 6.0,

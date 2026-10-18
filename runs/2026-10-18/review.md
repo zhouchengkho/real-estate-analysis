@@ -1,8 +1,8 @@
-Bottom line: nothing here is a clear cash-flow win. Only the top three are positive in the base case, and all twelve go negative in the worst case (25th-percentile rent, 8% management, 7% vacancy). Treat the list as "where to negotiate", not "where to buy". Rent has about 10% typical error, so ranks 2-12 are not meaningfully different.
+Bottom line: nothing here is a clear cash-flow win. Only the top pick (3914 Sandstone, +$41/month) is positive in the base case, and all twelve go negative in the worst case (25th-percentile rent, 7% vacancy). Every case includes your $120/month management fee. Treat the list as "where to negotiate", not "where to buy". Rent has about 10% typical error, so ranks 2-12 are not meaningfully different.
 
 Best candidates (resales with real data, and room to negotiate)
-- 3914 Sandstone Dr, McKinney: built 2025, corner lot, transferable builder warranty. Listed 45 days with a $6,000 cut. HOA $53 is actual; tax is still a city assumption because it is a new build. Cash flow reaches zero at about $380k, so list is already below that.
-- 5611 Coventry Dr, Prosper: "Motivated Seller", listed 114 days, $5,000 cut. Cleanest data on the list (actual HOA and tax). Cash flow is only about +$105, so little cushion.
+- 3914 Sandstone Dr, McKinney: built 2025, corner lot, transferable builder warranty. Listed 45 days with a $6,000 cut. HOA $53 is actual; tax is still a city assumption because it is a new build. Cash flow reaches zero at about $364k, so the $359k list price is only just under break-even.
+- 5611 Coventry Dr, Prosper: "Motivated Seller", listed 114 days, $5,000 cut. Cleanest data on the list (actual HOA and tax). Cash flow is about -$15, essentially break-even.
 - 5501 Peregrine Ln, Prosper: listed 143 days, $10,000 cut, bedroom with ensuite on each level (suits a multi-generational tenant). Actual HOA and tax.
 - 4713 Whitehill Trl and 3812 Copperwood Dr, McKinney: 2023 builds, listed 5 months and 3 months with cuts of $7,500 and $9,900. Actual HOA and tax; a bit below the top three on cushion.
 
