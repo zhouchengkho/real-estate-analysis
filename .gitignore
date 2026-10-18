@@ -6,3 +6,4 @@ venv/
 .request_budget.json
 cache/
 runs/*/raw/
+runs/*/email.html

@@ -29,6 +29,14 @@ Read `shortlist.json`. For each listing check the description for what numbers c
 - Leverage: days listed (`list_date`), price reductions, "motivated seller".
 Then report the top picks, state plainly if nothing cash-flows (at 25% down / 7.5% almost nothing does), list what is unverified, and give the cost in credits that you spent.
 
+## Email the result (when the user asks, or after a scheduled run)
+Order matters: run the pipeline, write `review.md`, then send, so the email carries your review. A `review.md` older than `report.md` is left out automatically.
+```bash
+python3 -I src/send_report.py --dry-run     # writes runs/<date>/email.html, sends nothing
+python3 -I src/send_report.py               # sends the most recent run to EMAIL_TO
+```
+Needs `EMAIL_TO` plus either `RESEND_API_KEY` (easiest; the default `onboarding@resend.dev` sender can only email the address the Resend account was created with) or `SMTP_HOST`/`SMTP_USER`/`SMTP_PASSWORD` in `.env`. Never print or commit these. Sending is outbound mail, so only do it when the user has asked for it.
+
 ## Hard rules and known pitfalls
 - Do NOT scrape Redfin or Zillow, use browser automation on them, or try to get past their CAPTCHA/WAF. All data comes through RealtyAPI. This was decided deliberately.
 - Use `realtor.realtyapi.io` (src/realtor_client.py). The `redfin.realtyapi.io` rental search returns no prices and is useless for rent; Redfin sale search works but lacks descriptions.

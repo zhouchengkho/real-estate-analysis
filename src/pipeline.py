@@ -15,6 +15,7 @@ from src.candidates import collapse_clones, collapse_same_plan, extract_detail_f
 from src.env import load_env
 from src.financials import score_candidate
 from src.realtor_client import get_details, search_listings
+from src.report import write_report
 from src.rent_model import RentModel, usable_comps
 from src.request_budget import BudgetExceeded, RequestBudget
 
@@ -107,62 +108,6 @@ def score_with_stress(listing, rents, cfg, tax_rate_pct, hoa_monthly):
             "rent_low": round(rent_low), "rent_high": round(rent_high)}
 
 
-def days_listed(list_date):
-    return (datetime.date.today() - datetime.date.fromisoformat(list_date[:10])).days if list_date else None
-
-
-def flag_text(c):
-    flags = []
-    if c.get("is_new_construction"):
-        flags.append("new build")
-    if c.get("clone_count", 1) > 1:
-        flags.append(f"{c['clone_count']} identical")
-    if c.get("hoa_source") == "assumed":
-        flags.append("HOA assumed")
-    if c.get("mud_pid_mentioned"):
-        flags.append("MUD/PID?")
-    if c.get("tenant_occupied"):
-        flags.append("tenant?")
-    if c.get("same_plan_count", 1) > 1:
-        flags.append(f"{c['same_plan_count']} same plan")
-    if c.get("has_specials") or c.get("incentives_mentioned"):
-        flags.append("incentives")
-    return ", ".join(flags)
-
-
-def cut_text(c):
-    cut = c.get("price_reduced_amount")
-    return f", cut ${cut:,.0f}" if cut else ""
-
-
-def money(x):
-    return f"{'-' if x < 0 else ''}${abs(x):,.0f}"
-
-
-def write_report(path, shortlist, funnel, cfg):
-    a, s = cfg["assumptions"], cfg["stress"]
-    lines = [
-        f"# Deal screen, {datetime.date.today().isoformat()}", "",
-        f"Corridor: {', '.join(c.split(',')[0] for c in cfg['cities'])}. Houses at or under ${cfg['filters']['max_price']:,}, built {cfg['filters']['min_year_built']} or later.", "",
-        f"Funnel: {funnel}", "",
-        f"Base case: {a['down_payment_pct']:.0f}% down, {a['interest_rate_pct']}% / {a['loan_term_years']}yr, {a['closing_cost_pct']}% closing, vacancy {a['vacancy_rate_pct']}%, "
-        f"maintenance {a['maintenance_rate_pct']}%, self-managed, insurance {a['home_insurance_rate_pct']}% of price. "
-        f"Stress case: the rent model's 25th-percentile rent, management {s['management_rate_pct']}%, vacancy {s['vacancy_rate_pct']}%.", "",
-        "Ranked by rent cushion (estimated rent vs the rent needed to break even), which does not favour expensive houses the way raw dollars of cash flow do. "
-        "Rent comes from a regression on asking-rent comps (about 10% typical error), so ranks close together are not meaningfully different. "
-        "'Price where cash flow = 0' is the most you could pay and still break even in the base case; a negative percentage is the discount from list you would need.", "",
-        "| # | Address | City | Price | Sqft | Bd | Rent (p25-p75) | Cushion | Cash flow | Stress | Price where cash flow = 0 (vs list) | HOA | Tax % | Listed | Flags | Link |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
-    ]
-    for i, c in enumerate(shortlist, 1):
-        lines.append(
-            f"| {i} | {c['address']} | {c['city']} | ${c['price']:,.0f} | {c['sqft']:,.0f} | {c['beds']:.0f} | "
-            f"${c['estimated_monthly_rent']:,.0f} ({c['rent_low']:,}-{c['rent_high']:,}) | {c['rent_cushion_pct']:+.1f}% | {money(c['monthly_cash_flow'])} | {money(c['stress_cash_flow'])} | "
-            f"${c['breakeven_price']:,.0f} ({-c['discount_needed_pct']:+.0f}%) | ${c['hoa_monthly']:.0f} | {c['tax_rate_pct']:.2f} ({c['tax_source']}) | "
-            f"{days_listed(c['list_date'])}d{cut_text(c)} | {flag_text(c)} | [listing]({c['url']}) |")
-    path.write_text("\n".join(lines) + "\n")
-
-
 def write_csv(path, rows, fields):
     with path.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
@@ -233,11 +178,11 @@ def main():
     write_csv(run_dir / "candidates_scored.csv", final, cols)
     write_csv(run_dir / "screened_out.csv", screened_out, ["address", "city", "price", "property_type", "year_built", "excluded_reason", "url"])
     (run_dir / "shortlist.json").write_text(json.dumps(shortlist, indent=2))
-    (run_dir / "run_config.json").write_text(json.dumps({"run_at": datetime.datetime.now().isoformat(timespec="seconds"), **cfg}, indent=2))
     write_csv(run_dir / "listings_snapshot.csv", prelim, ["property_id", "address", "city", "zip", "price", "price_reduced_amount", "list_date",
                                                           "sqft", "beds", "year_built", "estimated_monthly_rent", "rent_cushion_pct", "breakeven_price", "url"])
     funnel = (f"{len(deduped)} unique listings, {len(kept)} passed screening, {len(prelim)} after collapsing identical builder homes, "
               f"top {len(final)} checked against real tax/HOA")
+    (run_dir / "run_config.json").write_text(json.dumps({"run_at": datetime.datetime.now().isoformat(timespec="seconds"), "funnel": funnel, **cfg}, indent=2))
     write_report(run_dir / "report.md", shortlist, funnel, cfg)
 
     print(f"\n{funnel}")
