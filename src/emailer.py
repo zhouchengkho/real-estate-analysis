@@ -1,3 +1,4 @@
+import base64
 import os
 import smtplib
 from email.message import EmailMessage
@@ -9,8 +10,11 @@ class EmailConfigError(Exception):
     pass
 
 
-def send_email(subject, text, html_body, env=None, to=None):
-    """Send via Resend if RESEND_API_KEY is set, else via SMTP if SMTP_HOST is set. Recipient: `to` or EMAIL_TO."""
+def send_email(subject, text, html_body, env=None, to=None, attachments=()):
+    """Send via Resend if RESEND_API_KEY is set, else via SMTP if SMTP_HOST is set. Recipient: `to` or EMAIL_TO.
+
+    `attachments` is a sequence of (filename, bytes, mime_subtype), e.g. ("table.html", b"...", "html").
+    """
     env = os.environ if env is None else env
     recipient = to or env.get("EMAIL_TO")
     if not recipient:
@@ -20,7 +24,8 @@ def send_email(subject, text, html_body, env=None, to=None):
         resp = requests.post(
             "https://api.resend.com/emails",
             headers={"Authorization": f"Bearer {env['RESEND_API_KEY']}"},
-            json={"from": sender, "to": [recipient], "subject": subject, "text": text, "html": html_body},
+            json={"from": sender, "to": [recipient], "subject": subject, "text": text, "html": html_body,
+                  "attachments": [{"filename": n, "content": base64.b64encode(b).decode()} for n, b, _ in attachments]},
             timeout=30,
         )
         if resp.status_code >= 300:
@@ -32,6 +37,8 @@ def send_email(subject, text, html_body, env=None, to=None):
         msg["Subject"], msg["From"], msg["To"] = subject, env.get("EMAIL_FROM", user), recipient
         msg.set_content(text)
         msg.add_alternative(html_body, subtype="html")
+        for name, data, subtype in attachments:
+            msg.add_attachment(data, maintype="text", subtype=subtype, filename=name)
         port = int(env.get("SMTP_PORT", 587))
         if port == 465:
             server = smtplib.SMTP_SSL(env["SMTP_HOST"], port, timeout=30)

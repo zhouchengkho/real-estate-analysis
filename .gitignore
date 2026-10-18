@@ -8,3 +8,4 @@ venv/
 cache/
 runs/*/raw/
 runs/*/email.html
+runs/*/email_table.html

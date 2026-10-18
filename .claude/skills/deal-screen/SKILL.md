@@ -19,7 +19,7 @@ python3 -I src/pipeline.py                    # filters, cities, assumptions all
 ```
 Outputs in `runs/<date>/`: `report.md` (table), `shortlist.json` (includes full descriptions), `candidates_scored.csv` (detail-pass rows), `screened_out.csv` (why each listing was dropped), `run_config.json`.
 
-Rent comes from a regression (`RentModel`: log size, beds, build year, ZIP; ~10% leave-one-out error) fit on the fetched rent comps, which also gives a 25th-75th percentile band. `Stress` uses the 25th-percentile rent plus 8% management and 7% vacancy. Ranking is by rent cushion (estimated rent vs the rent needed to break even), not dollars of cash flow, because dollars just favour the cheapest house. A pick that is only positive in the base case is marginal. The report also shows the price at which cash flow is zero, which is the negotiation target. Rent has about 10% typical error, so neighbouring ranks are not meaningfully different.
+Rent comes from a regression (`RentModel`: log size, beds, build year, ZIP; ~10% leave-one-out error) fit on the fetched rent comps, which also gives a 25th-75th percentile band. The report's `Worst case` column (internally `stress_cash_flow`) uses the 25th-percentile rent plus 8% management and 7% vacancy; it is a pessimistic case, not a repair cost. Ranking is by rent cushion (estimated rent vs the rent needed to break even), not dollars of cash flow, because dollars just favour the cheapest house. A pick that is only positive in the base case is marginal. The report also shows the price at which cash flow is zero, which is the negotiation target. Rent has about 10% typical error, so neighbouring ranks are not meaningfully different.
 
 ## Agent review (required, not optional)
 Read `shortlist.json`. For each listing check the description for what numbers cannot show, and write findings to `runs/<date>/review.md`:
@@ -30,9 +30,9 @@ Read `shortlist.json`. For each listing check the description for what numbers c
 Then report the top picks, state plainly if nothing cash-flows (at 25% down / 7.5% almost nothing does), list what is unverified, and give the cost in credits that you spent.
 
 ## Email the result (when the user asks, or after a scheduled run)
-Order matters: run the pipeline, write `review.md`, then send, so the email carries your review. A `review.md` older than `report.md` is left out automatically.
+The email body is one large card per home (a wide table gets shrunk to unreadable on Gmail's phone app); the full wide table is attached as `deal-screen-table.html` to open in a browser. Order matters: run the pipeline, write `review.md`, then send, so the email carries your review. A `review.md` older than `report.md` is left out automatically.
 ```bash
-python3 -I src/send_report.py --dry-run     # writes runs/<date>/email.html, sends nothing
+python3 -I src/send_report.py --dry-run     # writes runs/<date>/email.html and email_table.html, sends nothing
 python3 -I src/send_report.py               # sends the most recent run to EMAIL_TO
 ```
 Needs `EMAIL_TO` plus either `RESEND_API_KEY` (easiest; the default `onboarding@resend.dev` sender can only email the address the Resend account was created with) or `SMTP_HOST`/`SMTP_USER`/`SMTP_PASSWORD` in `.env`. Never print or commit these. Sending is outbound mail, so only do it when the user has asked for it.

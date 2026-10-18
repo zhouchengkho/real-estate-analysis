@@ -1,4 +1,4 @@
-Bottom line: nothing here is a clear cash-flow win. Only the top three are positive in the base case, and all twelve go negative under stress (25th-percentile rent, 8% management, 7% vacancy). Treat the list as "where to negotiate", not "where to buy". Rent has about 10% typical error, so ranks 2-12 are not meaningfully different.
+Bottom line: nothing here is a clear cash-flow win. Only the top three are positive in the base case, and all twelve go negative in the worst case (25th-percentile rent, 8% management, 7% vacancy). Treat the list as "where to negotiate", not "where to buy". Rent has about 10% typical error, so ranks 2-12 are not meaningfully different.
 
 Best candidates (resales with real data, and room to negotiate)
 - 3914 Sandstone Dr, McKinney: built 2025, corner lot, transferable builder warranty. Listed 45 days with a $6,000 cut. HOA $53 is actual; tax is still a city assumption because it is a new build. Cash flow reaches zero at about $380k, so list is already below that.

@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import sys
 import tempfile
 import time
@@ -10,13 +11,14 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.emailer import EmailConfigError, send_email
-from src.report import render_html
+from src.report import render_html, render_table_page
 from src.send_report import build_email
 
 HOME = {
     "address": "1 <b>Main</b> St", "city": "McKinney", "url": "https://example.com/a?x=1&y=2", "price": 300000, "beds": 4, "sqft": 2000,
     "estimated_monthly_rent": 2800, "cap_rate_pct": 6.14, "rent_low": 2500, "rent_high": 3100, "monthly_cash_flow": -120, "stress_cash_flow": -500,
     "breakeven_price": 290000, "discount_needed_pct": 3.3, "list_date": "2026-09-01T00:00:00Z", "price_reduced_amount": 5000,
+    "year_built": 2025, "hoa_monthly": 53, "tax_rate_pct": 1.85, "tax_source": "city assumption", "rent_cushion_pct": 5.8,
 }
 CFG = {"assumptions": {"down_payment_pct": 25, "interest_rate_pct": 7.5, "loan_term_years": 30, "vacancy_rate_pct": 5, "maintenance_rate_pct": 8},
        "stress": {"management_rate_pct": 8, "vacancy_rate_pct": 7}, "funnel": "10 listings"}
@@ -36,28 +38,43 @@ class TestRenderHtml(unittest.TestCase):
         self.assertNotIn("<script>", out)
 
 
-class TestEmailLayout(unittest.TestCase):
-    def test_cap_rate_column_comes_right_after_cash_flow(self):
+class TestEmailBodyIsReadableOnAPhone(unittest.TestCase):
+    def test_body_uses_cards_not_a_wide_table(self):
         out = render_html([HOME], "f", CFG)
-        headers = [h for h in ("Cash flow", "Cap rate", "Stress") if h in out]
-        self.assertEqual(headers, ["Cash flow", "Cap rate", "Stress"])
-        self.assertLess(out.index(">Cash flow<"), out.index(">Cap rate<"))
-        self.assertLess(out.index(">Cap rate<"), out.index(">Stress<"))
+        self.assertNotIn("<table", out)
+        self.assertIsNone(re.search(r"min-width:([5-9]\d\d|\d{4,})px", out), "no wide fixed-width element in the phone body")
+
+    def test_card_shows_the_key_numbers_in_large_type(self):
+        out = render_html([HOME], "f", CFG)
+        for label in ("Cash flow / mo", "Cap rate", "Worst case / mo", "Zero cash-flow price", "Est. rent / mo", "HOA / tax"):
+            self.assertIn(label, out)
         self.assertIn("6.1%", out)
+        self.assertIn("font-size:21px", out)
 
-    def test_table_scrolls_sideways_instead_of_shrinking(self):
+    def test_cap_rate_follows_cash_flow_in_the_card(self):
         out = render_html([HOME], "f", CFG)
-        self.assertIn("overflow-x:auto", out)
-        self.assertIn("min-width:1250px", out)
-        self.assertIn("white-space:nowrap", out)
+        self.assertLess(out.index("Cash flow / mo"), out.index("Cap rate"))
+        self.assertLess(out.index("Cap rate"), out.index("Worst case / mo"))
 
-    def test_body_font_is_at_least_16px(self):
-        self.assertIn("font-size:16px", render_html([HOME], "f", CFG))
-
-    def test_stress_definition_is_spelled_out(self):
+    def test_stress_is_called_worst_case_and_explained(self):
         out = render_html([HOME], "f", CFG)
+        self.assertNotIn("Stress", out)
+        self.assertIn("Worst case", out)
         self.assertIn("25th percentile", out)
         self.assertIn("8% property manager", out)
+        self.assertIn("not a disaster", out)
+
+
+class TestTablePage(unittest.TestCase):
+    def test_wide_table_scrolls_and_has_extra_columns(self):
+        out = render_table_page([HOME], "f", CFG)
+        self.assertIn("overflow-x:auto", out)
+        self.assertIn("min-width:1900px", out)
+        for header in ("Built", "Tax %", "Tax source", "Price cut", "Worst case"):
+            self.assertIn(f">{header}</th>", out)
+        self.assertLess(out.index(">Cash flow</th>"), out.index(">Cap rate</th>"))
+        self.assertLess(out.index(">Cap rate</th>"), out.index(">Worst case</th>"))
+        self.assertTrue(out.startswith("<!doctype html>"))
 
 
 class TestSendEmail(unittest.TestCase):
@@ -70,6 +87,24 @@ class TestSendEmail(unittest.TestCase):
         self.assertEqual(kwargs["json"]["to"], ["me@example.com"])
         self.assertEqual(kwargs["json"]["subject"], "Subj")
         self.assertEqual(kwargs["headers"]["Authorization"], "Bearer re_key")
+
+    def test_resend_attachment_is_base64_encoded(self):
+        import base64
+        env = {"RESEND_API_KEY": "re_key", "EMAIL_TO": "me@example.com"}
+        with mock.patch("src.emailer.requests.post") as post:
+            post.return_value.status_code = 200
+            send_email("s", "t", "h", env=env, attachments=[("table.html", b"<table></table>", "html")])
+        att = post.call_args.kwargs["json"]["attachments"]
+        self.assertEqual(att[0]["filename"], "table.html")
+        self.assertEqual(base64.b64decode(att[0]["content"]), b"<table></table>")
+
+    def test_smtp_attachment_is_attached(self):
+        env = {"SMTP_HOST": "smtp.example.com", "SMTP_USER": "me@example.com", "SMTP_PASSWORD": "pw", "EMAIL_TO": "me@example.com"}
+        with mock.patch("src.emailer.smtplib.SMTP") as smtp:
+            send_email("s", "t", "<p>h</p>", env=env, attachments=[("table.html", b"<table></table>", "html")])
+        sent = smtp.return_value.send_message.call_args.args[0]
+        names = [part.get_filename() for part in sent.iter_attachments()]
+        self.assertEqual(names, ["table.html"])
 
     def test_resend_failure_raises_with_reason(self):
         with mock.patch("src.emailer.requests.post") as post:
@@ -110,13 +145,14 @@ class TestBuildEmail(unittest.TestCase):
         return d
 
     def test_current_review_is_included(self):
-        subject, text, html_body, has_review = build_email(self.make_run(review_newer=True))
+        subject, text, html_body, attachments, has_review = build_email(self.make_run(review_newer=True))
         self.assertTrue(has_review)
         self.assertIn("Looks fine", text)
         self.assertIn("1 <b>Main</b> St", subject)
+        self.assertEqual(attachments[0][0], "deal-screen-table.html")
 
     def test_stale_review_is_left_out(self):
-        _, text, html_body, has_review = build_email(self.make_run(review_newer=False))
+        _, text, html_body, attachments, has_review = build_email(self.make_run(review_newer=False))
         self.assertFalse(has_review)
         self.assertNotIn("Looks fine", text + html_body)
 

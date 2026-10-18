@@ -4,11 +4,11 @@ Corridor: Carrollton, Richardson, Plano, Frisco, McKinney, Allen, Prosper, Celin
 
 Funnel: 733 unique listings, 636 passed screening, 628 after collapsing identical builder homes, top 25 checked against real tax/HOA
 
-Base case: 25% down, 7.5% / 30yr, 3.0% closing, vacancy 5.0%, maintenance 8.0%, self-managed, insurance 0.9% of price. Stress case: the rent model's 25th-percentile rent, management 8.0%, vacancy 7.0%.
+Base case: 25% down, 7.5% / 30yr, 3.0% closing, vacancy 5.0%, maintenance 8.0%, self-managed, insurance 0.9% of price. Worst case: the rent model's 25th-percentile rent, management 8.0%, vacancy 7.0%.
 
 Ranked by rent cushion (estimated rent vs the rent needed to break even), which does not favour expensive houses the way raw dollars of cash flow do. Rent comes from a regression on asking-rent comps (about 10% typical error), so ranks close together are not meaningfully different. 'Price where cash flow = 0' is the most you could pay and still break even in the base case; a negative percentage is the discount from list you would need.
 
-| # | Address | City | Price | Sqft | Bd | Rent (p25-p75) | Cushion | Cash flow | Cap rate | Stress | Price where cash flow = 0 (vs list) | HOA | Tax % | Listed | Flags | Link |
+| # | Address | City | Price | Sqft | Bd | Rent (p25-p75) | Cushion | Cash flow | Cap rate | Worst case | Price where cash flow = 0 (vs list) | HOA | Tax % | Listed | Flags | Link |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 3914 Sandstone Dr | McKinney | $359,000 | 2,977 | 5 | $3,355 (3,062-3,676) | +5.8% | $161 | 6.8% | -$401 | $380,305 (+6%) | $53 | 1.85 (city assumption) | 45d, cut $6,000 | new build | [listing](https://www.realtor.com/realestateandhomes-detail/3914-Sandstone-Dr_McKinney_TX_75071_M96333-77697) |
 | 2 | 5611 Coventry Dr | Prosper | $384,900 | 2,928 | 4 | $3,534 (3,226-3,872) | +3.5% | $105 | 6.6% | -$486 | $398,700 (+4%) | $54 | 1.90 (actual) | 114d, cut $5,000 |  | [listing](https://www.realtor.com/realestateandhomes-detail/5611-Coventry-Dr_Prosper_TX_75078_M72253-20072) |
