@@ -46,25 +46,25 @@ def write_report(path, shortlist, funnel, cfg):
         "Ranked by rent cushion (estimated rent vs the rent needed to break even), which does not favour expensive houses the way raw dollars of cash flow do. "
         "Rent comes from a regression on asking-rent comps (about 10% typical error), so ranks close together are not meaningfully different. "
         "'Price where cash flow = 0' is the most you could pay and still break even in the base case; a negative percentage is the discount from list you would need.", "",
-        "| # | Address | City | Price | Sqft | Bd | Rent (p25-p75) | Cushion | Cash flow | Stress | Price where cash flow = 0 (vs list) | HOA | Tax % | Listed | Flags | Link |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| # | Address | City | Price | Sqft | Bd | Rent (p25-p75) | Cushion | Cash flow | Cap rate | Stress | Price where cash flow = 0 (vs list) | HOA | Tax % | Listed | Flags | Link |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for i, c in enumerate(shortlist, 1):
         lines.append(
             f"| {i} | {c['address']} | {c['city']} | ${c['price']:,.0f} | {c['sqft']:,.0f} | {c['beds']:.0f} | "
-            f"${c['estimated_monthly_rent']:,.0f} ({c['rent_low']:,}-{c['rent_high']:,}) | {c['rent_cushion_pct']:+.1f}% | {money(c['monthly_cash_flow'])} | {money(c['stress_cash_flow'])} | "
+            f"${c['estimated_monthly_rent']:,.0f} ({c['rent_low']:,}-{c['rent_high']:,}) | {c['rent_cushion_pct']:+.1f}% | {money(c['monthly_cash_flow'])} | {c['cap_rate_pct']:.1f}% | {money(c['stress_cash_flow'])} | "
             f"${c['breakeven_price']:,.0f} ({-c['discount_needed_pct']:+.0f}%) | ${c['hoa_monthly']:.0f} | {c['tax_rate_pct']:.2f} ({c['tax_source']}) | "
             f"{days_listed(c['list_date'])}d{cut_text(c)} | {flag_text(c)} | [listing]({c['url']}) |")
     path.write_text("\n".join(lines) + "\n")
 
 
 def render_html(shortlist, funnel, cfg, review_text=None):
-    """Email-friendly HTML (inline styles, no external CSS) of the same shortlist the markdown report shows."""
+    """Email-friendly HTML (inline styles, no external CSS). The table is wide on purpose and scrolls sideways."""
     a, s = cfg["assumptions"], cfg["stress"]
     e = html.escape
-    cell = "padding:6px 8px;border-bottom:1px solid #ddd;vertical-align:top;"
-    head = "".join(f'<th style="{cell}text-align:left;background:#f3f3f3;">{h}</th>' for h in (
-        "#", "Home", "Price", "Bd / sqft", "Rent (p25-p75)", "Cash flow", "Stress", "Zero cash-flow price", "Listed", "Flags"))
+    cell = "padding:10px 14px;border-bottom:1px solid #ddd;vertical-align:top;white-space:nowrap;"
+    columns = ("#", "Home", "Price", "Bd / sqft", "Rent (p25-p75)", "Cash flow", "Cap rate", "Stress", "Zero cash-flow price", "Listed", "Flags")
+    head = "".join(f'<th style="{cell}text-align:left;background:#f3f3f3;">{h}</th>' for h in columns)
     rows = []
     for i, c in enumerate(shortlist, 1):
         rows.append(
@@ -74,18 +74,23 @@ def render_html(shortlist, funnel, cfg, review_text=None):
             f'<td style="{cell}">{c["beds"]:.0f} / {c["sqft"]:,.0f}</td>'
             f'<td style="{cell}">${c["estimated_monthly_rent"]:,.0f}<br><small>{c["rent_low"]:,}-{c["rent_high"]:,}</small></td>'
             f'<td style="{cell}">{money(c["monthly_cash_flow"])}</td>'
+            f'<td style="{cell}">{c["cap_rate_pct"]:.1f}%</td>'
             f'<td style="{cell}">{money(c["stress_cash_flow"])}</td>'
             f'<td style="{cell}">${c["breakeven_price"]:,.0f}<br><small>{-c["discount_needed_pct"]:+.0f}% vs list</small></td>'
             f'<td style="{cell}">{days_listed(c["list_date"])}d{e(cut_text(c))}</td>'
             f'<td style="{cell}">{e(flag_text(c))}</td></tr>')
     review = ""
     if review_text:
-        review = f'<h3>Review notes</h3><div style="white-space:pre-wrap;font-size:14px;">{e(review_text)}</div>'
+        review = f'<h3>Review notes</h3><div style="white-space:pre-wrap;font-size:16px;line-height:1.5;max-width:900px;">{e(review_text)}</div>'
+    note = "font-size:15px;line-height:1.5;max-width:900px;"
     return (
-        '<div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;font-size:14px;color:#222;max-width:960px;">'
+        '<div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;font-size:16px;color:#222;">'
         f'<h2>Deal screen, {datetime.date.today().isoformat()}</h2>'
-        f'<p>{e(funnel)}</p>'
-        f'<p><small>Base case: {a["down_payment_pct"]:.0f}% down, {a["interest_rate_pct"]}% / {a["loan_term_years"]}yr, vacancy {a["vacancy_rate_pct"]}%, '
-        f'maintenance {a["maintenance_rate_pct"]}%, self-managed. Stress: 25th-percentile rent, management {s["management_rate_pct"]}%, '
-        f'vacancy {s["vacancy_rate_pct"]}%. Ranked by rent cushion; rent has ~10% typical error, so close ranks are not meaningfully different.</small></p>'
-        f'<table style="border-collapse:collapse;font-size:13px;"><tr>{head}</tr>{"".join(rows)}</table>{review}</div>')
+        f'<p style="{note}">{e(funnel)}</p>'
+        f'<p style="{note}"><b>Base case:</b> {a["down_payment_pct"]:.0f}% down, {a["interest_rate_pct"]}% / {a["loan_term_years"]}yr, '
+        f'vacancy {a["vacancy_rate_pct"]}%, maintenance {a["maintenance_rate_pct"]}% of rent, self-managed.<br>'
+        f'<b>Stress:</b> same house with rent at the 25th percentile of the rent model, vacancy raised to {s["vacancy_rate_pct"]}%, '
+        f'and a {s["management_rate_pct"]}% property manager added. Maintenance stays {a["maintenance_rate_pct"]}% of rent. '
+        'Ranked by rent cushion; rent has ~10% typical error, so close ranks are not meaningfully different. Scroll the table sideways for all columns.</p>'
+        f'<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">'
+        f'<table style="border-collapse:collapse;font-size:15px;min-width:1250px;"><tr>{head}</tr>{"".join(rows)}</table></div>{review}</div>')

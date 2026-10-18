@@ -15,7 +15,7 @@ from src.send_report import build_email
 
 HOME = {
     "address": "1 <b>Main</b> St", "city": "McKinney", "url": "https://example.com/a?x=1&y=2", "price": 300000, "beds": 4, "sqft": 2000,
-    "estimated_monthly_rent": 2800, "rent_low": 2500, "rent_high": 3100, "monthly_cash_flow": -120, "stress_cash_flow": -500,
+    "estimated_monthly_rent": 2800, "cap_rate_pct": 6.14, "rent_low": 2500, "rent_high": 3100, "monthly_cash_flow": -120, "stress_cash_flow": -500,
     "breakeven_price": 290000, "discount_needed_pct": 3.3, "list_date": "2026-09-01T00:00:00Z", "price_reduced_amount": 5000,
 }
 CFG = {"assumptions": {"down_payment_pct": 25, "interest_rate_pct": 7.5, "loan_term_years": 30, "vacancy_rate_pct": 5, "maintenance_rate_pct": 8},
@@ -34,6 +34,30 @@ class TestRenderHtml(unittest.TestCase):
         out = render_html([HOME], "f", CFG, review_text="Watch <script>alert(1)</script>")
         self.assertIn("Review notes", out)
         self.assertNotIn("<script>", out)
+
+
+class TestEmailLayout(unittest.TestCase):
+    def test_cap_rate_column_comes_right_after_cash_flow(self):
+        out = render_html([HOME], "f", CFG)
+        headers = [h for h in ("Cash flow", "Cap rate", "Stress") if h in out]
+        self.assertEqual(headers, ["Cash flow", "Cap rate", "Stress"])
+        self.assertLess(out.index(">Cash flow<"), out.index(">Cap rate<"))
+        self.assertLess(out.index(">Cap rate<"), out.index(">Stress<"))
+        self.assertIn("6.1%", out)
+
+    def test_table_scrolls_sideways_instead_of_shrinking(self):
+        out = render_html([HOME], "f", CFG)
+        self.assertIn("overflow-x:auto", out)
+        self.assertIn("min-width:1250px", out)
+        self.assertIn("white-space:nowrap", out)
+
+    def test_body_font_is_at_least_16px(self):
+        self.assertIn("font-size:16px", render_html([HOME], "f", CFG))
+
+    def test_stress_definition_is_spelled_out(self):
+        out = render_html([HOME], "f", CFG)
+        self.assertIn("25th percentile", out)
+        self.assertIn("8% property manager", out)
 
 
 class TestSendEmail(unittest.TestCase):
