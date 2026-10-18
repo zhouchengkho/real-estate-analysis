@@ -1,7 +1,7 @@
 import datetime
 import html
 
-from src.financials import describe_management
+from src.financials import describe_maintenance, describe_management
 
 
 def days_listed(list_date):
@@ -43,7 +43,7 @@ def write_report(path, shortlist, funnel, cfg):
         f"Corridor: {', '.join(c.split(',')[0] for c in cfg['cities'])}. Houses at or under ${cfg['filters']['max_price']:,}, built {cfg['filters']['min_year_built']} or later.", "",
         f"Funnel: {funnel}", "",
         f"Base case: {a['down_payment_pct']:.0f}% down, {a['interest_rate_pct']}% / {a['loan_term_years']}yr, {a['closing_cost_pct']}% closing, vacancy {a['vacancy_rate_pct']}%, "
-        f"maintenance {a['maintenance_rate_pct']}%, management fee {describe_management(a)} in every case, insurance {a['home_insurance_rate_pct']}% of price. "
+        f"maintenance {describe_maintenance(a)}, management fee {describe_management(a)} in every case, insurance {a['home_insurance_rate_pct']}% of price. "
         f"Worst case: the rent model's 25th-percentile rent and vacancy {s['vacancy_rate_pct']}%.", "",
         "Ranked by rent cushion (estimated rent vs the rent needed to break even), which does not favour expensive houses the way raw dollars of cash flow do. "
         "Rent comes from a regression on asking-rent comps (about 10% typical error), so ranks close together are not meaningfully different. "
@@ -62,7 +62,7 @@ def write_report(path, shortlist, funnel, cfg):
 
 WORST_CASE_TEXT = (
     "<b>Worst case</b> is the same house with rent at the 25th percentile of the rent model and vacancy raised to {vacancy}%. "
-    "Both cases include the {fee} management fee and {maint}% maintenance. It is a pessimistic case, not a disaster: "
+    "Both cases include the {fee} management fee and the same maintenance reserve ({maint}). It is a pessimistic case, not a disaster: "
     "it assumes no major repairs and no long vacancy."
 )
 
@@ -90,7 +90,7 @@ def _card(i, c):
         '<div style="border:1px solid #ccc;border-radius:12px;padding:16px 18px;margin:0 0 16px 0;max-width:640px;">'
         f'<div style="font-size:15px;color:#777;">#{i} &middot; {e(c["city"])}</div>'
         f'<div style="font-size:22px;font-weight:700;"><a href="{e(c["url"])}">{e(c["address"])}</a></div>'
-        f'<div style="font-size:17px;margin:2px 0 12px 0;">${c["price"]:,.0f} &middot; {c["beds"]:.0f} bd &middot; {c["sqft"]:,.0f} sqft '
+        f'<div style="font-size:17px;margin:2px 0 12px 0;">${c["price"]:,.0f} &middot; {c["beds"]:.0f} bd &middot; {c["sqft"]:,.0f} sqft &middot; built {c["year_built"]} '
         f'&middot; listed {days_listed(c["list_date"])}d{e(cut_text(c))}</div>{metrics}{flags}</div>')
 
 
@@ -100,8 +100,8 @@ def _legend(funnel, cfg, extra=""):
     return (
         f'<p style="{note}">{html.escape(funnel)}</p>'
         f'<p style="{note}"><b>Base case:</b> {a["down_payment_pct"]:.0f}% down, {a["interest_rate_pct"]}% / {a["loan_term_years"]}yr, '
-        f'vacancy {a["vacancy_rate_pct"]}%, maintenance {a["maintenance_rate_pct"]}% of rent, {describe_management(a)} management fee.<br>'
-        + WORST_CASE_TEXT.format(vacancy=s["vacancy_rate_pct"], fee=describe_management(a), maint=a["maintenance_rate_pct"])
+        f'vacancy {a["vacancy_rate_pct"]}%, maintenance {describe_maintenance(a)}, {describe_management(a)} management fee.<br>'
+        + WORST_CASE_TEXT.format(vacancy=s["vacancy_rate_pct"], fee=describe_management(a), maint=describe_maintenance(a))
         + f' Ranked by rent cushion; rent has ~10% typical error, so close ranks are not meaningfully different.{extra}</p>')
 
 

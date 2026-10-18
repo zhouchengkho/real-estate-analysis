@@ -1,3 +1,6 @@
+import datetime
+
+
 def monthly_mortgage_payment(loan_amount, annual_rate_pct, term_years):
     """Standard amortizing mortgage payment formula."""
     monthly_rate = annual_rate_pct / 100 / 12
@@ -5,6 +8,31 @@ def monthly_mortgage_payment(loan_amount, annual_rate_pct, term_years):
     if monthly_rate == 0:
         return loan_amount / num_payments
     return loan_amount * monthly_rate * (1 + monthly_rate) ** num_payments / ((1 + monthly_rate) ** num_payments - 1)
+
+
+def maintenance_rate_pct(assumptions, year_built):
+    """Repair reserve as a percent of rent. `maintenance_by_age` is [{"max_age": years or null, "rate_pct": n}, ...] in ascending
+    age order; without it (or without a build year) the flat `maintenance_rate_pct` applies."""
+    brackets = assumptions.get("maintenance_by_age")
+    if not brackets or not year_built:
+        return assumptions["maintenance_rate_pct"]
+    age = max(assumptions.get("as_of_year", datetime.date.today().year) - year_built, 0)
+    for bracket in brackets:
+        if bracket["max_age"] is None or age <= bracket["max_age"]:
+            return bracket["rate_pct"]
+    return brackets[-1]["rate_pct"]
+
+
+def describe_maintenance(assumptions):
+    brackets = assumptions.get("maintenance_by_age")
+    if not brackets:
+        return f"{assumptions['maintenance_rate_pct']:g}% of rent"
+    parts, previous = [], -1
+    for b in brackets:
+        label = f"{previous + 1}+ yrs" if b["max_age"] is None else (f"up to {b['max_age']} yrs" if previous < 0 else f"{previous + 1}-{b['max_age']} yrs")
+        parts.append(f"{b['rate_pct']:g}% ({label})")
+        previous = b["max_age"] if b["max_age"] is not None else previous
+    return "an age-based " + ", ".join(parts) + " of rent"
 
 
 def management_terms(assumptions):
@@ -26,7 +54,7 @@ def score_candidate(candidate, *, monthly_rent, assumptions):
     """Attach cash-flow/cap-rate/cash-on-cash metrics to a parsed candidate dict.
 
     `assumptions` keys: down_payment_pct, loan_term_years, closing_cost_pct,
-    vacancy_rate_pct, maintenance_rate_pct, management_fee,
+    vacancy_rate_pct, maintenance_rate_pct (and optional maintenance_by_age), management_fee,
     property_tax_rate_pct, home_insurance_rate_pct, interest_rate_pct.
     All rates are annual percentages (e.g. 20.0 means 20%) unless noted otherwise.
     """
@@ -42,7 +70,8 @@ def score_candidate(candidate, *, monthly_rent, assumptions):
     monthly_tax = price * assumptions["property_tax_rate_pct"] / 100 / 12
     monthly_insurance = price * assumptions["home_insurance_rate_pct"] / 100 / 12
     vacancy_reserve = monthly_rent * assumptions["vacancy_rate_pct"] / 100
-    maintenance_reserve = monthly_rent * assumptions["maintenance_rate_pct"] / 100
+    maintenance_pct = maintenance_rate_pct(assumptions, candidate.get("year_built"))
+    maintenance_reserve = monthly_rent * maintenance_pct / 100
     management_flat, management_pct = management_terms(assumptions)
     management_fee = monthly_rent * management_pct / 100 + management_flat
 
@@ -52,7 +81,7 @@ def score_candidate(candidate, *, monthly_rent, assumptions):
     monthly_cash_flow = monthly_rent - operating_expenses - mortgage_payment
 
     # Rent at which cash flow is exactly zero: fixed costs divided by the share of rent left after rent-based reserves.
-    rent_share = 1 - (assumptions["vacancy_rate_pct"] + assumptions["maintenance_rate_pct"] + management_pct) / 100
+    rent_share = 1 - (assumptions["vacancy_rate_pct"] + maintenance_pct + management_pct) / 100
     breakeven_rent = (monthly_tax + monthly_insurance + hoa_monthly + management_flat + mortgage_payment) / rent_share
 
     # Cash flow is linear in price, so the price at which it hits zero has a closed form.

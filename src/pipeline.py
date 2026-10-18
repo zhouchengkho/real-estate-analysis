@@ -15,7 +15,8 @@ from src.candidates import collapse_clones, collapse_same_plan, extract_detail_f
 from src.env import load_env
 from src.financials import score_candidate
 from src.realtor_client import get_details, search_listings
-from src.report import flag_text, write_report
+from src.report import days_listed, flag_text, write_report
+from src.review_facts import build_review_facts
 from src.rent_model import RentModel, usable_comps
 from src.request_budget import BudgetExceeded, RequestBudget
 from src.selection import check_with_real_data
@@ -34,6 +35,7 @@ def build_arg_parser():
     p = argparse.ArgumentParser(description="Search -> screen -> rent-estimate -> score -> detail pass -> shortlist.")
     p.add_argument("--config", default=str(PROJECT_ROOT / "config.json"))
     p.add_argument("--run-name", default="", help="Suffix for the output folder, so experiments don't overwrite the main run")
+    p.add_argument("--offline", action="store_true", help="Cache only: stop with a message instead of spending a credit if anything is missing or expired")
     p.add_argument("--refresh", action="store_true", help="Ignore the cache and re-fetch everything (spends credits)")
     p.add_argument("--monthly-request-limit", type=int, default=250)
     return p
@@ -45,8 +47,9 @@ class Caller:
     Sale searches expire daily; rent comps monthly; property details after ~6 months (tax and HOA move slowly).
     """
 
-    def __init__(self, budget, cache_dir, refresh, ttl_days):
-        self.budget, self.cache_dir, self.refresh, self.ttl_days = budget, cache_dir, refresh, ttl_days
+    def __init__(self, budget, cache_dir, refresh, ttl_days, offline=False):
+        self.budget, self.cache_dir, self.refresh, self.ttl_days, self.offline = budget, cache_dir, refresh, ttl_days, offline
+        self.live_calls, self.last_credit_info = 0, None
         cache_dir.mkdir(parents=True, exist_ok=True)
 
     def call(self, kind, label, fn, *args, **kwargs):
@@ -54,12 +57,15 @@ class Caller:
         fresh = path.exists() and time.time() - path.stat().st_mtime <= self.ttl_days[kind] * 86400
         if fresh and not self.refresh:
             return json.loads(path.read_text())
+        if self.offline:
+            raise SystemExit(f"--offline: '{label}' is not cached (or has expired), so this run would spend an API credit. Rerun without --offline to allow it.")
         try:
             self.budget.consume(1)
         except BudgetExceeded as exc:
             raise SystemExit(f"Budget guard: {exc}")
         result, credit_info = fn(*args, **kwargs)
         self.budget.reconcile(credit_info)
+        self.live_calls, self.last_credit_info = self.live_calls + 1, credit_info or self.last_credit_info
         path.write_text(json.dumps(result))
         print(f"  [live call] {label}: credits remaining {credit_info['remaining'] if credit_info else '?'}")
         return result
@@ -135,7 +141,7 @@ def main():
     run_dir = PROJECT_ROOT / "runs" / (datetime.date.today().isoformat() + (f"-{args.run_name}" if args.run_name else ""))
     run_dir.mkdir(parents=True, exist_ok=True)
     budget = RequestBudget(PROJECT_ROOT / ".request_budget.json", args.monthly_request_limit)
-    caller = Caller(budget, PROJECT_ROOT / "cache", args.refresh, cfg["cache_ttl_days"])
+    caller = Caller(budget, PROJECT_ROOT / "cache", args.refresh, cfg["cache_ttl_days"], offline=args.offline)
     a, f = cfg["assumptions"], cfg["filters"]
 
     print("Fetching for-sale listings...")
@@ -180,7 +186,8 @@ def main():
                                    facts["hoa_monthly"] if hoa_known else a["hoa_default_monthly"])
         gap = None if p["is_new_construction"] or not p["realtor_estimate"] else round((p["realtor_estimate"] / p["price"] - 1) * 100, 1)
         return {**p, **scored, "tax_source": "actual" if use_actual else "city assumption",
-                "hoa_source": "actual" if hoa_known else "assumed", "estimate_gap_pct": gap}
+                "hoa_source": "actual" if hoa_known else "assumed", "estimate_gap_pct": gap,
+                "days_listed": days_listed(p["list_date"])}
 
     dc = cfg["detail_check"]
     final, stop_reason = check_with_real_data(prelim, shortlist_size=cfg["shortlist_size"], min_checked=dc["min"], max_checked=dc["max"],
@@ -201,7 +208,11 @@ def main():
               f"{len(final)} checked against real tax/HOA ({STOP_TEXT[stop_reason]})")
     (run_dir / "run_config.json").write_text(json.dumps({"run_at": datetime.datetime.now().isoformat(timespec="seconds"), "funnel": funnel, **cfg}, indent=2))
     write_report(run_dir / "report.md", shortlist, funnel, cfg)
+    (run_dir / "review_facts.md").write_text(build_review_facts(shortlist, cfg))
 
+    credits = (f"{caller.last_credit_info['remaining']}/{caller.last_credit_info['limit']} credits remaining (vendor-reported)"
+               if caller.last_credit_info else "all responses came from the cache")
+    print(f"\nAPI credits: {caller.live_calls} live calls this run; {credits}")
     print(f"\n{funnel}")
     print("Screened out by reason:", dict(Counter(s["excluded_reason"] for s in screened_out).most_common()))
     print(f"\n{'ADDRESS':<24} {'CITY':<9} {'PRICE':>8} {'SQFT':>5} {'RENT':>6} {'B/E':>6} {'CUSH':>6} {'CF':>6} {'STRESS':>7} {'HOA':>4}  FLAGS")

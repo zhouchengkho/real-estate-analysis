@@ -134,8 +134,18 @@ def parse_sale_listing(raw):
 
 
 MUD_PID_RE = re.compile(r"\b(mud|pid|pud|municipal utility district|public improvement district)\b", re.I)
+NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}
+BEDROOM_RE = re.compile(r"\b(\d{1,2}|one|two|three|four|five|six|seven|eight)[\s-]*(?:bed(?:room)?s?|br)\b", re.I)
+MOTIVATED_RE = re.compile(r"motivated seller|must sell|priced to sell|bring (?:all )?offers", re.I)
 INCENTIVE_RE = re.compile(r"rate buy|buy-?down|concession|incentive|seller credit|closing cost|special financing|preferred lender|refi", re.I)
 TENANT_RE = re.compile(r"tenant|currently leased|lease in place|leased (until|through)|voucher|investor special", re.I)
+
+
+def description_bedroom_count(description):
+    """The largest 'N bedrooms' count stated in the text, or None. Ordinals like '5th bedroom' are ignored on purpose, since they
+    are how listings dress an office up as a bedroom."""
+    counts = [NUMBER_WORDS.get(m.group(1).lower()) or int(m.group(1)) for m in BEDROOM_RE.finditer(description or "")]
+    return max(counts) if counts else None
 
 
 def description_flags(description):
@@ -144,6 +154,7 @@ def description_flags(description):
         "mud_pid_mentioned": bool(MUD_PID_RE.search(description)),
         "tenant_occupied": bool(TENANT_RE.search(description)),
         "incentives_mentioned": bool(INCENTIVE_RE.search(description)),
+        "motivated_seller": bool(MOTIVATED_RE.search(description)),
     }
 
 

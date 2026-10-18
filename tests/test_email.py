@@ -151,6 +151,23 @@ class TestBuildEmail(unittest.TestCase):
         self.assertIn("1 <b>Main</b> St", subject)
         self.assertEqual(attachments[0][0], "deal-screen-table.html")
 
+    def test_generated_facts_are_always_included_even_without_judgment_notes(self):
+        d = self.make_run(review_newer=False)
+        (d / "review_facts.md").write_text("Bottom line: facts here")
+        _, text, html_body, attachments, has_notes = build_email(d)
+        self.assertFalse(has_notes)
+        self.assertIn("Bottom line: facts here", text)
+        self.assertIn("Bottom line: facts here", html_body)
+        self.assertNotIn("Looks fine", text)
+
+    def test_judgment_notes_follow_the_facts_when_current(self):
+        d = self.make_run(review_newer=True)
+        (d / "review_facts.md").write_text("Bottom line: facts here")
+        _, text, _, _, has_notes = build_email(d)
+        self.assertTrue(has_notes)
+        self.assertLess(text.index("Bottom line: facts here"), text.index("Judgment notes:"))
+        self.assertIn("Looks fine", text)
+
     def test_stale_review_is_left_out(self):
         _, text, html_body, attachments, has_review = build_email(self.make_run(review_newer=False))
         self.assertFalse(has_review)

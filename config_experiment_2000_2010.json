@@ -66,7 +66,21 @@
     "management_fee": {
       "type": "flat",
       "value": 120
-    }
+    },
+    "maintenance_by_age": [
+      {
+        "max_age": 3,
+        "rate_pct": 4.0
+      },
+      {
+        "max_age": 8,
+        "rate_pct": 8.0
+      },
+      {
+        "max_age": null,
+        "rate_pct": 12.0
+      }
+    ]
   },
   "rent": {
     "property_types": "House,Townhome",

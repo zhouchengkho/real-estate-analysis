@@ -167,3 +167,41 @@ class TestManagementFeeSetting(unittest.TestCase):
         from src.financials import describe_management
         self.assertEqual(describe_management({"management_fee": {"type": "flat", "value": 120}}), "$120/month")
         self.assertEqual(describe_management({"management_fee": {"type": "percent", "value": 8}}), "8% of rent")
+
+
+class TestAgeBasedMaintenance(unittest.TestCase):
+    BRACKETS = [{"max_age": 3, "rate_pct": 4.0}, {"max_age": 8, "rate_pct": 8.0}, {"max_age": None, "rate_pct": 12.0}]
+
+    def rate(self, year_built, **extra):
+        from src.financials import maintenance_rate_pct
+        a = {**ASSUMPTIONS, "maintenance_by_age": self.BRACKETS, "as_of_year": 2026, **extra}
+        return maintenance_rate_pct(a, year_built)
+
+    def test_bracket_boundaries(self):
+        self.assertEqual([self.rate(y) for y in (2026, 2023, 2022, 2018, 2017, 2011)], [4.0, 4.0, 8.0, 8.0, 12.0, 12.0])
+
+    def test_unknown_build_year_or_no_table_falls_back_to_flat_rate(self):
+        from src.financials import maintenance_rate_pct
+        self.assertEqual(self.rate(None), ASSUMPTIONS["maintenance_rate_pct"])
+        self.assertEqual(maintenance_rate_pct(ASSUMPTIONS, 2014), ASSUMPTIONS["maintenance_rate_pct"])
+
+    def test_older_house_has_lower_cash_flow_than_an_identical_new_one(self):
+        a = {**ASSUMPTIONS, "maintenance_by_age": self.BRACKETS, "as_of_year": 2026}
+        new = score_candidate({"price": 350_000.0, "year_built": 2025}, monthly_rent=3000.0, assumptions=a)
+        old = score_candidate({"price": 350_000.0, "year_built": 2014}, monthly_rent=3000.0, assumptions=a)
+        self.assertAlmostEqual(new["monthly_cash_flow"] - old["monthly_cash_flow"], 3000 * 0.08, places=1)
+        self.assertGreater(new["rent_cushion_pct"], old["rent_cushion_pct"])
+
+    def test_breakevens_use_the_age_specific_reserve(self):
+        a = {**ASSUMPTIONS, "maintenance_by_age": self.BRACKETS, "as_of_year": 2026}
+        base = score_candidate({"price": 350_000.0, "year_built": 2014, "hoa_monthly": 30}, monthly_rent=3000.0, assumptions=a)
+        at_rent = score_candidate({"price": 350_000.0, "year_built": 2014, "hoa_monthly": 30}, monthly_rent=base["breakeven_rent"], assumptions=a)
+        at_price = score_candidate({"price": float(base["breakeven_price"]), "year_built": 2014, "hoa_monthly": 30}, monthly_rent=3000.0, assumptions=a)
+        self.assertAlmostEqual(at_rent["monthly_cash_flow"], 0, delta=0.5)
+        self.assertAlmostEqual(at_price["monthly_cash_flow"], 0, delta=1.0)
+
+    def test_description_lists_each_bracket(self):
+        from src.financials import describe_maintenance
+        text = describe_maintenance({**ASSUMPTIONS, "maintenance_by_age": self.BRACKETS})
+        for piece in ("4% (up to 3 yrs)", "8% (4-8 yrs)", "12% (9+ yrs)"):
+            self.assertIn(piece, text)

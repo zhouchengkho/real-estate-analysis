@@ -1,17 +1,9 @@
-Bottom line: nothing here is a clear cash-flow win. Only the top pick (3914 Sandstone, +$41/month) is positive in the base case, and all twelve go negative in the worst case (25th-percentile rent, 7% vacancy). Every case includes your $120/month management fee. Treat the list as "where to negotiate", not "where to buy". Rent has about 10% typical error, so ranks 2-12 are not meaningfully different.
+Read all 12 descriptions. Look first at these three:
 
-Best candidates (resales with real data, and room to negotiate)
-- 3914 Sandstone Dr, McKinney: built 2025, corner lot, transferable builder warranty. Listed 45 days with a $6,000 cut. HOA $53 is actual; tax is still a city assumption because it is a new build. Cash flow reaches zero at about $364k, so the $359k list price is only just under break-even.
-- 5611 Coventry Dr, Prosper: "Motivated Seller", listed 114 days, $5,000 cut. Cleanest data on the list (actual HOA and tax). Cash flow is about -$15, essentially break-even.
-- 5501 Peregrine Ln, Prosper: listed 143 days, $10,000 cut, bedroom with ensuite on each level (suits a multi-generational tenant). Actual HOA and tax.
-- 4713 Whitehill Trl and 3812 Copperwood Dr, McKinney: 2023 builds, listed 5 months and 3 months with cuts of $7,500 and $9,900. Actual HOA and tax; a bit below the top three on cushion.
+1. 5501 Peregine Ln, Prosper ($399,900): closest to break-even (-$41/month) and one of the few with actual HOA and actual tax. Listed 143 days with a $10,000 cut; zero cash flow at $394,444. Nothing in the text contradicts the numbers. (The listing URL spells it "Peregrine".)
+2. 610 Melody Hill Dr, McKinney ($325,000): "MOTIVATED SELLER", 150 days listed, $20,000 cut, so the best negotiating position on the list. Ask for the cash price, since the listing advertises a lender buydown.
+3. 5611 Coventry Dr, Prosper ($384,900): also a motivated seller, 114 days, actual data. It ranks last only because of the 12% repair reserve for a 12-year-old house; about 5% off list gets it to break-even.
 
-Treat with caution
-- 610 Melody Hill Dr, McKinney ($325k, $20,000 cut, "motivated seller"): the listing advertises a 2-1 rate buydown through a preferred lender. Builder buydowns are often paid for by a higher price or tied to that lender, so confirm the cash price is not inflated and whether it can be had without the lender.
-- 818 Antioch, 111 Fairlawn, 801 Edgehurst, 3512 Brompton and 3610 Valwood (all McKinney, 2026 builds, listed 2-19 days): these read as builder floor-plan pitches ("the Masters", "the Winters") and the descriptions never say the home is finished. Confirm completion status and closing date before counting any rent. HOA is assumed at $50 for all of them, and several are the same plan, so they are not independent opportunities.
-- 3681 Keechi Creek Dr, Prosper ($499,999, 6 bd): at the price ceiling, and "priced competitively for a quick sale" is marketing language, not a discount. Listed 5 days, no cut.
+3914 Sandstone Dr is the only home that cash-flows (+$175) but it rests on a 1.85% assumed tax rate, so get the tax certificate before relying on it; its worst case is -$153. The listing's 5th bedroom is an office, and I checked that this barely changes the rent estimate. The five 2026 McKinney builder-plan listings read as model-plan pitches, so confirm each house is actually finished before counting any rent.
 
-Not visible in the data (check for the ones you pursue)
-- MUD or PID district taxes. No description mentions them, but the listing data cannot see them. Ask for the tax certificate.
-- The actual tax rates used on resales come from the seller's tax bill and may include homestead exemptions an investor will not get; treat them as a floor.
-- Rents are asking rents for similar homes, not leases. Verify with a local property manager.
+Unverified: completion of those 2026 builds, MUD/PID taxes, homestead effects in "actual" tax, achieved rent. Credits spent: 0 live calls.
