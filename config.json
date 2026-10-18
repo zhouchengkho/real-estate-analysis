@@ -66,8 +66,6 @@
   },
   "rent": {
     "property_types": "House,Townhome",
-    "sqft_tolerance": 0.25,
-    "min_comps": 4,
     "fetch_cities": [
       "Celina, TX",
       "McKinney, TX",
@@ -85,8 +83,7 @@
   },
   "stress": {
     "management_rate_pct": 8.0,
-    "vacancy_rate_pct": 7.0,
-    "rent_haircut_pct": 3.0
+    "vacancy_rate_pct": 7.0
   },
   "cache_ttl_days": {
     "sale": 1,

@@ -94,3 +94,27 @@ class TestSamePlanAndIncentives(unittest.TestCase):
         self.assertTrue(description_flags("Opendoor will contribute $5,000 towards a rate buy-down")["incentives_mentioned"])
         self.assertTrue(description_flags("Seller concessions available")["incentives_mentioned"])
         self.assertFalse(description_flags("Spacious kitchen and large yard")["incentives_mentioned"])
+
+
+class TestBreakevenPrice(unittest.TestCase):
+    def test_cash_flow_is_zero_at_breakeven_price(self):
+        base = score_candidate({"price": 400_000.0, "hoa_monthly": 60}, monthly_rent=3000.0, assumptions=ASSUMPTIONS)
+        at_price = score_candidate({"price": float(base["breakeven_price"]), "hoa_monthly": 60}, monthly_rent=3000.0, assumptions=ASSUMPTIONS)
+        self.assertAlmostEqual(at_price["monthly_cash_flow"], 0, delta=1.0)
+
+    def test_discount_needed_is_positive_when_cash_flow_negative(self):
+        scored = score_candidate({"price": 600_000.0}, monthly_rent=2000.0, assumptions=ASSUMPTIONS)
+        self.assertLess(scored["monthly_cash_flow"], 0)
+        self.assertGreater(scored["discount_needed_pct"], 0)
+
+
+class TestDiffRuns(unittest.TestCase):
+    def test_detects_added_removed_and_repriced(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+        from diff_runs import diff
+        old = {"1": {"price": "300000"}, "2": {"price": "250000"}, "3": {"price": "400000"}}
+        new = {"1": {"price": "290000"}, "3": {"price": "400000"}, "4": {"price": "350000"}}
+        added, removed, repriced = diff(old, new)
+        self.assertEqual([r["price"] for r in added], ["350000"])
+        self.assertEqual([r["price"] for r in removed], ["250000"])
+        self.assertEqual(len(repriced), 1)

@@ -1,0 +1,12 @@
+address,city,price,property_type,year_built,excluded_reason,url
+1118 Imperial Valley Ln,Frisco,480000.0,single_family,2010,pattern:55+,https://www.realtor.com/realestateandhomes-detail/1118-Imperial-Valley-Ln_Frisco_TX_75036_M76054-89486
+7973 Palmer Ct,Frisco,310000.0,single_family,2007,pattern:55+,https://www.realtor.com/realestateandhomes-detail/7973-Palmer-Ct_Frisco_TX_75036_M73565-64362
+960 Pasatiempo Dr,Frisco,429900.0,single_family,2008,pattern:55+,https://www.realtor.com/realestateandhomes-detail/960-Pasatiempo-Dr_Frisco_TX_75036_M86011-47610
+7994 Palmer Ct,Frisco,369000.0,single_family,2007,pattern:55+,https://www.realtor.com/realestateandhomes-detail/7994-Palmer-Ct_Frisco_TX_75036_M86244-48852
+7737 Longaberger Dr,Frisco,415000.0,single_family,2008,pattern:55+,https://www.realtor.com/realestateandhomes-detail/7737-Longaberger-Dr_Frisco_TX_75036_M85728-62760
+6008 Eagle Point Ln,Frisco,460000.0,single_family,2010,pattern:55+,https://www.realtor.com/realestateandhomes-detail/6008-Eagle-Point-Ln_Frisco_TX_75036_M76063-46603
+7927 Estancia Dr,Frisco,365000.0,single_family,2010,pattern:55+,https://www.realtor.com/realestateandhomes-detail/7927-Estancia-Dr_Frisco_TX_75036_M75250-30331
+534 Rockledge Ct,Frisco,425000.0,single_family,2006,pattern:55+,https://www.realtor.com/realestateandhomes-detail/534-Rockledge-Ct_Frisco_TX_75036_M87160-60062
+7444 Saint Petersburg Dr,Frisco,439000.0,single_family,2006,pattern:55+,https://www.realtor.com/realestateandhomes-detail/7444-Saint-Petersburg-Dr_Frisco_TX_75036_M87220-59878
+7881 Hogan Ct,Frisco,368000.0,single_family,2008,pattern:55+,https://www.realtor.com/realestateandhomes-detail/7881-Hogan-Ct_Frisco_TX_75036_M78802-93470
+192 River Hills Ct,McKinney,354900.0,single_family,2006,pattern:55+,https://www.realtor.com/realestateandhomes-detail/192-River-Hills-Ct_McKinney_TX_75069_M76124-96036

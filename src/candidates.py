@@ -179,7 +179,7 @@ def is_duplex(listing):
     return "duplex" in desc and not any(t in desc for t in MULTI_UNIT_TERMS)
 
 
-def screen_listing(listing, *, max_price, min_year_built, exclude_patterns, min_beds=None, allowed_cities=None, this_year=2026):
+def screen_listing(listing, *, max_price, min_year_built, exclude_patterns, min_beds=None, allowed_cities=None, max_year_built=None, this_year=2026):
     """Return None if the listing is a plausible rentable candidate, else a short reason string."""
     if listing["price"] is None or listing["sqft"] is None:
         return "missing_price_or_sqft"
@@ -190,6 +190,8 @@ def screen_listing(listing, *, max_price, min_year_built, exclude_patterns, min_
     if listing["price"] > max_price:
         return "over_price"
     if listing["year_built"] is None or listing["year_built"] < min_year_built:
+        return "year_built"
+    if max_year_built is not None and listing["year_built"] > max_year_built:
         return "year_built"
     if listing["year_built"] > this_year:
         return "future_year_built"

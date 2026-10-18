@@ -39,6 +39,13 @@ def score_candidate(candidate, *, monthly_rent, assumptions):
     rent_share = 1 - (assumptions["vacancy_rate_pct"] + assumptions["maintenance_rate_pct"] + assumptions["management_rate_pct"]) / 100
     breakeven_rent = (monthly_tax + monthly_insurance + hoa_monthly + mortgage_payment) / rent_share
 
+    # Cash flow is linear in price, so the price at which it hits zero has a closed form.
+    cost_per_price_dollar = (
+        (1 - assumptions["down_payment_pct"] / 100) * monthly_mortgage_payment(1.0, assumptions["interest_rate_pct"], assumptions["loan_term_years"])
+        + (assumptions["property_tax_rate_pct"] + assumptions["home_insurance_rate_pct"]) / 100 / 12
+    )
+    breakeven_price = (monthly_rent * rent_share - hoa_monthly) / cost_per_price_dollar
+
     annual_noi = (monthly_rent - operating_expenses) * 12
     cap_rate_pct = annual_noi / price * 100 if price else None
 
@@ -53,6 +60,8 @@ def score_candidate(candidate, *, monthly_rent, assumptions):
         "monthly_cash_flow": round(monthly_cash_flow, 2),
         "breakeven_rent": round(breakeven_rent, 2),
         "rent_cushion_pct": round((monthly_rent / breakeven_rent - 1) * 100, 1),
+        "breakeven_price": round(breakeven_price),
+        "discount_needed_pct": round((1 - breakeven_price / price) * 100, 1),
         "cap_rate_pct": round(cap_rate_pct, 2) if cap_rate_pct is not None else None,
         "cash_on_cash_pct": round(cash_on_cash_pct, 2) if cash_on_cash_pct is not None else None,
     }

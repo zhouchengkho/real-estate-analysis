@@ -15,7 +15,7 @@ from src.candidates import collapse_clones, collapse_same_plan, extract_detail_f
 from src.env import load_env
 from src.financials import score_candidate
 from src.realtor_client import get_details, search_listings
-from src.rent_model import estimate_listing_rent, usable_comps
+from src.rent_model import RentModel, usable_comps
 from src.request_budget import BudgetExceeded, RequestBudget
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -24,6 +24,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 def build_arg_parser():
     p = argparse.ArgumentParser(description="Search -> screen -> rent-estimate -> score -> detail pass -> shortlist.")
     p.add_argument("--config", default=str(PROJECT_ROOT / "config.json"))
+    p.add_argument("--run-name", default="", help="Suffix for the output folder, so experiments don't overwrite the main run")
     p.add_argument("--refresh", action="store_true", help="Ignore the cache and re-fetch everything (spends credits)")
     p.add_argument("--monthly-request-limit", type=int, default=250)
     return p
@@ -61,13 +62,16 @@ def slug(text):
 
 def fetch_sale_listings(caller, api_key, cfg):
     f = cfg["filters"]
+    max_year = f.get("max_year_built")
+    year_range = f"min:{f['min_year_built']}" + (f",max:{max_year}" if max_year else "")
+    year_label = f"{f['min_year_built']}_{max_year}" if max_year else f"{f['min_year_built']}_up"
     listings = {}
     for city in cfg["cities"]:
         for page in range(1, f["max_pages_per_city"] + 1):
             raw = caller.call(
-                "sale", f"sale_{slug(city)}_p{page}", search_listings, api_key, city,
+                "sale", f"sale_{f['max_price']}_y{year_label}_{slug(city)}_p{page}", search_listings, api_key, city,
                 search_type="For_Sale", page=page, propertyType=f["property_types"],
-                priceRange=f"max:{f['max_price']}", yearBuiltRange=f"min:{f['min_year_built']}", pending="false",
+                priceRange=f"max:{f['max_price']}", yearBuiltRange=year_range, pending="false",
             )
             for r in raw.get("searchResults", []):
                 listing = parse_sale_listing(r)
@@ -83,7 +87,7 @@ def fetch_rent_comps(caller, api_key, cfg):
     comps = {}
     for city in rent["fetch_cities"]:
         raw = caller.call(
-            "rent", f"rent_v2_{slug(city)}", search_listings, api_key, city,
+            "rent", f"rent_y{cfg['filters']['min_year_built']}_{slug(city)}", search_listings, api_key, city,
             search_type="For_Rent", propertyType=rent["property_types"],
             daysOnMarketMax=rent["max_days_on_market"], yearBuiltRange=f"min:{cfg['filters']['min_year_built']}",
         )
@@ -91,13 +95,16 @@ def fetch_rent_comps(caller, api_key, cfg):
     return comps
 
 
-def score_with_stress(listing, rent, cfg, tax_rate_pct, hoa_monthly):
+def score_with_stress(listing, rents, cfg, tax_rate_pct, hoa_monthly):
+    """`rents` is the model's (median, p25, p75). Stress = 25th-percentile rent plus higher vacancy and management."""
     a = {**cfg["assumptions"], "property_tax_rate_pct": tax_rate_pct}
+    rent, rent_low, rent_high = rents
     scored = score_candidate({**listing, "hoa_monthly": hoa_monthly}, monthly_rent=rent, assumptions=a)
     s = cfg["stress"]
     stress_assumptions = {**a, "management_rate_pct": s["management_rate_pct"], "vacancy_rate_pct": s["vacancy_rate_pct"]}
-    stress = score_candidate({**listing, "hoa_monthly": hoa_monthly}, monthly_rent=rent * (1 - s["rent_haircut_pct"] / 100), assumptions=stress_assumptions)
-    return {**scored, "stress_cash_flow": stress["monthly_cash_flow"], "hoa_monthly": hoa_monthly, "tax_rate_pct": tax_rate_pct}
+    stress = score_candidate({**listing, "hoa_monthly": hoa_monthly}, monthly_rent=rent_low, assumptions=stress_assumptions)
+    return {**scored, "stress_cash_flow": stress["monthly_cash_flow"], "hoa_monthly": hoa_monthly, "tax_rate_pct": tax_rate_pct,
+            "rent_low": round(rent_low), "rent_high": round(rent_high)}
 
 
 def days_listed(list_date):
@@ -123,6 +130,11 @@ def flag_text(c):
     return ", ".join(flags)
 
 
+def cut_text(c):
+    cut = c.get("price_reduced_amount")
+    return f", cut ${cut:,.0f}" if cut else ""
+
+
 def money(x):
     return f"{'-' if x < 0 else ''}${abs(x):,.0f}"
 
@@ -135,17 +147,19 @@ def write_report(path, shortlist, funnel, cfg):
         f"Funnel: {funnel}", "",
         f"Base case: {a['down_payment_pct']:.0f}% down, {a['interest_rate_pct']}% / {a['loan_term_years']}yr, {a['closing_cost_pct']}% closing, vacancy {a['vacancy_rate_pct']}%, "
         f"maintenance {a['maintenance_rate_pct']}%, self-managed, insurance {a['home_insurance_rate_pct']}% of price. "
-        f"Stress case: management {s['management_rate_pct']}%, vacancy {s['vacancy_rate_pct']}%, rent {s['rent_haircut_pct']}% lower.", "",
+        f"Stress case: the rent model's 25th-percentile rent, management {s['management_rate_pct']}%, vacancy {s['vacancy_rate_pct']}%.", "",
         "Ranked by rent cushion (estimated rent vs the rent needed to break even), which does not favour expensive houses the way raw dollars of cash flow do. "
-        "Rent is a median of asking-rent comps (about 11% typical error), so ranks close together are not meaningfully different.", "",
-        "| # | Address | City | Price | Sqft | Bd | Est. rent | Breakeven rent | Cushion | Cash flow | Stress | HOA | Tax % | Days listed | Flags | Link |",
+        "Rent comes from a regression on asking-rent comps (about 10% typical error), so ranks close together are not meaningfully different. "
+        "'Price where cash flow = 0' is the most you could pay and still break even in the base case; a negative percentage is the discount from list you would need.", "",
+        "| # | Address | City | Price | Sqft | Bd | Rent (p25-p75) | Cushion | Cash flow | Stress | Price where cash flow = 0 (vs list) | HOA | Tax % | Listed | Flags | Link |",
         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for i, c in enumerate(shortlist, 1):
         lines.append(
-            f"| {i} | {c['address']} | {c['city']} | ${c['price']:,.0f} | {c['sqft']:,.0f} | {c['beds']:.0f} | ${c['estimated_monthly_rent']:,.0f} | "
-            f"${c['breakeven_rent']:,.0f} | {c['rent_cushion_pct']:+.1f}% | {money(c['monthly_cash_flow'])} | {money(c['stress_cash_flow'])} | "
-            f"${c['hoa_monthly']:.0f} | {c['tax_rate_pct']:.2f} ({c['tax_source']}) | {days_listed(c['list_date'])} | {flag_text(c)} | [listing]({c['url']}) |")
+            f"| {i} | {c['address']} | {c['city']} | ${c['price']:,.0f} | {c['sqft']:,.0f} | {c['beds']:.0f} | "
+            f"${c['estimated_monthly_rent']:,.0f} ({c['rent_low']:,}-{c['rent_high']:,}) | {c['rent_cushion_pct']:+.1f}% | {money(c['monthly_cash_flow'])} | {money(c['stress_cash_flow'])} | "
+            f"${c['breakeven_price']:,.0f} ({-c['discount_needed_pct']:+.0f}%) | ${c['hoa_monthly']:.0f} | {c['tax_rate_pct']:.2f} ({c['tax_source']}) | "
+            f"{days_listed(c['list_date'])}d{cut_text(c)} | {flag_text(c)} | [listing]({c['url']}) |")
     path.write_text("\n".join(lines) + "\n")
 
 
@@ -165,7 +179,7 @@ def main():
         print("REALTYAPI_API_KEY not set", file=sys.stderr)
         return 1
 
-    run_dir = PROJECT_ROOT / "runs" / datetime.date.today().isoformat()
+    run_dir = PROJECT_ROOT / "runs" / (datetime.date.today().isoformat() + (f"-{args.run_name}" if args.run_name else ""))
     run_dir.mkdir(parents=True, exist_ok=True)
     budget = RequestBudget(PROJECT_ROOT / ".request_budget.json", args.monthly_request_limit)
     caller = Caller(budget, PROJECT_ROOT / "cache", args.refresh, cfg["cache_ttl_days"])
@@ -182,24 +196,18 @@ def main():
     kept, screened_out = [], []
     for listing in deduped.values():
         reason = screen_listing(
-            listing, max_price=f["max_price"], min_year_built=f["min_year_built"],
+            listing, max_price=f["max_price"], min_year_built=f["min_year_built"], max_year_built=f.get("max_year_built"),
             exclude_patterns=cfg["exclude_description_patterns"], min_beds=f["min_beds"], allowed_cities=allowed_cities,
         )
         (screened_out if reason else kept).append({**listing, "excluded_reason": reason})
 
     # Preliminary pass: guessed per-city tax and default HOA, to decide who is worth a detail call.
-    rent_kwargs = {"sqft_tolerance": cfg["rent"]["sqft_tolerance"], "min_comps": cfg["rent"]["min_comps"]}
-    prelim, no_rent = [], []
+    model = RentModel(pooled_comps)
+    prelim = []
     for listing in kept:
-        rent, method, n = estimate_listing_rent(listing, comps_by_city.get(f"{listing['city']}, TX", []), **rent_kwargs)
-        if rent is None:
-            rent, method, n = estimate_listing_rent(listing, pooled_comps, **rent_kwargs)
-            method = f"pooled:{method}"
-        if rent is None:
-            no_rent.append(listing)
-            continue
         city_tax = a["property_tax_rate_pct_by_city"].get(listing["city"], a["property_tax_rate_pct"])
-        prelim.append({**listing, **score_with_stress(listing, rent, cfg, city_tax, a["hoa_default_monthly"]), "rent_method": method, "rent_comps": n})
+        prelim.append({**listing, **score_with_stress(listing, model.predict_listing(listing), cfg, city_tax, a["hoa_default_monthly"]),
+                       "rent_method": f"regression(n={model.n})"})
     prelim = collapse_clones(prelim)
     prelim.sort(key=lambda c: c["rent_cushion_pct"], reverse=True)
 
@@ -210,7 +218,7 @@ def main():
         city_tax = a["property_tax_rate_pct_by_city"].get(p["city"], a["property_tax_rate_pct"])
         use_actual = bool(facts["tax_rate_pct"]) and facts["tax_rate_pct"] >= rules["min_credible_rate_pct"] and p["year_built"] <= rules["max_year_built"]
         hoa_known = facts["hoa_monthly"] is not None
-        scored = score_with_stress(p, p["estimated_monthly_rent"], cfg, facts["tax_rate_pct"] if use_actual else city_tax,
+        scored = score_with_stress(p, (p["estimated_monthly_rent"], p["rent_low"], p["rent_high"]), cfg, facts["tax_rate_pct"] if use_actual else city_tax,
                                    facts["hoa_monthly"] if hoa_known else a["hoa_default_monthly"])
         gap = None if p["is_new_construction"] or not p["realtor_estimate"] else round((p["realtor_estimate"] / p["price"] - 1) * 100, 1)
         final.append({**p, **scored, "tax_source": "actual" if use_actual else "city assumption",
@@ -218,16 +226,18 @@ def main():
     final.sort(key=lambda c: c["rent_cushion_pct"], reverse=True)
     shortlist = collapse_same_plan(final)[: cfg["shortlist_size"]]
 
-    cols = ["property_id", "address", "city", "zip", "county", "price", "sqft", "beds", "baths", "year_built", "estimated_monthly_rent",
+    cols = ["property_id", "address", "city", "zip", "county", "price", "sqft", "beds", "baths", "year_built", "estimated_monthly_rent", "rent_low", "rent_high", "breakeven_price", "discount_needed_pct",
             "breakeven_rent", "rent_cushion_pct", "monthly_cash_flow", "stress_cash_flow", "cap_rate_pct", "hoa_monthly", "hoa_source",
-            "tax_rate_pct", "tax_source", "rent_method", "rent_comps", "clone_count", "is_new_construction", "mud_pid_mentioned",
+            "tax_rate_pct", "tax_source", "rent_method", "clone_count", "price_reduced_amount", "list_date", "is_new_construction", "mud_pid_mentioned",
             "tenant_occupied", "has_specials", "incentives_mentioned", "address_city", "estimate_gap_pct", "url"]
     write_csv(run_dir / "candidates_scored.csv", final, cols)
     write_csv(run_dir / "screened_out.csv", screened_out, ["address", "city", "price", "property_type", "year_built", "excluded_reason", "url"])
     (run_dir / "shortlist.json").write_text(json.dumps(shortlist, indent=2))
     (run_dir / "run_config.json").write_text(json.dumps({"run_at": datetime.datetime.now().isoformat(timespec="seconds"), **cfg}, indent=2))
-    funnel = (f"{len(deduped)} unique listings, {len(kept)} passed screening, {len(prelim)} after collapsing identical builder homes "
-              f"({len(no_rent)} had no rent estimate), top {len(final)} checked against real tax/HOA")
+    write_csv(run_dir / "listings_snapshot.csv", prelim, ["property_id", "address", "city", "zip", "price", "price_reduced_amount", "list_date",
+                                                          "sqft", "beds", "year_built", "estimated_monthly_rent", "rent_cushion_pct", "breakeven_price", "url"])
+    funnel = (f"{len(deduped)} unique listings, {len(kept)} passed screening, {len(prelim)} after collapsing identical builder homes, "
+              f"top {len(final)} checked against real tax/HOA")
     write_report(run_dir / "report.md", shortlist, funnel, cfg)
 
     print(f"\n{funnel}")

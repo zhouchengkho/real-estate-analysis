@@ -10,7 +10,7 @@ Scripted funnel (`src/pipeline.py`) followed by an agent review of the shortlist
 ## Before running
 1. Needs `REALTYAPI_API_KEY` in `.env` (copy `.env.example`; never commit `.env`). Python 3 with `requests`; no venv or sudo is available, so use `python3 -I`.
 2. Check credits: `.request_budget.json` holds the last vendor-reported usage (plan: 250/month, 1 credit per call, a failed call costs nothing). If it is missing, assume the full 250.
-3. Cost: responses are cached in `cache/` (gitignored) with per-kind lifetimes in `config.json` (`cache_ttl_days`): sale searches 1 day, rent comps 30 days, property details 180 days. A fully cold run is about 45 credits (11 sale searches, 5 rent searches, up to 25 detail calls). A repeat run on the same day costs 0, and later runs cost roughly 11 plus any new detail calls. Tell the user the expected cost before any run that will make live calls, and never exceed what they approve. Use `--refresh` only when the user wants everything re-fetched.
+3. Cost: responses are cached in `cache/` (gitignored) with per-kind lifetimes in `config.json` (`cache_ttl_days`): sale searches 1 day, rent comps 30 days, property details 180 days. A fully cold run is about 45 credits (11 sale searches, 5 rent searches, up to 25 detail calls). Cache labels include the price and year filters, so changing those re-fetches. A repeat run on the same day costs 0, and later runs cost roughly 11 plus any new detail calls. Tell the user the expected cost before any run that will make live calls, and never exceed what they approve. Use `--refresh` only when the user wants everything re-fetched.
 
 ## Run
 ```bash
@@ -19,7 +19,7 @@ python3 -I src/pipeline.py                    # filters, cities, assumptions all
 ```
 Outputs in `runs/<date>/`: `report.md` (table), `shortlist.json` (includes full descriptions), `candidates_scored.csv` (detail-pass rows), `screened_out.csv` (why each listing was dropped), `run_config.json`.
 
-Ranking is by rent cushion (estimated rent vs the rent needed to break even), not dollars of cash flow, because dollars just favour the cheapest house. `Stress` is cash flow with 8% management, 7% vacancy and 3% lower rent; a pick that is only positive in the base case is marginal. Rent has about 11% typical error, so neighbouring ranks are not meaningfully different.
+Rent comes from a regression (`RentModel`: log size, beds, build year, ZIP; ~10% leave-one-out error) fit on the fetched rent comps, which also gives a 25th-75th percentile band. `Stress` uses the 25th-percentile rent plus 8% management and 7% vacancy. Ranking is by rent cushion (estimated rent vs the rent needed to break even), not dollars of cash flow, because dollars just favour the cheapest house. A pick that is only positive in the base case is marginal. The report also shows the price at which cash flow is zero, which is the negotiation target. Rent has about 10% typical error, so neighbouring ranks are not meaningfully different.
 
 ## Agent review (required, not optional)
 Read `shortlist.json`. For each listing check the description for what numbers cannot show, and write findings to `runs/<date>/review.md`:
@@ -34,7 +34,12 @@ Then report the top picks, state plainly if nothing cash-flows (at 25% down / 7.
 - Use `realtor.realtyapi.io` (src/realtor_client.py). The `redfin.realtyapi.io` rental search returns no prices and is useless for rent; Redfin sale search works but lacks descriptions.
 - Never send `page=1` explicitly. Back-to-back calls can return a spurious `401 Not enough credits`; `_get` already retries with backoff. Do not "fix" it by spending credits.
 - Tax: the real rate (tax / assessment) is used only for homes built 2023 or earlier with a plausible rate; newer homes use per-city assumptions in `config.json` because their tax history is land-only. MUD/PID district taxes are invisible to the data (the report flags when the description mentions them). A missing HOA is imputed at `hoa_default_monthly` and flagged `HOA assumed`. State these limits whenever you show cash flow.
-- Rent is the median of asking-rent comps (fresh listings, built 2011+; not achieved rents). Comps are fetched only for the cities in `rent.fetch_cities`; other cities use the pooled comps. Duplexes: essentially none exist at <= $500k built 2011+, so expect zero.
+- Rent comes from asking-rent comps (listed within 90 days, built 2011+; not achieved rents), fetched only for the cities in `rent.fetch_cities` and pooled into one model; a ZIP the comps never saw gets the average ZIP effect. Duplexes: essentially none exist at <= $500k built 2011+, so expect zero.
 - The API's `address.city` is a mailing city and is wrong for about 14% of listings (e.g. "Weston" for Celina, "Princeton" for McKinney 75071, "Celina" for Aubrey). The pipeline takes the city from the listing URL, which agrees with the zip. Keep it that way, since tax and rent assumptions key on city.
 - "Actual" tax rates come from the seller's tax bill and may include homestead exemptions an investor will not get, so treat them as a floor.
 - Change assumptions only in `config.json`, and say which you changed. Add a test for any new screening or math logic.
+
+## Tools (no API credits)
+- `python3 -I tools/eval_rent_model.py` - leave-one-out error of the rent estimators on cached comps. Run after changing the rent model.
+- `python3 -I tools/diff_runs.py runs/<old> runs/<new>` - new listings, delistings and price changes between two runs (uses `listings_snapshot.csv`).
+- What-if runs: copy `config.json`, change filters, and run with `--config other.json --run-name label` so the main report is not overwritten. `config_experiment_2000_2010.json` is an example; it showed homes built 2000-2010 yield worse than 2011+ (best cushion -1.5% vs +5.8%), so the age cutoff is not costing yield.

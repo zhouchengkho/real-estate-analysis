@@ -87,3 +87,47 @@ class TestExtractDetailFacts(unittest.TestCase):
     def test_missing_data_returns_none(self):
         from src.candidates import extract_detail_facts
         self.assertEqual(extract_detail_facts({"detail": {}}), {"hoa_monthly": None, "tax_rate_pct": None})
+
+
+class TestRentModel(unittest.TestCase):
+    def comps(self):
+        import random
+        rng = random.Random(1)
+        out = []
+        for _ in range(300):
+            sqft = rng.uniform(1000, 3500)
+            zip_code = rng.choice(["75069", "75071"])
+            rent = 0.9 * sqft ** 0.8 * (1.15 if zip_code == "75071" else 1.0) * rng.uniform(0.95, 1.05)
+            out.append({"price": rent, "sqft": sqft, "beds": round(sqft / 700), "year_built": 2020, "zip": zip_code})
+        return out
+
+    def test_learns_size_and_zip_effects(self):
+        from src.rent_model import RentModel
+        model = RentModel(self.comps())
+        low_zip, _, _ = model.predict(3, 2000, 2020, "75069")
+        high_zip, _, _ = model.predict(3, 2000, 2020, "75071")
+        self.assertGreater(high_zip, low_zip * 1.08)
+        small, _, _ = model.predict(2, 1200, 2020, "75069")
+        large, _, _ = model.predict(4, 2800, 2020, "75069")
+        self.assertGreater(large, small * 1.3)
+
+    def test_interval_brackets_median(self):
+        from src.rent_model import RentModel
+        mid, low, high = RentModel(self.comps()).predict(3, 2000, 2020, "75069")
+        self.assertLess(low, mid)
+        self.assertGreater(high, mid)
+
+    def test_unseen_zip_still_predicts(self):
+        from src.rent_model import RentModel
+        model = RentModel(self.comps())
+        unseen, _, _ = model.predict(3, 2000, 2020, "99999")
+        low_zip, _, _ = model.predict(3, 2000, 2020, "75069")
+        high_zip, _, _ = model.predict(3, 2000, 2020, "75071")
+        self.assertTrue(low_zip < unseen < high_zip)
+
+    def test_duplex_doubles_a_half_size_unit(self):
+        from src.rent_model import RentModel
+        model = RentModel(self.comps())
+        duplex = {"property_type": "multi_family", "beds": 4, "sqft": 2400, "year_built": 2020, "zip": "75069"}
+        unit, _, _ = model.predict(2, 1200, 2020, "75069")
+        self.assertAlmostEqual(model.predict_listing(duplex)[0], 2 * unit, places=4)
