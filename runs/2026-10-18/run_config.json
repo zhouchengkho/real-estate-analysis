@@ -1,0 +1,97 @@
+{
+  "run_at": "2026-10-18T05:05:08",
+  "cities": [
+    "Carrollton, TX",
+    "Richardson, TX",
+    "Plano, TX",
+    "Frisco, TX",
+    "McKinney, TX",
+    "Allen, TX",
+    "Prosper, TX",
+    "Celina, TX",
+    "Melissa, TX"
+  ],
+  "filters": {
+    "max_price": 500000,
+    "min_year_built": 2011,
+    "property_types": "House,Multi_Family",
+    "max_pages_per_city": 3,
+    "min_beds": null
+  },
+  "exclude_description_patterns": [
+    "auction",
+    "opening bid",
+    "shovel",
+    "lot purchase",
+    "build your",
+    "to be built",
+    "pre-construction",
+    "preconstruction",
+    "vacant land",
+    "land only",
+    "buy the lot",
+    "lots 1",
+    "bring your own builder",
+    "available as a lot",
+    "tear down",
+    "teardown",
+    "55+",
+    "55 and over",
+    "55 and older",
+    "active adult",
+    "age-restricted",
+    "age restricted"
+  ],
+  "assumptions": {
+    "down_payment_pct": 25.0,
+    "loan_term_years": 30,
+    "interest_rate_pct": 7.5,
+    "closing_cost_pct": 3.0,
+    "vacancy_rate_pct": 5.0,
+    "maintenance_rate_pct": 8.0,
+    "management_rate_pct": 0.0,
+    "property_tax_rate_pct": 2.1,
+    "home_insurance_rate_pct": 0.9,
+    "property_tax_rate_pct_by_city": {
+      "Carrollton": 2.1,
+      "Richardson": 2.2,
+      "Plano": 2.0,
+      "Frisco": 2.0,
+      "McKinney": 1.85,
+      "Allen": 2.1,
+      "Prosper": 1.95,
+      "Celina": 2.05,
+      "Melissa": 1.95
+    },
+    "hoa_default_monthly": 50
+  },
+  "rent": {
+    "property_types": "House,Townhome",
+    "sqft_tolerance": 0.25,
+    "min_comps": 4,
+    "fetch_cities": [
+      "Celina, TX",
+      "McKinney, TX",
+      "Melissa, TX",
+      "Frisco, TX",
+      "Prosper, TX"
+    ],
+    "max_days_on_market": 90
+  },
+  "shortlist_size": 12,
+  "detail_pool_size": 25,
+  "tax_actual_rules": {
+    "min_credible_rate_pct": 1.5,
+    "max_year_built": 2023
+  },
+  "stress": {
+    "management_rate_pct": 8.0,
+    "vacancy_rate_pct": 7.0,
+    "rent_haircut_pct": 3.0
+  },
+  "cache_ttl_days": {
+    "sale": 1,
+    "rent": 30,
+    "details": 180
+  }
+}

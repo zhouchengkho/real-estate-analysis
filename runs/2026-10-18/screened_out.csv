@@ -1,0 +1,98 @@
+address,city,price,property_type,year_built,excluded_reason,url
+2317 Cortellia St,Plano,380000.0,multi_family,2017,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/2317-Cortellia-St_Plano_TX_75074_M77856-26938
+8188 Harlow Ln,Frisco,499900.0,single_family,2017,pattern:55+,https://www.realtor.com/realestateandhomes-detail/8188-Harlow-Ln_Frisco_TX_75036_M85680-96783
+8873 Shore Crest Rd,Frisco,449000.0,single_family,2018,pattern:55+,https://www.realtor.com/realestateandhomes-detail/8873-Shore-Crest-Rd_Frisco_TX_75036_M78922-10499
+6445 Paragon Dr,Frisco,375000.0,single_family,2015,pattern:55+,https://www.realtor.com/realestateandhomes-detail/6445-Paragon-Dr_Frisco_TX_75036_M71037-02225
+2941 Oyster Bay Dr,Frisco,415000.0,single_family,2013,pattern:55+,https://www.realtor.com/realestateandhomes-detail/2941-Oyster-Bay-Dr_Frisco_TX_75036_M77914-63782
+2948 Oyster Bay Dr,Frisco,419999.0,single_family,2013,pattern:55+,https://www.realtor.com/realestateandhomes-detail/2948-Oyster-Bay-Dr_Frisco_TX_75036_M77562-10200
+3206 Full Sail Ln,Frisco,475000.0,single_family,2017,pattern:55+,https://www.realtor.com/realestateandhomes-detail/3206-Full-Sail-Ln_Frisco_TX_75036_M85421-22421
+7740 Gulf Breeze Ln,Frisco,400000.0,single_family,2016,pattern:55+,https://www.realtor.com/realestateandhomes-detail/7740-Gulf-Breeze-Ln_Frisco_TX_75036_M71044-98781
+7409 Kite Ln,Frisco,349000.0,single_family,2013,pattern:55+,https://www.realtor.com/realestateandhomes-detail/7409-Kite-Ln_Frisco_TX_75036_M83478-98444
+7579 Kite Ln,Frisco,325000.0,single_family,2012,pattern:55+,https://www.realtor.com/realestateandhomes-detail/7579-Kite-Ln_Frisco_TX_75036_M83477-49380
+1790 Bentwater Ln,Frisco,489000.0,single_family,2019,pattern:55+,https://www.realtor.com/realestateandhomes-detail/1790-Bentwater-Ln_Frisco_TX_75036_M92798-60116
+2490 Honeybee Ln,Frisco,330000.0,single_family,2013,pattern:55+,https://www.realtor.com/realestateandhomes-detail/2490-Honeybee-Ln_Frisco_TX_75036_M77904-20335
+1898 Beachside Dr,Frisco,399900.0,single_family,2016,pattern:55+,https://www.realtor.com/realestateandhomes-detail/1898-Beachside-Dr_Frisco_TX_75036_M81639-90315
+1843 Windy Hill Dr,Frisco,449900.0,single_family,2011,pattern:55+,https://www.realtor.com/realestateandhomes-detail/1843-Windy-Hill-Dr_Frisco_TX_75036_M88608-69921
+7420 Wiley Ln,Frisco,374999.0,single_family,2012,pattern:active adult,https://www.realtor.com/realestateandhomes-detail/7420-Wiley-Ln_Frisco_TX_75036_M70561-04415
+3060 Oyster Bay Dr,Frisco,340000.0,single_family,2015,pattern:55+,https://www.realtor.com/realestateandhomes-detail/3060-Oyster-Bay-Dr_Frisco_TX_75036_M88698-72350
+1681 Port Royal Ln,Frisco,395000.0,single_family,2019,pattern:55+,https://www.realtor.com/realestateandhomes-detail/1681-Port-Royal-Ln_Frisco_TX_75036_M92459-34447
+7536 Wiley Ln,Frisco,393900.0,single_family,2012,pattern:55+,https://www.realtor.com/realestateandhomes-detail/7536-Wiley-Ln_Frisco_TX_75036_M84287-39645
+8730 Silent River Rd,Frisco,488000.0,single_family,2019,pattern:55+,https://www.realtor.com/realestateandhomes-detail/8730-Silent-River-Rd_Frisco_TX_75036_M98636-27275
+2325 Beachfront Dr,Frisco,330000.0,single_family,2015,pattern:active adult,https://www.realtor.com/realestateandhomes-detail/2325-Beachfront-Dr_Frisco_TX_75036_M89365-67046
+8915 Twin Pines Ln,Frisco,389900.0,single_family,2018,pattern:55+,https://www.realtor.com/realestateandhomes-detail/8915-Twin-Pines-Ln_Frisco_TX_75036_M80545-02975
+7928 Cool River Dr,Frisco,379000.0,single_family,2016,pattern:55+,https://www.realtor.com/realestateandhomes-detail/7928-Cool-River-Dr_Frisco_TX_75036_M85665-68880
+1562 Troon Dr,Frisco,345000.0,single_family,2011,pattern:55+,https://www.realtor.com/realestateandhomes-detail/1562-Troon-Dr_Frisco_TX_75036_M88576-65050
+146 Montague Ln,Frisco,350000.0,single_family,2014,pattern:55+,https://www.realtor.com/realestateandhomes-detail/146-Montague-Ln_Frisco_TX_75036_M86916-34820
+7601 Gulf Breeze Ln,Frisco,339900.0,single_family,2016,pattern:55+,https://www.realtor.com/realestateandhomes-detail/7601-Gulf-Breeze-Ln_Frisco_TX_75036_M73287-67118
+9221 Refuge Way,McKinney,450000.0,single_family,2022,pattern:55+,https://www.realtor.com/realestateandhomes-detail/9221-Refuge-Way_McKinney_TX_75071_M99775-11660
+424 Long Pines Dr,McKinney,415000.0,single_family,2023,pattern:55+,https://www.realtor.com/realestateandhomes-detail/424-Long-Pines-Dr_McKinney_TX_75071_M94242-84095
+321 Cloverdale Ln,McKinney,494990.0,single_family,2026,pattern:55+,https://www.realtor.com/realestateandhomes-detail/321-Cloverdale-Ln_McKinney_TX_75071_M99210-87356
+805 Hearthside Way,McKinney,410000.0,single_family,2022,pattern:55+,https://www.realtor.com/realestateandhomes-detail/805-Hearthside-Way_McKinney_TX_75071_M78910-52289
+3700 Creek View Dr,McKinney,400000.0,single_family,2026,pattern:55+,https://www.realtor.com/realestateandhomes-detail/3700-Creek-View-Dr_McKinney_TX_75071_M78904-93300
+9232 Riverlight Rd,McKinney,382500.0,single_family,2023,pattern:55+,https://www.realtor.com/realestateandhomes-detail/9232-Riverlight-Rd_McKinney_TX_75071_M98898-39522
+9109 Tranquil Trl,McKinney,359900.0,single_family,2019,pattern:55+,https://www.realtor.com/realestateandhomes-detail/9109-Tranquil-Trl_McKinney_TX_75071_M96806-35642
+921 Hearthside Way,McKinney,348950.0,single_family,2021,pattern:55+,https://www.realtor.com/realestateandhomes-detail/921-Hearthside-Way_McKinney_TX_75071_M78911-64087
+320 Terra Verde Ln,McKinney,399000.0,single_family,2012,pattern:55+,https://www.realtor.com/realestateandhomes-detail/320-Terra-Verde-Ln_McKinney_TX_75069_M84840-42304
+316 Terra Verde Ln,McKinney,380000.0,single_family,2012,pattern:55+,https://www.realtor.com/realestateandhomes-detail/316-Terra-Verde-Ln_McKinney_TX_75069_M84841-91368
+4117 Picton Ave,Aubrey,379990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/4117-Picton-Ave_Aubrey_TX_76227_M94049-26538
+4905 Dee St,Celina,499875.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4905-Dee-St_Celina_TX_75009_M95860-31746
+4153 Agatha Ln,Aubrey,425000.0,single_family,2019,outside_corridor,https://www.realtor.com/realestateandhomes-detail/4153-Agatha-Ln_Aubrey_TX_76227_M92912-22793
+6105 Hightower St,Aubrey,385000.0,single_family,2020,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6105-Hightower-St_Aubrey_TX_76227_M95767-52478
+6317 Crownmere Dr,Aubrey,319999.0,single_family,2019,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6317-Crownmere-Dr_Aubrey_TX_76227_M97417-85858
+4709 London Ave,Aubrey,375000.0,single_family,2018,outside_corridor,https://www.realtor.com/realestateandhomes-detail/4709-London-Ave_Aubrey_TX_76227_M94936-71668
+4529 Conrad Ave,Aubrey,325000.0,single_family,2019,outside_corridor,https://www.realtor.com/realestateandhomes-detail/4529-Conrad-Ave_Aubrey_TX_76227_M79423-69754
+1257 Bogart Way,Celina,324900.0,single_family,2024,pattern:active adult,https://www.realtor.com/realestateandhomes-detail/1257-Bogart-Way_Celina_TX_75009_M95376-52912
+6204 Cheshire St,Aubrey,330000.0,single_family,2020,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6204-Cheshire-St_Aubrey_TX_76227_M92287-02990
+6317 Tudor Pl,Aubrey,345000.0,single_family,2021,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6317-Tudor-Pl_Aubrey_TX_76227_M98537-51078
+6101 Brunswick Dr,Aubrey,359900.0,single_family,2018,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6101-Brunswick-Dr_Aubrey_TX_76227_M98887-72835
+6038 Priory Dr,Aubrey,375900.0,single_family,2021,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6038-Priory-Dr_Aubrey_TX_76227_M98907-87204
+6221 Painswick Dr,Aubrey,325000.0,single_family,2019,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6221-Painswick-Dr_Aubrey_TX_76227_M99847-47564
+4336 Westminster Ave,Aubrey,475000.0,single_family,2022,outside_corridor,https://www.realtor.com/realestateandhomes-detail/4336-Westminster-Ave_Aubrey_TX_76227_M95001-14835
+4813 Cleves Ave,Aubrey,329900.0,single_family,2020,outside_corridor,https://www.realtor.com/realestateandhomes-detail/4813-Cleves-Ave_Aubrey_TX_76227_M91585-51690
+6201 Cheshire St,Aubrey,425000.0,single_family,2020,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6201-Cheshire-St_Aubrey_TX_76227_M97742-46220
+4534 Kipling Ave,Aubrey,370000.0,single_family,2018,outside_corridor,https://www.realtor.com/realestateandhomes-detail/4534-Kipling-Ave_Aubrey_TX_76227_M97273-92393
+6229 Lassen Ct,Aubrey,409000.0,single_family,2024,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6229-Lassen-Ct_Aubrey_TX_76227_M93418-84715
+6325 Windsor Ln,Aubrey,429000.0,single_family,2021,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6325-Windsor-Ln_Aubrey_TX_76227_M91790-49803
+4100 Princess Ln,Celina,484087.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4100-Princess-Ln_Celina_TX_75009_M95857-06915
+6308 Aston Dr,Aubrey,350385.0,single_family,2021,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6308-Aston-Dr_Aubrey_TX_76227_M99323-32304
+5901 Priory Dr,Aubrey,346000.0,single_family,2021,outside_corridor,https://www.realtor.com/realestateandhomes-detail/5901-Priory-Dr_Aubrey_TX_76227_M97264-96309
+6010 Pensby Dr,Aubrey,429000.0,single_family,2020,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6010-Pensby-Dr_Aubrey_TX_76227_M90786-68273
+5933 Rostherne Dr,Aubrey,382000.0,single_family,2023,outside_corridor,https://www.realtor.com/realestateandhomes-detail/5933-Rostherne-Dr_Aubrey_TX_76227_M94873-20694
+6409 Windsor Ln,Aubrey,335000.0,single_family,2021,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6409-Windsor-Ln_Aubrey_TX_76227_M98975-89682
+5029 Salinger Dr,Aubrey,359900.0,single_family,2021,outside_corridor,https://www.realtor.com/realestateandhomes-detail/5029-Salinger-Dr_Aubrey_TX_76227_M93342-38494
+5005 Salinger Dr,Aubrey,455000.0,single_family,2020,outside_corridor,https://www.realtor.com/realestateandhomes-detail/5005-Salinger-Dr_Aubrey_TX_76227_M94029-49553
+4148 Agatha Ln,Aubrey,345000.0,single_family,2019,outside_corridor,https://www.realtor.com/realestateandhomes-detail/4148-Agatha-Ln_Aubrey_TX_76227_M90258-61551
+6518 Tudor Pl,Aubrey,365000.0,single_family,2022,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6518-Tudor-Pl_Aubrey_TX_76227_M93213-33675
+3910 Faulkner Ave,Aubrey,385000.0,single_family,2023,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3910-Faulkner-Ave_Aubrey_TX_76227_M96521-35001
+201 Country Ct,Celina,390999.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/201-Country-Ct_Celina_TX_75009_M90419-28969
+3938 Aintree Ave,Aubrey,320000.0,single_family,2021,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3938-Aintree-Ave_Aubrey_TX_76227_M91450-76012
+5812 Painswick Dr,Aubrey,419000.0,single_family,2020,outside_corridor,https://www.realtor.com/realestateandhomes-detail/5812-Painswick-Dr_Aubrey_TX_76227_M99749-86072
+5829 Pensby Dr,Aubrey,339999.0,single_family,2020,outside_corridor,https://www.realtor.com/realestateandhomes-detail/5829-Pensby-Dr_Aubrey_TX_76227_M92181-41618
+4324 Westminster Ave,Aubrey,499000.0,single_family,2022,outside_corridor,https://www.realtor.com/realestateandhomes-detail/4324-Westminster-Ave_Aubrey_TX_76227_M91595-53124
+5805 Pensby Dr,Aubrey,469990.0,single_family,2021,outside_corridor,https://www.realtor.com/realestateandhomes-detail/5805-Pensby-Dr_Aubrey_TX_76227_M98820-33282
+5020 Wilder Ave,Aubrey,470000.0,single_family,2020,outside_corridor,https://www.realtor.com/realestateandhomes-detail/5020-Wilder-Ave_Aubrey_TX_76227_M97525-14950
+4542 Kipling Ave,Aubrey,500000.0,single_family,2019,outside_corridor,https://www.realtor.com/realestateandhomes-detail/4542-Kipling-Ave_Aubrey_TX_76227_M94276-09569
+6321 Wales St,Aubrey,369000.0,single_family,2021,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6321-Wales-St_Aubrey_TX_76227_M99788-08914
+2804 Champion Way,Celina,478950.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/2804-Champion-Way_Celina_TX_75009_M95871-31922
+6037 Warrington St,Aubrey,479000.0,single_family,2023,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6037-Warrington-St_Aubrey_TX_76227_M91309-71853
+5025 Salinger Dr,Aubrey,349900.0,single_family,2021,outside_corridor,https://www.realtor.com/realestateandhomes-detail/5025-Salinger-Dr_Aubrey_TX_76227_M90352-64469
+6008 Fairholme Dr,Aubrey,405000.0,single_family,2022,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6008-Fairholme-Dr_Aubrey_TX_76227_M99415-06212
+3360 Winecup Rd,Celina,329130.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/3360-Winecup-Rd_Celina_TX_75009_M90909-83733
+1432 Clare Ct,Celina,459990.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/1432-Clare-Ct_Celina_TX_75009_M97872-40713
+1717 Topaz Trl,Celina,333990.0,single_family,2026,pattern:to be built,https://www.realtor.com/realestateandhomes-detail/1717-Topaz-Trl_Celina_TX_75009_M94208-35606
+6404 Cheshire St,Aubrey,419900.0,single_family,2019,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6404-Cheshire-St_Aubrey_TX_76227_M96998-21070
+5337 Hybern Ave,Aubrey,499990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/5337-Hybern-Ave_Aubrey_TX_76227_M98959-15064
+5005 Lily Creek Dr,Aubrey,494990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/5005-Lily-Creek-Dr_Aubrey_TX_76227_M91327-10001
+4898 Heirloom Ln,Celina,484897.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4898-Heirloom-Ln_Celina_TX_75009_M92397-90461
+4889 Dee St,Celina,485322.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4889-Dee-St_Celina_TX_75009_M94921-29414
+6208 Painswick Dr,Aubrey,435000.0,single_family,2020,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6208-Painswick-Dr_Aubrey_TX_76227_M95511-93885
+3129 Rock Rose Dr,Celina,352182.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/3129-Rock-Rose-Dr_Celina_TX_75009_M90795-84913
+5029 Clotho Rd,Aubrey,454990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/5029-Clotho-Rd_Aubrey_TX_76227_M92802-79368
+4108 Princess Ln,Celina,431712.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4108-Princess-Ln_Celina_TX_75009_M97745-62622
+4890 Heirloom Ln,Celina,470619.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4890-Heirloom-Ln_Celina_TX_75009_M97729-60283
+4906 Heirloom Ln,Celina,467317.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4906-Heirloom-Ln_Celina_TX_75009_M99734-63531
+4116 Princess Ln,Celina,473281.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4116-Princess-Ln_Celina_TX_75009_M93043-97085
+4113 Picton Ave,Aubrey,427167.0,single_family,2027,outside_corridor,https://www.realtor.com/realestateandhomes-detail/4113-Picton-Ave_Aubrey_TX_76227_M91849-79838
+4124 Buffalo Dr,Melissa,434490.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4124-Buffalo-Dr_Melissa_TX_75454_M94671-33775
+4112 Buffalo Dr,Melissa,454490.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4112-Buffalo-Dr_Melissa_TX_75454_M90665-47928
+2111 Stampede Dr,Melissa,331000.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/2111-Stampede-Dr_Melissa_TX_75454_M94852-33053
