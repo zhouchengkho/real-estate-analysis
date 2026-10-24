@@ -87,8 +87,12 @@ def parse_rent_comp(raw):
         "sqft": sqft,
         "price_per_sqft": price_per_sqft,
         "beds": _to_number(raw.get("beds")) if raw.get("beds") is not None else _midpoint(_to_number(raw.get("beds_min")), _to_number(raw.get("beds_max"))),
+        "baths": _to_number(raw.get("baths")) if raw.get("baths") is not None else _midpoint(_to_number(raw.get("baths_min")), _to_number(raw.get("baths_max"))),
+        "realtor_estimate": _to_number(raw.get("estimate")),
         "year_built": raw.get("year_built"),
         "property_type": raw.get("property_type"),
+        "lat": addr.get("latitude"),
+        "lon": addr.get("longitude"),
     }
 
 
@@ -119,6 +123,8 @@ def parse_sale_listing(raw):
         "price_per_sqft": round(price / sqft, 2) if price and sqft else None,
         "beds": _to_number(raw.get("beds")),
         "baths": _to_number(raw.get("baths")),
+        "lat": addr.get("latitude"),
+        "lon": addr.get("longitude"),
         "lot_sqft": _to_number(raw.get("lot_sqft")),
         "year_built": raw.get("year_built"),
         "property_type": raw.get("property_type"),

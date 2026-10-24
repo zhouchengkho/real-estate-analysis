@@ -91,7 +91,23 @@
       "Frisco, TX",
       "Prosper, TX"
     ],
-    "max_days_on_market": 90
+    "max_days_on_market": 90,
+    "spatial": {
+      "bandwidth_miles": 0.25,
+      "shrink": 1.0
+    },
+    "local": {
+      "targets": 40,
+      "cluster_radius_miles": 0.75,
+      "search_radius_miles": 1.5,
+      "max_calls": 22,
+      "cover_miles": 0.75
+    },
+    "model": {
+      "use_value": true,
+      "robust": true,
+      "band_scale": 1.08
+    }
   },
   "shortlist_size": 12,
   "tax_actual_rules": {
@@ -109,5 +125,8 @@
   "detail_check": {
     "min": 12,
     "max": 25
+  },
+  "ranking": {
+    "metric": "cash_on_cash_pct"
   }
 }

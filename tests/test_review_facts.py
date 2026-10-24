@@ -105,6 +105,30 @@ class TestNewRuleBasedChecks(unittest.TestCase):
         self.assertTrue(any("motivated seller" in n for n in home_notes(home(motivated_seller=True), CFG)))
 
 
+class TestLocalRentNote(unittest.TestCase):
+    def test_large_local_shift_is_reported_and_thin_evidence_is_called_out(self):
+        strong = home_notes(home(local_rent_adjust_pct=-5.4, local_rent_evidence=4.5), CFG)
+        self.assertTrue(any("moved -5% by nearby rentals" in n and "thin" not in n for n in strong))
+        thin = home_notes(home(local_rent_adjust_pct=9.8, local_rent_evidence=1.0), CFG)
+        self.assertTrue(any("+10%" in n and "thin evidence" in n for n in thin))
+
+    def test_small_or_missing_shift_is_not_mentioned(self):
+        self.assertFalse(any("nearby rentals" in n for n in home_notes(home(local_rent_adjust_pct=2.0, local_rent_evidence=3.0), CFG)))
+        self.assertFalse(any("nearby rentals" in n for n in home_notes(home(), CFG)))
+
+
+class TestValueEffectNote(unittest.TestCase):
+    def test_large_value_effect_is_reported_with_its_source(self):
+        estimate = home_notes(home(rent_value_effect_pct=-10.3, value_source="estimate"), CFG)
+        self.assertTrue(any("moved -10% by this home's value (Realtor's value estimate)" in n for n in estimate))
+        listed = home_notes(home(rent_value_effect_pct=-7.0, value_source="list price"), CFG)
+        self.assertTrue(any("list price (no Realtor value estimate)" in n for n in listed))
+
+    def test_small_or_missing_effect_is_not_mentioned(self):
+        self.assertFalse(any("by this home's value" in n for n in home_notes(home(rent_value_effect_pct=-3.0), CFG)))
+        self.assertFalse(any("by this home's value" in n for n in home_notes(home(), CFG)))
+
+
 class TestOfflineMode(unittest.TestCase):
     def test_offline_refuses_to_spend_a_credit_but_reads_the_cache(self):
         import json, tempfile

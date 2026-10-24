@@ -18,7 +18,7 @@ HOME = {
     "address": "1 <b>Main</b> St", "city": "McKinney", "url": "https://example.com/a?x=1&y=2", "price": 300000, "beds": 4, "sqft": 2000,
     "estimated_monthly_rent": 2800, "cap_rate_pct": 6.14, "rent_low": 2500, "rent_high": 3100, "monthly_cash_flow": -120, "stress_cash_flow": -500,
     "breakeven_price": 290000, "discount_needed_pct": 3.3, "list_date": "2026-09-01T00:00:00Z", "price_reduced_amount": 5000,
-    "year_built": 2025, "hoa_monthly": 53, "tax_rate_pct": 1.85, "tax_source": "city assumption", "rent_cushion_pct": 5.8,
+    "year_built": 2025, "hoa_monthly": 53, "tax_rate_pct": 1.85, "tax_source": "city assumption", "rent_cushion_pct": 5.8, "cash_on_cash_pct": 4.2,
 }
 CFG = {"assumptions": {"down_payment_pct": 25, "interest_rate_pct": 7.5, "loan_term_years": 30, "vacancy_rate_pct": 5, "maintenance_rate_pct": 8, "management_fee": {"type": "flat", "value": 120}},
        "stress": {"vacancy_rate_pct": 7}, "funnel": "10 listings"}
@@ -46,13 +46,25 @@ class TestEmailBodyIsReadableOnAPhone(unittest.TestCase):
 
     def test_card_shows_the_key_numbers_in_large_type(self):
         out = render_html([HOME], "f", CFG)
-        for label in ("Cash flow / mo", "Cap rate", "Worst case / mo", "Zero cash-flow price", "Est. rent / mo", "HOA / tax"):
+        for label in ("Cash-on-cash", "Cash flow / mo", "Cap rate", "Worst case / mo", "Zero cash-flow price", "Est. rent / mo", "HOA / tax"):
             self.assertIn(label, out)
         self.assertIn("6.1%", out)
         self.assertIn("font-size:21px", out)
 
+    def test_card_shows_a_location_line_when_there_is_location_data(self):
+        out = render_html([{**HOME, "schools": {"district": "Prosper Independent School District", "elementary": 9, "middle": 8, "high": 7},
+                            "flood_zone": "X (unshaded)"}], "f", CFG)
+        self.assertIn("<b>Location:</b>", out)
+        self.assertIn("Prosper ISD, nearest rated schools 9/8/7", out)
+        self.assertNotIn("<b>Location:</b>", render_html([HOME], "f", CFG))
+
+    def test_location_text_is_escaped(self):
+        out = render_html([{**HOME, "schools": {"district": "<b>X</b> Independent School District", "elementary": 1}}], "f", CFG)
+        self.assertNotIn("<b>X</b> ISD", out)
+
     def test_cap_rate_follows_cash_flow_in_the_card(self):
         out = render_html([HOME], "f", CFG)
+        self.assertLess(out.index("Cash-on-cash"), out.index("Cash flow / mo"))
         self.assertLess(out.index("Cash flow / mo"), out.index("Cap rate"))
         self.assertLess(out.index("Cap rate"), out.index("Worst case / mo"))
 
@@ -69,7 +81,7 @@ class TestTablePage(unittest.TestCase):
     def test_wide_table_scrolls_and_has_extra_columns(self):
         out = render_table_page([HOME], "f", CFG)
         self.assertIn("overflow-x:auto", out)
-        self.assertIn("min-width:2100px", out)
+        self.assertIn("min-width:2600px", out)
         for header in ("Built", "Tax %", "Tax source", "Price cut", "Worst case"):
             self.assertIn(f">{header}</th>", out)
         self.assertLess(out.index(">Cash flow</th>"), out.index(">Cap rate</th>"))

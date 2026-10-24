@@ -2,6 +2,7 @@ import argparse
 import csv
 import datetime
 import json
+import math
 import os
 import re
 import sys
@@ -14,7 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.candidates import collapse_clones, collapse_same_plan, extract_detail_facts, parse_rent_comp, parse_sale_listing, screen_listing
 from src.env import load_env
 from src.financials import score_candidate
-from src.realtor_client import get_details, search_listings
+from src.location import extract_location_facts, greedy_clusters, location_features, miles_between
+from src.realtor_client import get_details, search_by_coordinates, search_listings
 from src.report import days_listed, flag_text, write_report
 from src.review_facts import build_review_facts
 from src.rent_model import RentModel, usable_comps
@@ -22,6 +24,7 @@ from src.request_budget import BudgetExceeded, RequestBudget
 from src.selection import check_with_real_data
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+LOCAL_LABEL = re.compile(r"rentlocal_(-?\d+\.\d+)_(-?\d+\.\d+)_[\d.]+$")
 
 
 STOP_TEXT = {
@@ -51,6 +54,14 @@ class Caller:
         self.budget, self.cache_dir, self.refresh, self.ttl_days, self.offline = budget, cache_dir, refresh, ttl_days, offline
         self.live_calls, self.last_credit_info = 0, None
         cache_dir.mkdir(parents=True, exist_ok=True)
+
+    def fresh_labels(self, prefix, kind):
+        """Labels of cached responses starting with `prefix` that are still inside the `kind` lifetime."""
+        limit = time.time() - self.ttl_days[kind] * 86400
+        return sorted(p.stem for p in self.cache_dir.glob(f"{prefix}*.json") if p.stat().st_mtime >= limit)
+
+    def read(self, label):
+        return json.loads((self.cache_dir / f"{label}.json").read_text())
 
     def call(self, kind, label, fn, *args, **kwargs):
         path = self.cache_dir / f"{label}.json"
@@ -107,6 +118,9 @@ def fetch_rent_comps(caller, api_key, cfg):
             daysOnMarketMax=rent["max_days_on_market"], yearBuiltRange=f"min:{cfg['filters']['min_year_built']}",
         )
         comps[city] = usable_comps([parse_rent_comp(r) for r in raw.get("searchResults", [])])
+    seen = set()  # the same rental can come back from two cities' searches
+    for city, found in comps.items():
+        comps[city] = [c for c in found if c["property_id"] not in seen and not seen.add(c["property_id"])]
     return comps
 
 
@@ -160,23 +174,73 @@ def main():
         )
         (screened_out if reason else kept).append({**listing, "excluded_reason": reason})
 
-    # Preliminary pass: guessed per-city tax and default HOA. Each listing also gets a best-case cushion (lowest tax we would
+    # Preliminary pass: guessed per-city tax and default HOA. Each listing also gets a best-case score (lowest tax we would
     # believe, no HOA), which bounds how much real data could help it and decides who gets checked.
     rules = cfg["tax_actual_rules"]
-    model = RentModel(pooled_comps)
-    prelim = []
-    for listing in kept:
-        rents = model.predict_listing(listing)
-        city_tax = a["property_tax_rate_pct_by_city"].get(listing["city"], a["property_tax_rate_pct"])
-        best_tax = min(city_tax, rules["min_credible_rate_pct"]) if listing["year_built"] <= rules["max_year_built"] else city_tax
-        best_case = score_with_stress(listing, rents, cfg, best_tax, 0)["rent_cushion_pct"]
-        prelim.append({**listing, **score_with_stress(listing, rents, cfg, city_tax, a["hoa_default_monthly"]),
-                       "rent_method": f"regression(n={model.n})", "best_case_cushion": best_case})
-    prelim = collapse_clones(prelim)
-    prelim.sort(key=lambda c: c["rent_cushion_pct"], reverse=True)
+    rank_metric = cfg["ranking"]["metric"]
+    def build_prelim(comps):
+        model = RentModel(comps, spatial=cfg["rent"].get("spatial"), **cfg["rent"].get("model", {}))
+        rows = []
+        for listing in kept:
+            # Homes without a Realtor value estimate (most new builds) would otherwise get the median value and escape the correction
+            # for cheap-per-sqft homes. The estimate runs at ~0.99x list price for 90% of homes, so the list price stands in.
+            has_estimate = bool(listing.get("realtor_estimate"))
+            modeled = listing if has_estimate else {**listing, "realtor_estimate": listing["price"]}
+            rents = model.predict_listing(modeled)
+            adjustment, evidence = model.local_adjustment(listing.get("lat"), listing.get("lon"), listing.get("address"))
+            city_tax = a["property_tax_rate_pct_by_city"].get(listing["city"], a["property_tax_rate_pct"])
+            best_tax = min(city_tax, rules["min_credible_rate_pct"]) if listing["year_built"] <= rules["max_year_built"] else city_tax
+            best_case = score_with_stress(listing, rents, cfg, best_tax, 0)[rank_metric]
+            scored = score_with_stress(listing, rents, cfg, city_tax, a["hoa_default_monthly"])
+            rows.append({**listing, **scored, "rank_score": scored[rank_metric],
+                         "local_rent_adjust_pct": round((math.exp(adjustment) - 1) * 100, 1), "local_rent_evidence": round(evidence, 1),
+                         "rent_value_effect_pct": round(model.value_effect_pct(modeled), 1), "value_source": "estimate" if has_estimate else "list price",
+                         "rent_method": f"regression(n={model.n})", "best_case_score": best_case})
+        rows = collapse_clones(rows)
+        rows.sort(key=lambda c: c["rank_score"], reverse=True)
+        return rows
+
+    prelim = build_prelim(pooled_comps)
+
+    # Local rent comps: the city-wide comps are thin around many leaders, so add rentals found by coordinate searches around them.
+    # Every unexpired local search already in the cache is reused (a rental near a leader is useful whichever week it was found); a
+    # search is bought only for leaders that no cached search covers, one per cluster of nearby uncovered leaders (1 credit each).
+    local = cfg["rent"].get("local")
+    local_found = reused = 0
+    if local:
+        rent_cfg = cfg["rent"]
+        known = {c["property_id"] for c in pooled_comps}
+        centers = []
+        for label in caller.fresh_labels("rentlocal_", "rent"):
+            match = LOCAL_LABEL.match(label)
+            if not match:
+                continue
+            centers.append((float(match.group(1)), float(match.group(2))))
+            for comp in usable_comps([parse_rent_comp(r) for r in caller.read(label).get("searchResults", [])]):
+                if comp["property_id"] not in known:
+                    known.add(comp["property_id"])
+                    pooled_comps.append(comp)
+                    reused += 1
+        prelim = build_prelim(pooled_comps)
+        targets = [p for p in prelim if p.get("lat") and p.get("lon")][: local["targets"]]
+        uncovered = [t for t in targets if not any(miles_between(t["lat"], t["lon"], la, lo) <= local["cover_miles"] for la, lo in centers)]
+        for center, members in greedy_clusters(uncovered, local["cluster_radius_miles"])[: local["max_calls"]]:
+            raw = caller.call(
+                "rent", f"rentlocal_{center['lat']:.4f}_{center['lon']:.4f}_{local['search_radius_miles']:g}", search_by_coordinates, api_key,
+                center["lat"], center["lon"], local["search_radius_miles"], search_type="For_Rent", propertyType=rent_cfg["property_types"],
+                daysOnMarketMax=rent_cfg["max_days_on_market"], yearBuiltRange=f"min:{f['min_year_built']}")
+            for comp in usable_comps([parse_rent_comp(r) for r in raw.get("searchResults", [])]):
+                if comp["property_id"] not in known:
+                    known.add(comp["property_id"])
+                    pooled_comps.append(comp)
+                    local_found += 1
+        prelim = build_prelim(pooled_comps)
+        print(f"Local rent comps: {reused} reused from cached searches, {local_found} newly fetched for {len(uncovered)} of the top {len(targets)} "
+              f"candidates not covered; rent model uses {len(pooled_comps)} comps")
 
     def get_facts(p):
-        return extract_detail_facts(caller.call("details", f"details_{p['property_id']}", get_details, api_key, p["property_id"]))
+        raw = caller.call("details", f"details_{p['property_id']}", get_details, api_key, p["property_id"])
+        return {**extract_detail_facts(raw), "location": extract_location_facts(raw)}
 
     def rescore(p, facts):
         city_tax = a["property_tax_rate_pct_by_city"].get(p["city"], a["property_tax_rate_pct"])
@@ -185,27 +249,43 @@ def main():
         scored = score_with_stress(p, (p["estimated_monthly_rent"], p["rent_low"], p["rent_high"]), cfg, facts["tax_rate_pct"] if use_actual else city_tax,
                                    facts["hoa_monthly"] if hoa_known else a["hoa_default_monthly"])
         gap = None if p["is_new_construction"] or not p["realtor_estimate"] else round((p["realtor_estimate"] / p["price"] - 1) * 100, 1)
-        return {**p, **scored, "tax_source": "actual" if use_actual else "city assumption",
+        loc = facts["location"]
+        return {**p, **scored, "rank_score": scored[rank_metric], "schools": loc["schools"], "flood_zone": loc["flood_zone"],
+                "flood_factor": loc["flood_factor"], "tax_source": "actual" if use_actual else "city assumption",
                 "hoa_source": "actual" if hoa_known else "assumed", "estimate_gap_pct": gap,
                 "days_listed": days_listed(p["list_date"])}
 
     dc = cfg["detail_check"]
     final, stop_reason = check_with_real_data(prelim, shortlist_size=cfg["shortlist_size"], min_checked=dc["min"], max_checked=dc["max"],
                                               get_facts=get_facts, rescore=rescore)
-    final.sort(key=lambda c: c["rent_cushion_pct"], reverse=True)
+    final.sort(key=lambda c: c["rank_score"], reverse=True)
     shortlist = collapse_same_plan(final)[: cfg["shortlist_size"]]
+    poi_path = PROJECT_ROOT / "cache" / "osm_poi.json"
+    poi = json.loads(poi_path.read_text()) if poi_path.exists() else None
+    rent_model = RentModel(pooled_comps, spatial=cfg["rent"].get("spatial"), **cfg["rent"].get("model", {}))
+    for c in shortlist:
+        if poi and c.get("lat") and c.get("lon"):
+            c["distances"] = location_features(c["lat"], c["lon"], poi)
+        c["zip_rent_premium_pct"] = rent_model.zip_premium_pct(c["zip"])
 
     cols = ["property_id", "address", "city", "zip", "county", "price", "sqft", "beds", "baths", "year_built", "estimated_monthly_rent", "rent_low", "rent_high", "breakeven_price", "discount_needed_pct",
-            "breakeven_rent", "rent_cushion_pct", "monthly_cash_flow", "stress_cash_flow", "cap_rate_pct", "hoa_monthly", "hoa_source",
+            "breakeven_rent", "rent_cushion_pct", "cash_on_cash_pct", "monthly_cash_flow", "stress_cash_flow", "cap_rate_pct", "hoa_monthly", "hoa_source",
             "tax_rate_pct", "tax_source", "rent_method", "clone_count", "price_reduced_amount", "list_date", "is_new_construction", "mud_pid_mentioned",
             "tenant_occupied", "has_specials", "incentives_mentioned", "address_city", "estimate_gap_pct", "url"]
     write_csv(run_dir / "candidates_scored.csv", final, cols)
     write_csv(run_dir / "screened_out.csv", screened_out, ["address", "city", "price", "property_type", "year_built", "excluded_reason", "url"])
     (run_dir / "shortlist.json").write_text(json.dumps(shortlist, indent=2))
     write_csv(run_dir / "listings_snapshot.csv", prelim, ["property_id", "address", "city", "zip", "price", "price_reduced_amount", "list_date",
-                                                          "sqft", "beds", "year_built", "estimated_monthly_rent", "rent_cushion_pct", "breakeven_price", "url"])
+                                                          "sqft", "beds", "year_built", "estimated_monthly_rent", "rent_cushion_pct", "cash_on_cash_pct", "breakeven_price", "url"])
+    stop_text = STOP_TEXT[stop_reason]
+    if stop_reason == "cap":
+        cutoff = sorted((c["rank_score"] for c in final), reverse=True)[cfg["shortlist_size"] - 1]
+        checked_now = {c["property_id"] for c in final}
+        open_cases = sum(1 for p in prelim if p["property_id"] not in checked_now and p["best_case_score"] >= cutoff)
+        stop_text = (STOP_TEXT["bound"] if open_cases == 0 else
+                     stop_text + f"; {open_cases} unchecked listings could still reach the top {cfg['shortlist_size']}, so finishing the check would cost up to {open_cases} more credits")
     funnel = (f"{len(deduped)} unique listings, {len(kept)} passed screening, {len(prelim)} after collapsing identical builder homes, "
-              f"{len(final)} checked against real tax/HOA ({STOP_TEXT[stop_reason]})")
+              f"{len(final)} checked against real tax/HOA ({stop_text})")
     (run_dir / "run_config.json").write_text(json.dumps({"run_at": datetime.datetime.now().isoformat(timespec="seconds"), "funnel": funnel, **cfg}, indent=2))
     write_report(run_dir / "report.md", shortlist, funnel, cfg)
     (run_dir / "review_facts.md").write_text(build_review_facts(shortlist, cfg))
@@ -215,10 +295,10 @@ def main():
     print(f"\nAPI credits: {caller.live_calls} live calls this run; {credits}")
     print(f"\n{funnel}")
     print("Screened out by reason:", dict(Counter(s["excluded_reason"] for s in screened_out).most_common()))
-    print(f"\n{'ADDRESS':<24} {'CITY':<9} {'PRICE':>8} {'SQFT':>5} {'RENT':>6} {'B/E':>6} {'CUSH':>6} {'CF':>6} {'STRESS':>7} {'HOA':>4}  FLAGS")
+    print(f"\n{'ADDRESS':<24} {'CITY':<9} {'PRICE':>8} {'SQFT':>5} {'RENT':>6} {'B/E':>6} {'COC%':>6} {'CF':>6} {'STRESS':>7} {'HOA':>4}  FLAGS")
     for c in shortlist:
         print(f"{c['address'][:24]:<24} {c['city'][:9]:<9} {c['price']:>8,.0f} {c['sqft']:>5,.0f} {c['estimated_monthly_rent']:>6,.0f} "
-              f"{c['breakeven_rent']:>6,.0f} {c['rent_cushion_pct']:>+5.1f}% {c['monthly_cash_flow']:>6,.0f} {c['stress_cash_flow']:>7,.0f} {c['hoa_monthly']:>4.0f}  {flag_text(c)}")
+              f"{c['breakeven_rent']:>6,.0f} {c['cash_on_cash_pct']:>+5.1f}% {c['monthly_cash_flow']:>6,.0f} {c['stress_cash_flow']:>7,.0f} {c['hoa_monthly']:>4.0f}  {flag_text(c)}")
     return 0
 
 

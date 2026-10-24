@@ -37,6 +37,14 @@ def home_notes(c, cfg):
     estimate = c.get("realtor_estimate")
     if estimate and c["price"] > 1.15 * estimate:
         notes.append(f"priced {(c['price'] / estimate - 1) * 100:.0f}% above Realtor's own value estimate (weak on new builds, but not ignorable)")
+    shift = c.get("local_rent_adjust_pct")
+    if shift is not None and abs(shift) >= 5:
+        thin = c.get("local_rent_evidence", 0) < 1.5
+        notes.append(f"rent was moved {shift:+.0f}% by nearby rentals' rents" + (" (thin evidence: about one nearby rental)" if thin else ""))
+    effect = c.get("rent_value_effect_pct")
+    if effect is not None and abs(effect) >= 5:
+        source = "list price (no Realtor value estimate)" if c.get("value_source") == "list price" else "Realtor's value estimate"
+        notes.append(f"rent was moved {effect:+.0f}% by this home's value ({source}): homes valued below comparable rentals rent for less")
     if c.get("motivated_seller"):
         notes.append("listing language signals a motivated seller (negotiating leverage)")
     reserve = maintenance_rate_pct(a, c["year_built"])
@@ -56,7 +64,7 @@ def build_review_facts(shortlist, cfg):
     lines = [
         f"Bottom line: {head} In the worst case all {len(shortlist)} are "
         f"{'negative' if max(worst) < 0 else 'not all negative'}, from -${abs(min(worst)):,.0f} to -${abs(max(worst)):,.0f} a month. "
-        "Treat this list as where to negotiate, not where to buy. Rent has about 10% error, so ranks beyond the first few are close to a tie.",
+        "Treat this list as where to negotiate, not where to buy. Rent is typically off by about 9% (half of homes land within about 7%), so ranks beyond the first few are close to a tie.",
         "",
         "Facts per home (generated from the data):",
     ]

@@ -1,9 +1,10 @@
-Read all 12 descriptions. Look first at these three:
+Read all 12 descriptions. Nine of the twelve are 2026 builder homes with an assumed tax rate, so the top of this list is the least verified. Look first at the two that are positive:
 
-1. 5501 Peregine Ln, Prosper ($399,900): closest to break-even (-$41/month) and one of the few with actual HOA and actual tax. Listed 143 days with a $10,000 cut; zero cash flow at $394,444. Nothing in the text contradicts the numbers. (The listing URL spells it "Peregrine".)
-2. 610 Melody Hill Dr, McKinney ($325,000): "MOTIVATED SELLER", 150 days listed, $20,000 cut, so the best negotiating position on the list. Ask for the cash price, since the listing advertises a lender buydown.
-3. 5611 Coventry Dr, Prosper ($384,900): also a motivated seller, 114 days, actual data. It ranks last only because of the 12% repair reserve for a 12-year-old house; about 5% off list gets it to break-even.
+1. 3914 Sandstone Dr, McKinney ($359,000, +$133/month): the one finished home that cash-flows. Listed 45 days with a $6,000 cut. Its tax rate is still an assumption (get the tax certificate), and the "5th bedroom" is an office. Location is its weak side: the nearest rated schools are 1/1/1 (McKinney ISD), though it is 0.4 miles from a freeway ramp.
+2. 1816 Blackbird Rd, Celina ($302,999, +$106/month): a Lennar floor-plan listing whose text says the completion date, prices and features may vary, so it is not a finished house you can rent today. Its rent is raised about 10% by a single nearby rental, so the +$106 is soft. It is also remote: over 6 miles to a supermarket and 7 to a freeway ramp, though Celina ISD schools rate 7/8/6. Get the completion date and the actual price first.
 
-3914 Sandstone Dr is the only home that cash-flows (+$175) but it rests on a 1.85% assumed tax rate, so get the tax certificate before relying on it; its worst case is -$153. The listing's 5th bedroom is an office, and I checked that this barely changes the rent estimate. The five 2026 McKinney builder-plan listings read as model-plan pitches, so confirm each house is actually finished before counting any rent.
+The other Blackbird Rd listings (1807, 1800) and 4869 Dee St are the same kind of floor-plan pitch. 225 Glade Ln is different: M/I Homes calls it a Quick Move-In home, so it is finished and worth a look despite the assumed HOA.
 
-Unverified: completion of those 2026 builds, MUD/PID taxes, homestead effects in "actual" tax, achieved rent. Credits spent: 0 live calls.
+For negotiation, 610 Melody Hill (150 days listed, $20,000 cut, real HOA data, nine nearby rentals behind its rent) is the strongest position on the list. Ask for the cash price, since the listing advertises a lender buydown.
+
+Unverified: completion of the 2026 builds, MUD/PID taxes, homestead effects in "actual" tax, achieved rent.

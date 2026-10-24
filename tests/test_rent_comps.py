@@ -42,3 +42,10 @@ class TestParseRentComp(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRentCompBaths(unittest.TestCase):
+    def test_baths_come_through_as_a_number_or_a_range_midpoint(self):
+        self.assertEqual(parse_rent_comp({"baths": "2.5", "address": {}})["baths"], 2.5)
+        self.assertEqual(parse_rent_comp({"baths": None, "baths_min": 1, "baths_max": 2, "address": {}})["baths"], 1.5)
+        self.assertIsNone(parse_rent_comp({"address": {}})["baths"])

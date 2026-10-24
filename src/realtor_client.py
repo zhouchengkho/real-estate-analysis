@@ -17,3 +17,10 @@ def search_listings(api_key, location, *, search_type="For_Sale", result_count=2
 
 def get_details(api_key, property_id, timeout=20):
     return _get("/details/byid", api_key, {"property_id": property_id}, timeout, base_url=BASE_URL)
+
+
+def search_by_coordinates(api_key, latitude, longitude, radius_miles, *, search_type="For_Rent", result_count=200, timeout=20, **extra):
+    """Listings inside a circle (the API turns it into a bounding box). `extra` passes through (propertyType, daysOnMarketMax, ...)."""
+    params = {"latitude": latitude, "longitude": longitude, "radius": radius_miles, "searchType": search_type, "resultCount": result_count}
+    params.update({k: v for k, v in extra.items() if v is not None})
+    return _get("/search/bycoordinates", api_key, params, timeout, base_url=BASE_URL)
