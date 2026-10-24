@@ -1,4 +1,6 @@
+import datetime
 import re
+import statistics
 
 
 PROPERTY_TYPE_LABELS = {
@@ -134,6 +136,7 @@ def parse_sale_listing(raw):
         "description": raw.get("description_text") or "",
         "url": raw.get("href"),
         "is_new_construction": bool((raw.get("flags") or {}).get("is_new_construction")) or raw.get("source_type") == "new_home",
+        "is_foreclosure": bool((raw.get("flags") or {}).get("is_foreclosure")),
         "has_specials": bool(raw.get("has_specials")),
         **description_flags(raw.get("description_text") or ""),
     }
@@ -143,7 +146,8 @@ MUD_PID_RE = re.compile(r"\b(mud|pid|pud|municipal utility district|public impro
 NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}
 BEDROOM_RE = re.compile(r"\b(\d{1,2}|one|two|three|four|five|six|seven|eight)[\s-]*(?:bed(?:room)?s?|br)\b", re.I)
 MOTIVATED_RE = re.compile(r"motivated seller|must sell|priced to sell|bring (?:all )?offers", re.I)
-INCENTIVE_RE = re.compile(r"rate buy|buy-?down|concession|incentive|seller credit|closing cost|special financing|preferred lender|refi", re.I)
+INCENTIVE_RE = re.compile(r"rate buy|buy-?down|concession|incentive|seller credit|(?:paid|pay|help with|towards?|credit for) (?:buyer'?s? )?closing cost|closing cost (?:credit|assistance|contribution)|special financing|preferred lender|refi", re.I)
+REO_RE = re.compile(r"veterans affairs|vrmproperties|homepath|fannie mae|freddie mac|homesteps|bank[- ]owned|\breo\b|short sale|hud home|sold as[- ]is", re.I)
 TENANT_RE = re.compile(r"tenant|currently leased|lease in place|leased (until|through)|voucher|investor special", re.I)
 
 
@@ -160,32 +164,23 @@ def description_flags(description):
         "mud_pid_mentioned": bool(MUD_PID_RE.search(description)),
         "tenant_occupied": bool(TENANT_RE.search(description)),
         "incentives_mentioned": bool(INCENTIVE_RE.search(description)),
+        "reo_or_as_is": bool(REO_RE.search(description)),
         "motivated_seller": bool(MOTIVATED_RE.search(description)),
     }
 
 
-def collapse_clones(listings):
-    """Builders list many identical homes (same city, beds, sqft, price). Keep one and record how many there were."""
-    groups = {}
-    for listing in listings:
-        key = (listing["city"], listing["beds"], listing["sqft"], listing["price"])
-        if key in groups:
-            groups[key]["clone_count"] += 1
-        else:
-            groups[key] = {**listing, "clone_count": 1}
-    return list(groups.values())
+VALUE_TRUST_RANGE = (0.8, 1.25)
 
 
-def collapse_same_plan(listings):
-    """Keep the first (best-ranked) listing of each builder floor plan, so one builder's inventory can't fill the shortlist."""
-    groups = {}
-    for listing in listings:
-        key = (listing["city"], listing["beds"], listing["description"][:60].lower())
-        if key in groups:
-            groups[key]["same_plan_count"] += 1
-        else:
-            groups[key] = {**listing, "same_plan_count": 1}
-    return list(groups.values())
+def rent_model_input(listing):
+    """The listing as the rent model should see it, plus where its value came from. The Realtor value estimate is trusted only for resale
+    homes whose estimate sits within 0.8-1.25x list price (it tracks list price within that band for ~90% of homes); new builds, missing
+    estimates and wild ones fall back to list price, since a $425k estimate on a $265k new build would otherwise inflate the rent by 5%."""
+    estimate = listing.get("realtor_estimate")
+    lo, hi = VALUE_TRUST_RANGE
+    if estimate and not listing.get("is_new_construction") and lo <= estimate / listing["price"] <= hi:
+        return listing, "estimate"
+    return {**listing, "realtor_estimate": listing["price"]}, "list price"
 
 
 MULTI_UNIT_TERMS = ("triplex", "fourplex", "quadplex", "4-plex", "3-plex", "quad ", "four unit", "4 unit", "three unit", "3 unit", "apartment")
@@ -196,10 +191,31 @@ def is_duplex(listing):
     return "duplex" in desc and not any(t in desc for t in MULTI_UNIT_TERMS)
 
 
-def screen_listing(listing, *, max_price, min_year_built, exclude_patterns, min_beds=None, allowed_cities=None, max_year_built=None, this_year=2026):
+def implausibly_cheap(listings, ratio=0.55, min_zip_homes=5):
+    """property_ids priced below `ratio` of their ZIP's median price per square foot (the corridor-wide median when the ZIP has fewer than
+    `min_zip_homes` homes). These are price errors, placeholder prices or distressed sales, not bargains: of 3,257 homes only 15 fell below
+    $100/sqft against a $170 median, and they included a $1,850 price and $62/sqft new builds."""
+    per_sqft = {l["property_id"]: l["price"] / l["sqft"] for l in listings if l.get("price") and l.get("sqft")}
+    if not per_sqft:
+        return set()
+    overall = statistics.median(per_sqft.values())
+    by_zip = {}
+    for l in listings:
+        if l["property_id"] in per_sqft:
+            by_zip.setdefault(l.get("zip"), []).append(per_sqft[l["property_id"]])
+    medians = {z: statistics.median(v) for z, v in by_zip.items() if len(v) >= min_zip_homes}
+    zip_of = {l["property_id"]: l.get("zip") for l in listings}
+    return {pid for pid, v in per_sqft.items() if v < ratio * medians.get(zip_of[pid], overall)}
+
+
+def screen_listing(listing, *, max_price, min_year_built, exclude_patterns, min_beds=None, allowed_cities=None, max_year_built=None, this_year=2026, cheap_ids=(), exclude_foreclosures=False):
     """Return None if the listing is a plausible rentable candidate, else a short reason string."""
     if listing["price"] is None or listing["sqft"] is None:
         return "missing_price_or_sqft"
+    if listing.get("property_id") in cheap_ids:
+        return "implausibly_cheap"
+    if exclude_foreclosures and listing.get("is_foreclosure"):
+        return "foreclosure"          # the listed price is an opening bid on a sale nobody can inspect, not a price you would pay
     if allowed_cities is not None and (listing["city"] or "").lower() not in allowed_cities:
         return "outside_corridor"
     if not listing["beds"]:
@@ -264,4 +280,19 @@ def extract_detail_facts(detail_json):
         if tax and assessed:
             tax_rate = round(tax / assessed * 100, 3)
             break
-    return {"hoa_monthly": hoa, "tax_rate_pct": tax_rate}
+    return {"hoa_monthly": hoa, "tax_rate_pct": tax_rate, **history_facts(detail)}
+
+
+def history_facts(detail, window_days=540):
+    """What the listing's own date hides: the first time this home was listed within `window_days`, the highest list price in that window,
+    and the latest county assessment (a bill built on it can exceed the modelled tax when it is far above the price)."""
+    today = datetime.date.today()
+    listed = [(e["date"][:10], _to_number(e.get("price"))) for e in detail.get("property_history") or []
+              if e.get("date") and e.get("event_name") in ("Listed", "Price Changed", "Relisted") and _to_number(e.get("price"))
+              and (today - datetime.date.fromisoformat(e["date"][:10])).days <= window_days]
+    assessed = None
+    for entry in sorted(detail.get("tax_history") or [], key=lambda e: e.get("year") or 0, reverse=True):
+        assessed = _to_number((entry.get("assessment") or {}).get("total"))
+        if assessed:
+            break
+    return {"first_listed": min((d for d, _ in listed), default=None), "peak_price": max((p for _, p in listed), default=None), "assessed_value": assessed}

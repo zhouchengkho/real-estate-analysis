@@ -51,6 +51,11 @@ class TestScoreCandidate(unittest.TestCase):
         expected_cash_flow = 2000 - monthly_tax - monthly_insurance - vacancy - maintenance - mortgage
         self.assertAlmostEqual(scored["monthly_cash_flow"], round(expected_cash_flow, 2), places=1)
 
+    def test_tax_and_insurance_dollars_are_returned(self):
+        scored = score_candidate(self.candidate, monthly_rent=2000.0, assumptions=self.assumptions)
+        self.assertAlmostEqual(scored["monthly_tax"], 200_000 * 1.2 / 100 / 12, places=2)
+        self.assertAlmostEqual(scored["monthly_insurance"], 200_000 * 0.8 / 100 / 12, places=2)
+
     def test_hoa_reduces_cash_flow(self):
         with_hoa = {**self.candidate, "hoa_monthly": 100}
         scored_plain = score_candidate(self.candidate, monthly_rent=2000.0, assumptions=self.assumptions)

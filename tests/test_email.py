@@ -17,7 +17,7 @@ from src.send_report import build_email
 HOME = {
     "address": "1 <b>Main</b> St", "city": "McKinney", "url": "https://example.com/a?x=1&y=2", "price": 300000, "beds": 4, "sqft": 2000,
     "estimated_monthly_rent": 2800, "cap_rate_pct": 6.14, "rent_low": 2500, "rent_high": 3100, "monthly_cash_flow": -120, "stress_cash_flow": -500,
-    "breakeven_price": 290000, "discount_needed_pct": 3.3, "list_date": "2026-09-01T00:00:00Z", "price_reduced_amount": 5000,
+    "breakeven_price": 290000, "monthly_tax": 470.0, "monthly_insurance": 225.0, "discount_needed_pct": 3.3, "list_date": "2026-09-01T00:00:00Z", "price_reduced_amount": 5000,
     "year_built": 2025, "hoa_monthly": 53, "tax_rate_pct": 1.85, "tax_source": "city assumption", "rent_cushion_pct": 5.8, "cash_on_cash_pct": 4.2,
 }
 CFG = {"assumptions": {"down_payment_pct": 25, "interest_rate_pct": 7.5, "loan_term_years": 30, "vacancy_rate_pct": 5, "maintenance_rate_pct": 8, "management_fee": {"type": "flat", "value": 120}},
@@ -46,7 +46,7 @@ class TestEmailBodyIsReadableOnAPhone(unittest.TestCase):
 
     def test_card_shows_the_key_numbers_in_large_type(self):
         out = render_html([HOME], "f", CFG)
-        for label in ("Cash-on-cash", "Cash flow / mo", "Cap rate", "Worst case / mo", "Zero cash-flow price", "Est. rent / mo", "HOA / tax"):
+        for label in ("Cash-on-cash", "Cash flow / mo", "Cap rate", "Worst case / mo", "Est. rent / mo", "Property tax / mo", "Insurance / mo", "HOA / mo"):
             self.assertIn(label, out)
         self.assertIn("6.1%", out)
         self.assertIn("font-size:21px", out)
@@ -61,6 +61,24 @@ class TestEmailBodyIsReadableOnAPhone(unittest.TestCase):
     def test_location_text_is_escaped(self):
         out = render_html([{**HOME, "schools": {"district": "<b>X</b> Independent School District", "elementary": 1}}], "f", CFG)
         self.assertNotIn("<b>X</b> ISD", out)
+
+    def test_card_drops_zero_cash_flow_price_and_shows_tax_and_insurance_in_dollars(self):
+        out = render_html([HOME], "f", CFG)
+        self.assertNotIn("Zero cash-flow price", out)
+        self.assertIn("Property tax / mo", out)
+        self.assertIn("$470", out)
+        self.assertIn("1.85% of price, assumed (city assumption)", out)
+        self.assertIn("Insurance / mo", out)
+        self.assertIn("$225", out)
+        self.assertIn("0.90% of price, estimated", out)
+
+    def test_card_still_renders_for_an_older_run_without_the_dollar_fields(self):
+        old = {k: v for k, v in HOME.items() if k not in ("monthly_tax", "monthly_insurance")}
+        old["tax_rate_pct"] = 1.9                                    # 300,000 x 1.9% / 12 = $475
+        out = render_html([old], "f", CFG)
+        self.assertIn("Property tax / mo", out)
+        self.assertIn("$475", out)
+        self.assertIn("n/a", out)
 
     def test_cap_rate_follows_cash_flow_in_the_card(self):
         out = render_html([HOME], "f", CFG)
@@ -81,7 +99,7 @@ class TestTablePage(unittest.TestCase):
     def test_wide_table_scrolls_and_has_extra_columns(self):
         out = render_table_page([HOME], "f", CFG)
         self.assertIn("overflow-x:auto", out)
-        self.assertIn("min-width:2600px", out)
+        self.assertIn("min-width:3100px", out)
         for header in ("Built", "Tax %", "Tax source", "Price cut", "Worst case"):
             self.assertIn(f">{header}</th>", out)
         self.assertLess(out.index(">Cash flow</th>"), out.index(">Cap rate</th>"))

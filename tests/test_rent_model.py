@@ -87,7 +87,7 @@ class TestExtractDetailFacts(unittest.TestCase):
 
     def test_missing_data_returns_none(self):
         from src.candidates import extract_detail_facts
-        self.assertEqual(extract_detail_facts({"detail": {}}), {"hoa_monthly": None, "tax_rate_pct": None})
+        self.assertEqual(extract_detail_facts({"detail": {}}), {"hoa_monthly": None, "tax_rate_pct": None, "first_listed": None, "peak_price": None, "assessed_value": None})
 
 
 class TestRentModel(unittest.TestCase):
@@ -258,3 +258,54 @@ class TestValueEstimateAndRobustFit(unittest.TestCase):
         duplex = {"property_type": "multi_family", "beds": 4, "sqft": 3000, "year_built": 2020, "zip": "75001", "realtor_estimate": 800000}
         unit = model.predict(2, 1500, 2020, "75001", 400000)[0]
         self.assertAlmostEqual(model.predict_listing(duplex)[0], 2 * unit, places=4)
+
+
+class TestImplausiblyCheap(unittest.TestCase):
+    def homes(self):
+        base = [{"property_id": str(i), "price": 340000.0, "sqft": 2000.0, "zip": "75001"} for i in range(8)]       # $170/sqft
+        return base + [{"property_id": "typo", "price": 1850.0, "sqft": 1811.0, "zip": "75001"},
+                       {"property_id": "cheap", "price": 80000.0, "sqft": 1216.0, "zip": "75001"},                  # $66/sqft
+                       {"property_id": "ok_low", "price": 250000.0, "sqft": 1900.0, "zip": "75001"}]                # $132/sqft: a real bargain
+
+    def test_price_errors_and_placeholder_prices_are_flagged_but_real_bargains_are_not(self):
+        from src.candidates import implausibly_cheap
+        self.assertEqual(implausibly_cheap(self.homes()), {"typo", "cheap"})
+
+    def test_a_zip_with_few_homes_uses_the_overall_median(self):
+        from src.candidates import implausibly_cheap
+        homes = self.homes() + [{"property_id": "lone", "price": 90000.0, "sqft": 1500.0, "zip": "99999"}]
+        self.assertIn("lone", implausibly_cheap(homes))
+
+    def test_screen_rejects_flagged_ids_and_no_showings_listings(self):
+        from src.candidates import screen_listing
+        listing = {"property_id": "typo", "price": 1850, "sqft": 1811, "beds": 4, "year_built": 2020, "city": "Princeton",
+                   "property_type": "single_family", "description": "Nice."}
+        kwargs = dict(max_price=500000, min_year_built=2011, exclude_patterns=["no showings"], allowed_cities=None)
+        self.assertEqual(screen_listing(listing, cheap_ids={"typo"}, **kwargs), "implausibly_cheap")
+        occupied = {**listing, "property_id": "x", "price": 300000, "description": "The property is occupied. There will be no showings or inspections."}
+        self.assertEqual(screen_listing(occupied, **kwargs), "pattern:no showings")
+
+    def test_empty_input_is_fine(self):
+        from src.candidates import implausibly_cheap
+        self.assertEqual(implausibly_cheap([]), set())
+
+
+class TestForeclosureScreen(unittest.TestCase):
+    LISTING = {"property_id": "f", "price": 366000, "sqft": 4226, "beds": 5, "year_built": 2023, "city": "Forney",
+               "property_type": "single_family", "description": "Won't last long.", "is_foreclosure": True}
+    KWARGS = dict(max_price=500000, min_year_built=2011, exclude_patterns=[], allowed_cities=None)
+
+    def test_foreclosures_are_excluded_by_default_in_the_pipeline_setting(self):
+        from src.candidates import screen_listing
+        self.assertEqual(screen_listing(self.LISTING, exclude_foreclosures=True, **self.KWARGS), "foreclosure")
+
+    def test_they_can_be_allowed_and_ordinary_listings_are_untouched(self):
+        from src.candidates import screen_listing
+        self.assertIsNone(screen_listing(self.LISTING, exclude_foreclosures=False, **self.KWARGS))
+        self.assertIsNone(screen_listing({**self.LISTING, "is_foreclosure": False}, exclude_foreclosures=True, **self.KWARGS))
+
+    def test_the_api_flag_is_parsed(self):
+        from src.candidates import parse_sale_listing
+        self.assertTrue(parse_sale_listing({"flags": {"is_foreclosure": True}, "address": {}})["is_foreclosure"])
+        self.assertFalse(parse_sale_listing({"flags": {}, "address": {}})["is_foreclosure"])
+        self.assertFalse(parse_sale_listing({"address": {}})["is_foreclosure"])

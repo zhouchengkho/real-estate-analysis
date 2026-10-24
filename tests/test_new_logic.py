@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.candidates import collapse_clones, description_flags, screen_listing
+from src.candidates import description_flags, screen_listing
 from src.financials import score_candidate
 
 ASSUMPTIONS = {
@@ -27,16 +27,6 @@ class TestBreakevenRent(unittest.TestCase):
         poor = score_candidate(candidate, monthly_rent=1000.0, assumptions=ASSUMPTIONS)
         self.assertGreater(rich["rent_cushion_pct"], 0)
         self.assertLess(poor["rent_cushion_pct"], 0)
-
-
-class TestCollapseClones(unittest.TestCase):
-    def test_identical_builder_homes_collapse_with_count(self):
-        homes = [{"city": "Celina", "beds": 3, "sqft": 1451, "price": 264999, "address": a} for a in ("1807", "1824", "1800")]
-        homes.append({"city": "Celina", "beds": 4, "sqft": 1630, "price": 279999, "address": "other"})
-        collapsed = collapse_clones(homes)
-        self.assertEqual(len(collapsed), 2)
-        self.assertEqual(collapsed[0]["clone_count"], 3)
-        self.assertEqual(collapsed[0]["address"], "1807")
 
 
 class TestDescriptionFlags(unittest.TestCase):
@@ -80,16 +70,6 @@ class TestCityFromHref(unittest.TestCase):
 
 
 class TestSamePlanAndIncentives(unittest.TestCase):
-    def test_same_plan_keeps_best_ranked_and_counts_siblings(self):
-        from src.candidates import collapse_same_plan
-        d = "Perennially popular, the Masters boasts everything you could want in a home"
-        ranked = [{"city": "McKinney", "beds": 5, "description": d, "address": "best"},
-                  {"city": "McKinney", "beds": 5, "description": d, "address": "sibling"},
-                  {"city": "McKinney", "beds": 4, "description": "A different plan entirely, with other features"}]
-        out = collapse_same_plan(ranked)
-        self.assertEqual([o["address"] for o in out[:1]], ["best"])
-        self.assertEqual((len(out), out[0]["same_plan_count"]), (2, 2))
-
     def test_lender_incentives_detected(self):
         self.assertTrue(description_flags("Opendoor will contribute $5,000 towards a rate buy-down")["incentives_mentioned"])
         self.assertTrue(description_flags("Seller concessions available")["incentives_mentioned"])
@@ -205,3 +185,38 @@ class TestAgeBasedMaintenance(unittest.TestCase):
         text = describe_maintenance({**ASSUMPTIONS, "maintenance_by_age": self.BRACKETS})
         for piece in ("4% (up to 3 yrs)", "8% (4-8 yrs)", "12% (9+ yrs)"):
             self.assertIn(piece, text)
+
+
+class TestInsuranceSetting(unittest.TestCase):
+    def cut(self, setting, price=300_000.0):
+        base = {**ASSUMPTIONS, "home_insurance": {"type": "flat", "value": 0}}
+        zero = score_candidate({"price": price}, monthly_rent=2800.0, assumptions=base)["monthly_cash_flow"]
+        got = score_candidate({"price": price}, monthly_rent=2800.0, assumptions={**ASSUMPTIONS, "home_insurance": setting})["monthly_cash_flow"]
+        return zero - got
+
+    def test_percent_scales_with_price_and_flat_does_not(self):
+        self.assertAlmostEqual(self.cut({"type": "percent", "value": 1.2}, 300_000.0), 300_000 * 1.2 / 100 / 12, places=1)
+        self.assertAlmostEqual(self.cut({"type": "percent", "value": 1.2}, 600_000.0), 600_000 * 1.2 / 100 / 12, places=1)
+        self.assertAlmostEqual(self.cut({"type": "flat", "value": 180}, 300_000.0), 180.0, places=1)
+        self.assertAlmostEqual(self.cut({"type": "flat", "value": 180}, 600_000.0), 180.0, places=1)
+
+    def test_legacy_rate_key_still_works(self):
+        legacy = score_candidate({"price": 300_000.0}, monthly_rent=2800.0, assumptions=ASSUMPTIONS)
+        new = score_candidate({"price": 300_000.0}, monthly_rent=2800.0, assumptions={**ASSUMPTIONS, "home_insurance": {"type": "percent", "value": ASSUMPTIONS["home_insurance_rate_pct"]}})
+        self.assertEqual(legacy["monthly_cash_flow"], new["monthly_cash_flow"])
+        self.assertEqual(legacy["monthly_insurance"], new["monthly_insurance"])
+
+    def test_breakevens_are_exact_for_a_flat_insurance(self):
+        a = {**ASSUMPTIONS, "home_insurance": {"type": "flat", "value": 180}}
+        base = score_candidate({"price": 300_000.0, "hoa_monthly": 40}, monthly_rent=2800.0, assumptions=a)
+        at_rent = score_candidate({"price": 300_000.0, "hoa_monthly": 40}, monthly_rent=base["breakeven_rent"], assumptions=a)
+        at_price = score_candidate({"price": float(base["breakeven_price"]), "hoa_monthly": 40}, monthly_rent=2800.0, assumptions=a)
+        self.assertAlmostEqual(at_rent["monthly_cash_flow"], 0, delta=0.5)
+        self.assertAlmostEqual(at_price["monthly_cash_flow"], 0, delta=1.0)
+
+    def test_unknown_type_is_rejected_and_description_reads_naturally(self):
+        from src.financials import describe_insurance, insurance_terms
+        with self.assertRaises(ValueError):
+            insurance_terms({"home_insurance": {"type": "weekly", "value": 5}})
+        self.assertEqual(describe_insurance({"home_insurance": {"type": "percent", "value": 0.9}}), "0.9% of price")
+        self.assertEqual(describe_insurance({"home_insurance": {"type": "flat", "value": 180}}), "$180/month")

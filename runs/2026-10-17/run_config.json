@@ -1,0 +1,13 @@
+{
+  "run_at": "2026-10-17T22:45:57",
+  "location": "Dallas, TX",
+  "max_price": 500000,
+  "min_year_built": 2011,
+  "home_type": "House,Townhouse,Condo,Multi family",
+  "top_n": 200,
+  "result_count": 1000,
+  "descending": false,
+  "raw_listings_fetched": 563,
+  "listings_after_filters": 562,
+  "candidates_kept": 200
+}

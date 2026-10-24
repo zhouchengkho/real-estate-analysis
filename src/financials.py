@@ -45,6 +45,22 @@ def management_terms(assumptions):
     raise ValueError(f"management_fee.type must be 'flat' or 'percent', got {fee['type']!r}")
 
 
+def insurance_terms(assumptions):
+    """(flat dollars per month, percent of price per year). `home_insurance` = {"type": "percent" | "flat", "value": n}; the older
+    `home_insurance_rate_pct` key still works as a percent of price."""
+    setting = assumptions.get("home_insurance") or {"type": "percent", "value": assumptions["home_insurance_rate_pct"]}
+    if setting["type"] == "percent":
+        return 0.0, setting["value"]
+    if setting["type"] == "flat":
+        return setting["value"], 0.0
+    raise ValueError(f"home_insurance.type must be 'percent' or 'flat', got {setting['type']!r}")
+
+
+def describe_insurance(assumptions):
+    flat, pct = insurance_terms(assumptions)
+    return f"${flat:,.0f}/month" if flat else f"{pct:g}% of price"
+
+
 def describe_management(assumptions):
     flat, pct = management_terms(assumptions)
     return f"${flat:,.0f}/month" if flat else f"{pct:g}% of rent"
@@ -55,7 +71,7 @@ def score_candidate(candidate, *, monthly_rent, assumptions):
 
     `assumptions` keys: down_payment_pct, loan_term_years, closing_cost_pct,
     vacancy_rate_pct, maintenance_rate_pct (and optional maintenance_by_age), management_fee,
-    property_tax_rate_pct, home_insurance_rate_pct, interest_rate_pct.
+    property_tax_rate_pct, home_insurance (or the older home_insurance_rate_pct), interest_rate_pct.
     All rates are annual percentages (e.g. 20.0 means 20%) unless noted otherwise.
     """
     price = candidate["price"]
@@ -68,7 +84,8 @@ def score_candidate(candidate, *, monthly_rent, assumptions):
     )
 
     monthly_tax = price * assumptions["property_tax_rate_pct"] / 100 / 12
-    monthly_insurance = price * assumptions["home_insurance_rate_pct"] / 100 / 12
+    insurance_flat, insurance_pct = insurance_terms(assumptions)
+    monthly_insurance = price * insurance_pct / 100 / 12 + insurance_flat
     vacancy_reserve = monthly_rent * assumptions["vacancy_rate_pct"] / 100
     maintenance_pct = maintenance_rate_pct(assumptions, candidate.get("year_built"))
     maintenance_reserve = monthly_rent * maintenance_pct / 100
@@ -87,9 +104,9 @@ def score_candidate(candidate, *, monthly_rent, assumptions):
     # Cash flow is linear in price, so the price at which it hits zero has a closed form.
     cost_per_price_dollar = (
         (1 - assumptions["down_payment_pct"] / 100) * monthly_mortgage_payment(1.0, assumptions["interest_rate_pct"], assumptions["loan_term_years"])
-        + (assumptions["property_tax_rate_pct"] + assumptions["home_insurance_rate_pct"]) / 100 / 12
+        + (assumptions["property_tax_rate_pct"] + insurance_pct) / 100 / 12
     )
-    breakeven_price = (monthly_rent * rent_share - hoa_monthly - management_flat) / cost_per_price_dollar
+    breakeven_price = (monthly_rent * rent_share - hoa_monthly - management_flat - insurance_flat) / cost_per_price_dollar
 
     annual_noi = (monthly_rent - operating_expenses) * 12
     cap_rate_pct = annual_noi / price * 100 if price else None
@@ -102,6 +119,8 @@ def score_candidate(candidate, *, monthly_rent, assumptions):
         **candidate,
         "estimated_monthly_rent": round(monthly_rent, 2),
         "mortgage_payment": round(mortgage_payment, 2),
+        "monthly_tax": round(monthly_tax, 2),
+        "monthly_insurance": round(monthly_insurance, 2),
         "monthly_cash_flow": round(monthly_cash_flow, 2),
         "breakeven_rent": round(breakeven_rent, 2),
         "rent_cushion_pct": round((monthly_rent / breakeven_rent - 1) * 100, 1),

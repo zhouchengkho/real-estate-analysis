@@ -1,0 +1,150 @@
+{
+  "cities": [
+    "Carrollton, TX",
+    "Richardson, TX",
+    "Plano, TX",
+    "Frisco, TX",
+    "McKinney, TX",
+    "Allen, TX",
+    "Prosper, TX",
+    "Celina, TX",
+    "Melissa, TX",
+    "Forney, TX",
+    "Princeton, TX",
+    "Royse City, TX"
+  ],
+  "filters": {
+    "max_price": 500000,
+    "min_year_built": 2011,
+    "property_types": "House,Multi_Family",
+    "max_pages_per_city": 3,
+    "min_beds": null,
+    "min_price_per_sqft_ratio": 0.55,
+    "exclude_foreclosures": true
+  },
+  "exclude_description_patterns": [
+    "auction",
+    "opening bid",
+    "shovel",
+    "lot purchase",
+    "build your",
+    "to be built",
+    "pre-construction",
+    "preconstruction",
+    "vacant land",
+    "land only",
+    "buy the lot",
+    "lots 1",
+    "bring your own builder",
+    "available as a lot",
+    "tear down",
+    "teardown",
+    "55+",
+    "55 and over",
+    "55 and older",
+    "active adult",
+    "age-restricted",
+    "age restricted",
+    "no showings",
+    "do not disturb occupants",
+    "do not trespass",
+    "please do not disturb"
+  ],
+  "assumptions": {
+    "down_payment_pct": 25.0,
+    "loan_term_years": 30,
+    "interest_rate_pct": 7.5,
+    "closing_cost_pct": 3.0,
+    "vacancy_rate_pct": 5.0,
+    "maintenance_rate_pct": 8.0,
+    "property_tax_rate_pct": 2.1,
+    "property_tax_rate_pct_by_city": {
+      "Carrollton": 2.1,
+      "Richardson": 2.2,
+      "Plano": 2.0,
+      "Frisco": 2.0,
+      "McKinney": 1.85,
+      "Allen": 2.1,
+      "Prosper": 1.95,
+      "Celina": 2.05,
+      "Melissa": 1.95
+    },
+    "hoa_default_monthly": 50,
+    "management_fee": {
+      "type": "flat",
+      "value": 120
+    },
+    "maintenance_by_age": [
+      {
+        "max_age": 3,
+        "rate_pct": 4.0
+      },
+      {
+        "max_age": 8,
+        "rate_pct": 8.0
+      },
+      {
+        "max_age": null,
+        "rate_pct": 12.0
+      }
+    ],
+    "home_insurance": {
+      "type": "percent",
+      "value": 0.6
+    }
+  },
+  "rent": {
+    "property_types": "House,Townhome",
+    "fetch_cities": [
+      "Celina, TX",
+      "McKinney, TX",
+      "Melissa, TX",
+      "Frisco, TX",
+      "Prosper, TX",
+      "Forney, TX",
+      "Princeton, TX",
+      "Royse City, TX"
+    ],
+    "max_days_on_market": 90,
+    "spatial": {
+      "bandwidth_miles": 0.25,
+      "shrink": 1.0
+    },
+    "local": {
+      "targets": 25,
+      "cluster_radius_miles": 0.75,
+      "search_radius_miles": 1.5,
+      "max_calls": 22,
+      "cover_miles": 0.75
+    },
+    "model": {
+      "use_value": true,
+      "robust": true,
+      "band_scale": 1.08
+    }
+  },
+  "shortlist_size": 12,
+  "tax_actual_rules": {
+    "min_credible_rate_pct": 1.5,
+    "max_year_built": 2023
+  },
+  "stress": {
+    "vacancy_rate_pct": 7.0
+  },
+  "cache_ttl_days": {
+    "sale": 1,
+    "rent": 30,
+    "details": 180
+  },
+  "detail_check": {
+    "min": 12,
+    "max": 60
+  },
+  "ranking": {
+    "metric": "cash_on_cash_pct"
+  },
+  "neighborhood": {
+    "radius_miles": 0.75
+  },
+  "also_allow_places": []
+}

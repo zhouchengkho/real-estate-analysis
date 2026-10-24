@@ -18,17 +18,31 @@ def home_notes(c, cfg):
     if c["hoa_source"] == "assumed":
         notes.append(f"HOA is assumed at ${c['hoa_monthly']:.0f}, not known")
     if c["tax_source"] != "actual":
-        notes.append(f"tax is a {c['tax_rate_pct']:.2f}% city assumption (new build, no usable tax history)")
+        notes.append(f"tax is a {c['tax_rate_pct']:.2f}% assumption ({c['tax_source']}), since this home has no usable tax history")
     if c.get("incentives_mentioned") or c.get("has_specials"):
         notes.append("lender-tied incentive in the listing, so the price may include its cost")
     if c["price"] >= 0.97 * cfg["filters"]["max_price"]:
         notes.append("priced at the budget ceiling")
-    if c.get("same_plan_count", 1) > 1:
-        notes.append(f"{c['same_plan_count']} listings of the same builder plan, so not independent opportunities")
+    if c.get("neighbors"):
+        notes.append(f"{len(c['neighbors'])} other homes for sale in the same neighborhood, so several builder or resale options and some negotiating leverage")
+    if c.get("incorporated") is False:
+        notes.append("outside city limits (no city tax, but check for a MUD or PID, common outside city limits)")
     if c.get("mud_pid_mentioned"):
         notes.append("mentions a MUD/PID district, whose tax is not in the numbers")
     if c.get("tenant_occupied"):
         notes.append("mentions a tenant or lease")
+    first = c.get("days_since_first_listed")
+    if first and first > 1.5 * (c.get("days_listed") or 0) and first - (c.get("days_listed") or 0) > 30:
+        peak = c.get("peak_price")
+        fall = f", from as high as ${peak:,.0f}" if peak and peak > c["price"] else ""
+        notes.append(f"first listed {first} days ago (the {c['days_listed']}-day count restarted on a relisting){fall}")
+    if c.get("assessed_value") and c["assessed_value"] > 1.1 * c["price"]:
+        notes.append(f"county assessment ${c['assessed_value']:,.0f} is {(c['assessed_value'] / c['price'] - 1) * 100:.0f}% above the price; "
+                     "if the bill is not reset to the sale price, tax runs higher than modelled")
+    if c.get("own_rent_ask"):
+        notes.append(f"this house is also listed for rent at ${c['own_rent_ask']:,.0f}; the rent estimate blends that ask with the model")
+    if c.get("reo_or_as_is"):
+        notes.append("reads like a bank-owned, VA/HUD or as-is sale: expect condition problems and no seller repairs, and the list price may have been cut repeatedly")
     if c.get("estimate_gap_pct") is not None and abs(c["estimate_gap_pct"]) > 20:
         notes.append(f"Realtor value estimate is {c['estimate_gap_pct']:+.0f}% from list, usually a bad estimate")
     stated_beds = description_bedroom_count(c["description"])
@@ -53,6 +67,10 @@ def home_notes(c, cfg):
     return notes
 
 
+def money(x):
+    return f"{'-' if x < 0 else '+'}${abs(x):,.0f}"
+
+
 def build_review_facts(shortlist, cfg):
     positives = [c for c in shortlist if c["monthly_cash_flow"] > 0]
     worst = [c["stress_cash_flow"] for c in shortlist]
@@ -63,7 +81,7 @@ def build_review_facts(shortlist, cfg):
         head = f"None of the {len(shortlist)} homes cash-flow in the base case."
     lines = [
         f"Bottom line: {head} In the worst case all {len(shortlist)} are "
-        f"{'negative' if max(worst) < 0 else 'not all negative'}, from -${abs(min(worst)):,.0f} to -${abs(max(worst)):,.0f} a month. "
+        f"{'negative' if max(worst) < 0 else 'not all negative'}, ranging from {money(min(worst))} to {money(max(worst))} a month. "
         "Treat this list as where to negotiate, not where to buy. Rent is typically off by about 9% (half of homes land within about 7%), so ranks beyond the first few are close to a tie.",
         "",
         "Facts per home (generated from the data):",

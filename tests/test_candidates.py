@@ -82,3 +82,31 @@ class TestRankByPricePerSqft(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRentModelInputAndFlags(unittest.TestCase):
+    def test_estimate_trusted_only_for_resale_homes_near_list_price(self):
+        from src.candidates import rent_model_input
+        base = {"price": 300000, "is_new_construction": False}
+        self.assertEqual(rent_model_input({**base, "realtor_estimate": 310000})[1], "estimate")
+        self.assertEqual(rent_model_input({**base, "realtor_estimate": 430000})[1], "list price")
+        self.assertEqual(rent_model_input({**base, "realtor_estimate": 200000})[1], "list price")
+        self.assertEqual(rent_model_input({**base, "realtor_estimate": None})[0]["realtor_estimate"], 300000)
+        self.assertEqual(rent_model_input({**base, "realtor_estimate": 310000, "is_new_construction": True})[1], "list price")
+
+    def test_reo_and_incentive_wording(self):
+        from src.candidates import description_flags
+        self.assertTrue(description_flags("Offered by the Secretary of Veterans Affairs, vrmproperties.com")["reo_or_as_is"])
+        self.assertFalse(description_flags("Beautiful home with updated kitchen")["reo_or_as_is"])
+        self.assertFalse(description_flags("Seller pays no closing costs; buyer pays survey")["incentives_mentioned"])
+        self.assertTrue(description_flags("Seller will help with closing costs")["incentives_mentioned"])
+
+    def test_history_facts_find_first_listing_and_peak_price(self):
+        import datetime
+        from src.candidates import history_facts
+        recent = lambda d: (datetime.date.today() - datetime.timedelta(days=d)).isoformat()
+        detail = {"property_history": [{"date": recent(300), "event_name": "Listed", "price": 339500}, {"date": recent(250), "event_name": "Price Changed", "price": 294500},
+                                        {"date": recent(20), "event_name": "Listed", "price": 254500}, {"date": recent(2000), "event_name": "Listed", "price": 500000}],
+                  "tax_history": [{"year": 2025, "tax": 1, "assessment": {"total": 374000}}]}
+        facts = history_facts(detail)
+        self.assertEqual((facts["first_listed"], facts["peak_price"], facts["assessed_value"]), (recent(300), 339500, 374000))

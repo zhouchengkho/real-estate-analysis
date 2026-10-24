@@ -74,3 +74,24 @@ class TestBestCaseIsAnUpperBound(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestCityCap(unittest.TestCase):
+    def test_cap_limits_any_one_city_and_keeps_rank_order(self):
+        from src.selection import top_with_city_cap
+        items = [{"id": i, "city": "Forney" if i < 6 else "Celina", "rank_score": 10 - i} for i in range(8)]
+        picked = top_with_city_cap(items, 5, max_per_city=3)
+        self.assertEqual([p["id"] for p in picked], [0, 1, 2, 6, 7])
+        self.assertEqual(len(top_with_city_cap(items, 5)), 5)
+
+    def test_search_keeps_checking_until_the_capped_list_is_full(self):
+        candidates = [{"id": str(i), "city": "A" if i < 4 else "B", "best_case_score": 10 - i} for i in range(6)]
+        calls = []
+
+        def get_facts(c):
+            calls.append(c["id"])
+            return 10 - int(c["id"]) - 0.5
+
+        checked, reason = check_with_real_data(candidates, shortlist_size=3, min_checked=3, max_checked=50, get_facts=get_facts,
+                                               rescore=lambda c, f: {**c, "rank_score": f}, max_per_city=2)
+        self.assertIn("4", calls)  # city A is full after two, so the bar is set by B homes

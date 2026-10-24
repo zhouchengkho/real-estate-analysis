@@ -1,0 +1,2534 @@
+[
+  {
+    "property_id": "9736484579",
+    "listing_id": "3001875419",
+    "address": "1824 Blackbird Rd",
+    "city": "Celina",
+    "address_city": "Celina",
+    "zip": "75009",
+    "county": "Collin",
+    "price": 264999.0,
+    "sqft": 1451.0,
+    "price_per_sqft": 182.63,
+    "beds": 3.0,
+    "baths": 2.0,
+    "lat": 33.378151,
+    "lon": -96.704616,
+    "lot_sqft": 4792.0,
+    "year_built": 2026,
+    "property_type": "single_family",
+    "list_date": "2026-10-15T17:07:55.000000Z",
+    "price_reduced_amount": null,
+    "realtor_estimate": 425100.0,
+    "description": "New Construction Lennar Home - The Kitson Floor Plan - This single-level home showcases a spacious open floorplan shared between the kitchen, dining area and family room for easy entertaining during gatherings. An owner's suite enjoys a private location in a rear corner of the home, complemented by an en-suite bathroom and walk-in closet. There are two secondary bedrooms along the side of the home, which are comfortable spaces for household members and overnight guests. The completion date, prices and features may vary and are subject to change. Please verify with Lennar directly. Photos are for illustrative purposes only.",
+    "url": "https://www.realtor.com/realestateandhomes-detail/1824-Blackbird-Rd_Celina_TX_75009_M97364-84579",
+    "is_new_construction": true,
+    "is_foreclosure": false,
+    "has_specials": false,
+    "mud_pid_mentioned": false,
+    "tenant_occupied": false,
+    "incentives_mentioned": false,
+    "motivated_seller": false,
+    "postal_city": "Celina",
+    "isd": "Celina Independent School District",
+    "incorporated": false,
+    "excluded_reason": null,
+    "hoa_monthly": 50.0,
+    "estimated_monthly_rent": 2557.64,
+    "mortgage_payment": 1389.68,
+    "monthly_tax": 445.2,
+    "monthly_insurance": 132.5,
+    "monthly_cash_flow": 190.07,
+    "breakeven_rent": 2348.77,
+    "rent_cushion_pct": 8.9,
+    "breakeven_price": 290601,
+    "discount_needed_pct": -9.7,
+    "cap_rate_pct": 7.15,
+    "cash_on_cash_pct": 3.07,
+    "stress_cash_flow": 3.07,
+    "tax_rate_pct": 2.016,
+    "rent_low": 2405,
+    "rent_high": 2720,
+    "rank_score": 3.07,
+    "local_rent_adjust_pct": 8.9,
+    "local_rent_evidence": 1.0,
+    "rent_value_effect_pct": 5.7,
+    "value_source": "estimate",
+    "rent_method": "regression(n=1354)",
+    "best_case_score": 3.88,
+    "neighborhood": 1,
+    "neighbors": [
+      {
+        "property_id": "9420778704",
+        "address": "1816 Blackbird Rd",
+        "price": 302999.0,
+        "cash_on_cash_pct": 2.43
+      },
+      {
+        "property_id": "9563394079",
+        "address": "1807 Blackbird Rd",
+        "price": 264999.0,
+        "cash_on_cash_pct": 0.56
+      }
+    ],
+    "schools": {
+      "elementary": 7,
+      "middle": 8,
+      "high": 6,
+      "score": 7.0,
+      "district": "Celina Independent School District",
+      "in_district": true
+    },
+    "flood_zone": "X (unshaded)",
+    "flood_factor": 1,
+    "tax_source": "district median of 3 resales",
+    "hoa_source": "actual",
+    "estimate_gap_pct": null,
+    "days_listed": 9,
+    "distances": {
+      "hospital_mi": 7.881755235210009,
+      "supermarket_mi": 6.14968461257431,
+      "supermarkets_2mi": 0,
+      "freeway_mi": 7.0573137167537165,
+      "ramp_mi": 7.057533178822003,
+      "center_mi": 2.906168573680166
+    },
+    "zip_rent_premium_pct": -0.936055999806118
+  },
+  {
+    "property_id": "9914999146",
+    "listing_id": "2995263410",
+    "address": "913 Country Rd",
+    "city": "Royse City",
+    "address_city": "Royse City",
+    "zip": "75189",
+    "county": "Hunt",
+    "price": 218500.0,
+    "sqft": 2080.0,
+    "price_per_sqft": 105.05,
+    "beds": 4.0,
+    "baths": 2.5,
+    "lat": 33.039326,
+    "lon": -96.293473,
+    "lot_sqft": 4182.0,
+    "year_built": 2024,
+    "property_type": "single_family",
+    "list_date": "2026-05-13T04:21:58.000000Z",
+    "price_reduced_amount": 11500,
+    "realtor_estimate": 226500.0,
+    "description": "Great home in Magnolia Point in the Josephine community. Four bedrooms, two full baths, guest powder bath, and nice game room. Home includes, island kitchen, Quartz counters throughout, LED lighting, full sprinkler system, and much more! Welcome to Magnolia in Josephine, the perfect blend of country living and easy access to the big city. Located within the quiet town of Josephine, Magnolia is a family-friendly community with something for everyone. Amenities include a community pool, fishing ponds, and walking trails through the beautiful nature of this region. Come check out this great home before it is gone! Sold AS-IS.",
+    "url": "https://www.realtor.com/realestateandhomes-detail/913-Country-Rd_Royse-City_TX_75189_M99149-99146",
+    "is_new_construction": false,
+    "is_foreclosure": false,
+    "has_specials": false,
+    "mud_pid_mentioned": false,
+    "tenant_occupied": false,
+    "incentives_mentioned": false,
+    "motivated_seller": false,
+    "postal_city": "Royse City",
+    "isd": "Community Independent School District",
+    "incorporated": false,
+    "excluded_reason": null,
+    "hoa_monthly": 48.0,
+    "estimated_monthly_rent": 2190.96,
+    "mortgage_payment": 1145.84,
+    "monthly_tax": 434.81,
+    "monthly_insurance": 109.25,
+    "monthly_cash_flow": 135.87,
+    "breakeven_rent": 2041.65,
+    "rent_cushion_pct": 7.3,
+    "breakeven_price": 236068,
+    "discount_needed_pct": -8.0,
+    "cap_rate_pct": 7.04,
+    "cash_on_cash_pct": 2.67,
+    "stress_cash_flow": -24.5,
+    "tax_rate_pct": 2.388,
+    "rent_low": 2060,
+    "rent_high": 2330,
+    "rank_score": 2.67,
+    "local_rent_adjust_pct": 2.1,
+    "local_rent_evidence": 4.5,
+    "rent_value_effect_pct": -15.2,
+    "value_source": "estimate",
+    "rent_method": "regression(n=1354)",
+    "best_case_score": 3.61,
+    "neighborhood": 2,
+    "neighbors": [
+      {
+        "property_id": "9708766451",
+        "address": "809 Trough St",
+        "price": 239000.0,
+        "cash_on_cash_pct": -1.31
+      },
+      {
+        "property_id": "9221510165",
+        "address": "2102 Bailer Way",
+        "price": 299900.0,
+        "cash_on_cash_pct": -1.86
+      },
+      {
+        "property_id": "9241366349",
+        "address": "822 Shear Dr",
+        "price": 275000.0,
+        "cash_on_cash_pct": -2.16
+      },
+      {
+        "property_id": "9160663748",
+        "address": "903 Shear Dr",
+        "price": 259900.0,
+        "cash_on_cash_pct": -2.27
+      },
+      {
+        "property_id": "9574627289",
+        "address": "911 Corral St",
+        "price": 200000.0,
+        "cash_on_cash_pct": -2.74
+      },
+      {
+        "property_id": "9837285955",
+        "address": "919 Sunrise Ln",
+        "price": 320000.0,
+        "cash_on_cash_pct": -3.26
+      },
+      {
+        "property_id": "9546396205",
+        "address": "2108 Bailer Way",
+        "price": 244900.0,
+        "cash_on_cash_pct": -4.0
+      },
+      {
+        "property_id": "9884464806",
+        "address": "801 Sunrise Ln",
+        "price": 334999.0,
+        "cash_on_cash_pct": -4.45
+      },
+      {
+        "property_id": "9636943868",
+        "address": "921 Corral St",
+        "price": 285000.0,
+        "cash_on_cash_pct": -4.86
+      },
+      {
+        "property_id": "9817588518",
+        "address": "2205 Feeder Way",
+        "price": 249900.0,
+        "cash_on_cash_pct": -5.78
+      },
+      {
+        "property_id": "9023890082",
+        "address": "806 Twin Edge Dr",
+        "price": 235000.0,
+        "cash_on_cash_pct": -5.98
+      },
+      {
+        "property_id": "9918983166",
+        "address": "901 Country Rd",
+        "price": 244000.0,
+        "cash_on_cash_pct": -5.98
+      },
+      {
+        "property_id": "9064846067",
+        "address": "808 Watermill Rd",
+        "price": 270000.0,
+        "cash_on_cash_pct": -6.62
+      },
+      {
+        "property_id": "9739940954",
+        "address": "808 Twin Edge Dr",
+        "price": 239500.0,
+        "cash_on_cash_pct": -7.02
+      },
+      {
+        "property_id": "9598983276",
+        "address": "1305 Fieldstone Ct",
+        "price": 295000.0,
+        "cash_on_cash_pct": -7.9
+      }
+    ],
+    "schools": {
+      "elementary": 4,
+      "middle": 4,
+      "high": 5,
+      "score": 4.3,
+      "district": "Community Independent School District",
+      "in_district": true
+    },
+    "flood_zone": "X (unshaded)",
+    "flood_factor": 1,
+    "tax_source": "district median of 4 resales",
+    "hoa_source": "actual",
+    "estimate_gap_pct": 3.7,
+    "days_listed": 164,
+    "distances": {
+      "hospital_mi": 14.603835902626793,
+      "supermarket_mi": 11.061850057280283,
+      "supermarkets_2mi": 0,
+      "freeway_mi": 11.754441989799277,
+      "ramp_mi": 12.746755213569994,
+      "center_mi": 12.173667576954891
+    },
+    "zip_rent_premium_pct": 0.195527998171241
+  },
+  {
+    "property_id": "9638135616",
+    "listing_id": "2994568218",
+    "address": "1914 Washoe St",
+    "city": "Forney",
+    "address_city": "Forney",
+    "zip": "75126",
+    "county": "Kaufman",
+    "price": 249900.0,
+    "sqft": 2204.0,
+    "price_per_sqft": 113.38,
+    "beds": 3.0,
+    "baths": 2.5,
+    "lat": 32.807294,
+    "lon": -96.490652,
+    "lot_sqft": 5445.0,
+    "year_built": 2023,
+    "property_type": "single_family",
+    "list_date": "2026-04-27T21:56:11.000000Z",
+    "price_reduced_amount": 10000,
+    "realtor_estimate": 275000.0,
+    "description": "Check out this 3 bedroom 2.5 bath home with an open floorplan with the primary bedroom downstairs complete with an en suite bath. Upstairs you'll find 2 bedooms with a sharedbathroom with an open gameroom. Close to Lake Ray Hubbard",
+    "url": "https://www.realtor.com/realestateandhomes-detail/1914-Washoe-St_Forney_TX_75126_M96381-35616",
+    "is_new_construction": false,
+    "is_foreclosure": false,
+    "has_specials": false,
+    "mud_pid_mentioned": false,
+    "tenant_occupied": false,
+    "incentives_mentioned": false,
+    "motivated_seller": false,
+    "postal_city": "Forney",
+    "isd": "Forney Independent School District",
+    "incorporated": false,
+    "excluded_reason": null,
+    "hoa_monthly": 34.0,
+    "estimated_monthly_rent": 2394.25,
+    "mortgage_payment": 1310.5,
+    "monthly_tax": 517.29,
+    "monthly_insurance": 124.95,
+    "monthly_cash_flow": 72.02,
+    "breakeven_rent": 2315.11,
+    "rent_cushion_pct": 3.4,
+    "breakeven_price": 259117,
+    "discount_needed_pct": -3.7,
+    "cap_rate_pct": 6.64,
+    "cash_on_cash_pct": 1.24,
+    "stress_cash_flow": -102.47,
+    "tax_rate_pct": 2.484,
+    "rent_low": 2252,
+    "rent_high": 2546,
+    "rank_score": 1.24,
+    "local_rent_adjust_pct": -0.3,
+    "local_rent_evidence": 0.6,
+    "rent_value_effect_pct": -9.3,
+    "value_source": "estimate",
+    "rent_method": "regression(n=1354)",
+    "best_case_score": 5.33,
+    "neighborhood": 5,
+    "neighbors": [
+      {
+        "property_id": "9466373591",
+        "address": "2063 Henrietta Dr",
+        "price": 270000.0,
+        "cash_on_cash_pct": -1.12
+      },
+      {
+        "property_id": "9486889881",
+        "address": "2065 Henrietta Dr",
+        "price": 295000.0,
+        "cash_on_cash_pct": -3.57
+      },
+      {
+        "property_id": "9336813769",
+        "address": "1615 Luckenbach Dr",
+        "price": 249900.0,
+        "cash_on_cash_pct": -3.62
+      },
+      {
+        "property_id": "8081534388",
+        "address": "1009 Norias Dr",
+        "price": 289999.0,
+        "cash_on_cash_pct": -4.86
+      },
+      {
+        "property_id": "9574946389",
+        "address": "1506 Usal Ct",
+        "price": 274900.0,
+        "cash_on_cash_pct": -5.05
+      },
+      {
+        "property_id": "9373725833",
+        "address": "1315 Panorama Dr",
+        "price": 279990.0,
+        "cash_on_cash_pct": -5.22
+      },
+      {
+        "property_id": "9392485785",
+        "address": "1609 Silas Dr",
+        "price": 275000.0,
+        "cash_on_cash_pct": -5.22
+      },
+      {
+        "property_id": "9655543646",
+        "address": "1633 Ackerly Dr",
+        "price": 340000.0,
+        "cash_on_cash_pct": -5.54
+      },
+      {
+        "property_id": "9865415432",
+        "address": "1019 Callahan Dr",
+        "price": 239900.0,
+        "cash_on_cash_pct": -5.59
+      },
+      {
+        "property_id": "9558753526",
+        "address": "1202 Lavaca Dr",
+        "price": 314900.0,
+        "cash_on_cash_pct": -5.64
+      },
+      {
+        "property_id": "9243833743",
+        "address": "2105 Milligan St",
+        "price": 393136.0,
+        "cash_on_cash_pct": -5.66
+      },
+      {
+        "property_id": "9107931081",
+        "address": "1063 Spofford Dr",
+        "price": 289999.0,
+        "cash_on_cash_pct": -5.69
+      },
+      {
+        "property_id": "9406044949",
+        "address": "2166 Hobby Dr",
+        "price": 315000.0,
+        "cash_on_cash_pct": -5.9
+      },
+      {
+        "property_id": "9916958118",
+        "address": "2002 Placerville St",
+        "price": 403062.0,
+        "cash_on_cash_pct": -6.23
+      },
+      {
+        "property_id": "9756914844",
+        "address": "1728 Ackerly Dr",
+        "price": 293525.0,
+        "cash_on_cash_pct": -6.26
+      },
+      {
+        "property_id": "9355783984",
+        "address": "1006 Voca Dr",
+        "price": 329500.0,
+        "cash_on_cash_pct": -6.28
+      },
+      {
+        "property_id": "9700996279",
+        "address": "1552 Vega Dr",
+        "price": 245000.0,
+        "cash_on_cash_pct": -6.28
+      },
+      {
+        "property_id": "9852311535",
+        "address": "1053 Norias Dr",
+        "price": 325000.0,
+        "cash_on_cash_pct": -7.21
+      },
+      {
+        "property_id": "9762251483",
+        "address": "1340 Panorama Dr",
+        "price": 259900.0,
+        "cash_on_cash_pct": -7.22
+      },
+      {
+        "property_id": "9567730932",
+        "address": "1617 Drasco Dr",
+        "price": 300000.0,
+        "cash_on_cash_pct": -7.42
+      },
+      {
+        "property_id": "9125989517",
+        "address": "1020 Voca Dr",
+        "price": 355000.0,
+        "cash_on_cash_pct": -7.98
+      },
+      {
+        "property_id": "9029821884",
+        "address": "1611 Silas Dr",
+        "price": 290000.0,
+        "cash_on_cash_pct": -8.57
+      },
+      {
+        "property_id": "9927408747",
+        "address": "2299 Templin Ave",
+        "price": 295000.0,
+        "cash_on_cash_pct": -8.8
+      },
+      {
+        "property_id": "9801550012",
+        "address": "1061 Castroville Dr",
+        "price": 320000.0,
+        "cash_on_cash_pct": -9.25
+      },
+      {
+        "property_id": "9253833501",
+        "address": "18117 Lakefront Ct",
+        "price": 369990.0,
+        "cash_on_cash_pct": -9.74
+      },
+      {
+        "property_id": "9848603492",
+        "address": "2305 Mount Olive Ln",
+        "price": 350000.0,
+        "cash_on_cash_pct": -9.89
+      }
+    ],
+    "schools": {
+      "elementary": 4,
+      "middle": 6,
+      "high": 4,
+      "score": 4.6,
+      "district": "Forney Independent School District",
+      "in_district": true
+    },
+    "flood_zone": "X (unshaded)",
+    "flood_factor": 1,
+    "tax_source": "actual",
+    "hoa_source": "actual",
+    "estimate_gap_pct": 10.0,
+    "days_listed": 180,
+    "distances": {
+      "hospital_mi": 5.538969845498209,
+      "supermarket_mi": 5.523083438560992,
+      "supermarkets_2mi": 0,
+      "freeway_mi": 5.073457627288198,
+      "ramp_mi": 5.947602621747097,
+      "center_mi": 7.8444730291741
+    },
+    "zip_rent_premium_pct": 3.9331080437831734
+  },
+  {
+    "property_id": "9118091472",
+    "listing_id": "3001004250",
+    "address": "2223 Liberty Crossing Ave",
+    "city": "Royse City",
+    "address_city": "Royse City",
+    "zip": "75189",
+    "county": "Rockwall",
+    "price": 379999.0,
+    "sqft": 3147.0,
+    "price_per_sqft": 120.75,
+    "beds": 4.0,
+    "baths": 3.0,
+    "lat": 32.965402,
+    "lon": -96.326036,
+    "lot_sqft": 5489.0,
+    "year_built": 2024,
+    "property_type": "single_family",
+    "list_date": "2026-09-22T20:48:30.000000Z",
+    "price_reduced_amount": null,
+    "realtor_estimate": 379100.0,
+    "description": "Priced to sell- Largest Floor Plan at the Cheapest Price per Foot. This is practically a brand new home! Welcome home to this spacious and inviting 4-bedroom, 3-bathroom residence built in 2024 offering 3,165 square feet of comfortable living space in the heart of Royse City, TX. The home features a generous living room, game room, media room, and dedicated study, providing plenty of space for everyday living, entertaining, working from home, and relaxing with family and friends. With a versatile floor plan and abundant living areas, this home is designed to accommodate both comfortable living and memorable gatherings.",
+    "url": "https://www.realtor.com/realestateandhomes-detail/2223-Liberty-Crossing-Ave_Royse-City_TX_75189_M91180-91472",
+    "is_new_construction": false,
+    "is_foreclosure": false,
+    "has_specials": false,
+    "mud_pid_mentioned": false,
+    "tenant_occupied": false,
+    "incentives_mentioned": false,
+    "motivated_seller": true,
+    "postal_city": "Royse City",
+    "isd": "Royse City Independent School District",
+    "incorporated": true,
+    "excluded_reason": null,
+    "hoa_monthly": 75.0,
+    "estimated_monthly_rent": 3446.68,
+    "mortgage_payment": 1992.76,
+    "monthly_tax": 659.93,
+    "monthly_insurance": 190.0,
+    "monthly_cash_flow": 98.79,
+    "breakeven_rent": 3338.12,
+    "rent_cushion_pct": 3.3,
+    "breakeven_price": 393205,
+    "discount_needed_pct": -3.5,
+    "cap_rate_pct": 6.6,
+    "cash_on_cash_pct": 1.11,
+    "stress_cash_flow": -153.2,
+    "tax_rate_pct": 2.084,
+    "rent_low": 3241,
+    "rent_high": 3665,
+    "rank_score": 1.11,
+    "local_rent_adjust_pct": 16.0,
+    "local_rent_evidence": 5.8,
+    "rent_value_effect_pct": 1.5,
+    "value_source": "estimate",
+    "rent_method": "regression(n=1354)",
+    "best_case_score": 1.96,
+    "neighborhood": 3,
+    "neighbors": [
+      {
+        "property_id": "9865602013",
+        "address": "1335 Burgess St",
+        "price": 379990.0,
+        "cash_on_cash_pct": 1.19
+      },
+      {
+        "property_id": "9792831840",
+        "address": "2423 Liberty Crossing Ave",
+        "price": 324990.0,
+        "cash_on_cash_pct": 0.47
+      },
+      {
+        "property_id": "9374776983",
+        "address": "1327 Ackerman St",
+        "price": 374990.0,
+        "cash_on_cash_pct": -0.89
+      },
+      {
+        "property_id": "9286721588",
+        "address": "2064 Hearn Dr",
+        "price": 356095.0,
+        "cash_on_cash_pct": -1.08
+      },
+      {
+        "property_id": "9206637450",
+        "address": "1331 Ackerman St",
+        "price": 319990.0,
+        "cash_on_cash_pct": -1.59
+      },
+      {
+        "property_id": "9263101393",
+        "address": "2403 Liberty Crossing Ave",
+        "price": 335990.0,
+        "cash_on_cash_pct": -2.72
+      },
+      {
+        "property_id": "9411861236",
+        "address": "148 Lisa Ln",
+        "price": 335000.0,
+        "cash_on_cash_pct": -3.64
+      },
+      {
+        "property_id": "9055199006",
+        "address": "522 Janette Ct",
+        "price": 375900.0,
+        "cash_on_cash_pct": -5.83
+      },
+      {
+        "property_id": "9694601974",
+        "address": "529 Janette Ct",
+        "price": 364900.0,
+        "cash_on_cash_pct": -6.45
+      },
+      {
+        "property_id": "9932459109",
+        "address": "365 Mohan Dr",
+        "price": 352500.0,
+        "cash_on_cash_pct": -7.92
+      },
+      {
+        "property_id": "9534697668",
+        "address": "101 Lisa Ln",
+        "price": 359000.0,
+        "cash_on_cash_pct": -8.64
+      }
+    ],
+    "schools": {
+      "elementary": 4,
+      "middle": 4,
+      "high": 5,
+      "score": 4.3,
+      "district": "Royse City Independent School District",
+      "in_district": true
+    },
+    "flood_zone": "X (unshaded)",
+    "flood_factor": 1,
+    "tax_source": "district median of 9 resales",
+    "hoa_source": "actual",
+    "estimate_gap_pct": -0.2,
+    "days_listed": 32,
+    "distances": {
+      "hospital_mi": 9.8240268525112,
+      "supermarket_mi": 7.853565014541374,
+      "supermarkets_2mi": 0,
+      "freeway_mi": 7.093240243264456,
+      "ramp_mi": 8.148921120198874,
+      "center_mi": 8.091051623767457
+    },
+    "zip_rent_premium_pct": 0.195527998171241
+  },
+  {
+    "property_id": "9997366969",
+    "listing_id": "3001881691",
+    "address": "803 Myan Dr",
+    "city": "Princeton",
+    "address_city": "Princeton",
+    "zip": "75407",
+    "county": "Collin",
+    "price": 186999.0,
+    "sqft": 1360.0,
+    "price_per_sqft": 137.5,
+    "beds": 3.0,
+    "baths": 2.0,
+    "lat": 33.079222,
+    "lon": -96.515862,
+    "lot_sqft": 4792.0,
+    "year_built": 2026,
+    "property_type": "single_family",
+    "list_date": "2026-10-15T19:14:24.000000Z",
+    "price_reduced_amount": null,
+    "realtor_estimate": 196500.0,
+    "description": "New construction Lennar Home - The Pima Floor Plan - The first floor of this two-story home is host to a spacious open floorplan that seamlessly connects an inviting family room, elegant dining room and chef-inspired kitchen. Upstairs, there are three bedrooms, including the luxe owner's suite, which features a restful bedroom, en-suite bathroom and generous walk-in closet.",
+    "url": "https://www.realtor.com/realestateandhomes-detail/803-Myan-Dr_Princeton_TX_75407_M99973-66969",
+    "is_new_construction": true,
+    "is_foreclosure": false,
+    "has_specials": false,
+    "mud_pid_mentioned": false,
+    "tenant_occupied": false,
+    "incentives_mentioned": false,
+    "motivated_seller": false,
+    "postal_city": "Princeton",
+    "isd": "Princeton Independent School District",
+    "incorporated": false,
+    "excluded_reason": null,
+    "hoa_monthly": 41.0,
+    "estimated_monthly_rent": 1722.48,
+    "mortgage_payment": 980.64,
+    "monthly_tax": 292.65,
+    "monthly_insurance": 93.5,
+    "monthly_cash_flow": 39.66,
+    "breakeven_rent": 1678.9,
+    "rent_cushion_pct": 2.6,
+    "breakeven_price": 192425,
+    "discount_needed_pct": -2.9,
+    "cap_rate_pct": 6.55,
+    "cash_on_cash_pct": 0.91,
+    "stress_cash_flow": -86.0,
+    "tax_rate_pct": 1.878,
+    "rent_low": 1620,
+    "rent_high": 1832,
+    "rank_score": 0.91,
+    "local_rent_adjust_pct": 6.4,
+    "local_rent_evidence": 15.1,
+    "rent_value_effect_pct": -19.4,
+    "value_source": "estimate",
+    "rent_method": "regression(n=1354)",
+    "best_case_score": 1.85,
+    "neighborhood": 6,
+    "neighbors": [
+      {
+        "property_id": "9494568595",
+        "address": "917 Grebe Dr",
+        "price": 185000.0,
+        "cash_on_cash_pct": 0.33
+      },
+      {
+        "property_id": "9768518766",
+        "address": "6518 Coke Dr",
+        "price": 222999.0,
+        "cash_on_cash_pct": -0.51
+      },
+      {
+        "property_id": "9245725607",
+        "address": "6530 Coke Dr",
+        "price": 222999.0,
+        "cash_on_cash_pct": -0.69
+      },
+      {
+        "property_id": "9092767172",
+        "address": "156 Boxberry Way",
+        "price": 189900.0,
+        "cash_on_cash_pct": -1.57
+      },
+      {
+        "property_id": "9677818691",
+        "address": "902 Blue Heron Dr",
+        "price": 198900.0,
+        "cash_on_cash_pct": -1.7
+      },
+      {
+        "property_id": "9961148599",
+        "address": "202 Wheatgrass Ln",
+        "price": 230000.0,
+        "cash_on_cash_pct": -1.77
+      },
+      {
+        "property_id": "9949635572",
+        "address": "6220 Silver Maple Way",
+        "price": 229990.0,
+        "cash_on_cash_pct": -2.13
+      },
+      {
+        "property_id": "9406675798",
+        "address": "228 Boxberry Way",
+        "price": 224999.0,
+        "cash_on_cash_pct": -3.15
+      },
+      {
+        "property_id": "9870062801",
+        "address": "6533 Coke Dr",
+        "price": 224999.0,
+        "cash_on_cash_pct": -3.83
+      },
+      {
+        "property_id": "9681377301",
+        "address": "250 Herman Ln",
+        "price": 207999.0,
+        "cash_on_cash_pct": -4.32
+      },
+      {
+        "property_id": "9809021871",
+        "address": "519 Finch Cir",
+        "price": 242999.0,
+        "cash_on_cash_pct": -4.33
+      },
+      {
+        "property_id": "9923682529",
+        "address": "610 Finch Cir",
+        "price": 232999.0,
+        "cash_on_cash_pct": -4.56
+      },
+      {
+        "property_id": "9833484339",
+        "address": "115 Harvest St",
+        "price": 245000.0,
+        "cash_on_cash_pct": -4.77
+      },
+      {
+        "property_id": "9630514315",
+        "address": "310 Mahogany Grove Ln",
+        "price": 232500.0,
+        "cash_on_cash_pct": -4.87
+      },
+      {
+        "property_id": "9425587474",
+        "address": "605 Finch Cir",
+        "price": 238999.0,
+        "cash_on_cash_pct": -4.95
+      },
+      {
+        "property_id": "9866332598",
+        "address": "609 Finch Cir",
+        "price": 300999.0,
+        "cash_on_cash_pct": -4.97
+      },
+      {
+        "property_id": "9963141218",
+        "address": "632 Waymaker Way",
+        "price": 285999.0,
+        "cash_on_cash_pct": -5.01
+      },
+      {
+        "property_id": "9069206791",
+        "address": "408 Riverside Dr",
+        "price": 220000.0,
+        "cash_on_cash_pct": -5.29
+      },
+      {
+        "property_id": "9103224003",
+        "address": "5815 Rock Maple Dr",
+        "price": 225000.0,
+        "cash_on_cash_pct": -5.61
+      },
+      {
+        "property_id": "9623411101",
+        "address": "210 Harvest St",
+        "price": 254900.0,
+        "cash_on_cash_pct": -5.63
+      },
+      {
+        "property_id": "9675690007",
+        "address": "500 Waymaker Way",
+        "price": 255000.0,
+        "cash_on_cash_pct": -5.69
+      },
+      {
+        "property_id": "9082088786",
+        "address": "6834 Highlands St",
+        "price": 219000.0,
+        "cash_on_cash_pct": -5.7
+      },
+      {
+        "property_id": "9815719241",
+        "address": "614 Finch Cir",
+        "price": 332999.0,
+        "cash_on_cash_pct": -5.82
+      },
+      {
+        "property_id": "9930027198",
+        "address": "6733 Teal Cir",
+        "price": 265000.0,
+        "cash_on_cash_pct": -6.33
+      },
+      {
+        "property_id": "9466164888",
+        "address": "523 Finch Cir",
+        "price": 311999.0,
+        "cash_on_cash_pct": -7.31
+      },
+      {
+        "property_id": "9422898314",
+        "address": "6303 Kingfisher Way",
+        "price": 249000.0,
+        "cash_on_cash_pct": -7.68
+      },
+      {
+        "property_id": "9257479789",
+        "address": "5907 Wedgemere Dr",
+        "price": 265000.0,
+        "cash_on_cash_pct": -8.95
+      }
+    ],
+    "schools": {
+      "elementary": 5,
+      "middle": 6,
+      "high": 5,
+      "score": 5.3,
+      "district": "Princeton Independent School District",
+      "in_district": true
+    },
+    "flood_zone": "X (unshaded)",
+    "flood_factor": 1,
+    "tax_source": "district median of 8 resales",
+    "hoa_source": "actual",
+    "estimate_gap_pct": null,
+    "days_listed": 9,
+    "distances": {
+      "hospital_mi": 5.20757057546834,
+      "supermarket_mi": 3.7495685961951306,
+      "supermarkets_2mi": 0,
+      "freeway_mi": 6.610919527647326,
+      "ramp_mi": 8.926518953446731,
+      "center_mi": 3.301879899186339
+    },
+    "zip_rent_premium_pct": -8.500574920429182
+  },
+  {
+    "property_id": "9659702692",
+    "listing_id": "3001445099",
+    "address": "1322 Cress Garden Ln",
+    "city": "Forney",
+    "address_city": "Forney",
+    "zip": "75126",
+    "county": "Kaufman",
+    "price": 254500.0,
+    "sqft": 2888.0,
+    "price_per_sqft": 88.12,
+    "beds": 4.0,
+    "baths": 2.5,
+    "lat": 32.789917,
+    "lon": -96.424694,
+    "lot_sqft": 5881.0,
+    "year_built": 2022,
+    "property_type": "single_family",
+    "list_date": "2026-10-02T00:12:48.000000Z",
+    "price_reduced_amount": null,
+    "realtor_estimate": 255600.0,
+    "description": "Welcome home! This stunning 4-bedroom, 2.5-bath property offers an open and inviting layout perfect for family living and entertaining. The spacious kitchen features elegant white cabinets, granite countertops, and a seamless flow into the large family room Ideal for gatherings and everyday comfort. Upstairs, you'll find generously sized bedrooms that provide plenty of space for everyone. Step outside to a beautiful backyard that's perfect for entertaining friends and family or simply relaxing outdoors. Enjoy access to fantastic community amenities, including a sparkling pool and more. Conveniently located with easy access to major freeways, you can reach downtown Dallas in just 30 minutes. This property may qualify for Seller Financing (Vendee). Seller's name is Secretary of Veterans Affairs. Seller DOES NOT pay customary closing costs: including title policy, escrow fees, survey or transfer fees. Proof of funds required on cash transactions; Lender Pre-Approval letter for offers (dated within last 30 days No Survey Available. All offers must be submitted at vrmproperties must register as a User, enter the property address, and click on \"Start Offer\"",
+    "url": "https://www.realtor.com/realestateandhomes-detail/1322-Cress-Garden-Ln_Forney_TX_75126_M96597-02692",
+    "is_new_construction": false,
+    "is_foreclosure": false,
+    "has_specials": false,
+    "mud_pid_mentioned": false,
+    "tenant_occupied": false,
+    "incentives_mentioned": true,
+    "motivated_seller": false,
+    "postal_city": "Forney",
+    "isd": "Forney Independent School District",
+    "incorporated": false,
+    "excluded_reason": null,
+    "hoa_monthly": 54.0,
+    "estimated_monthly_rent": 2588.41,
+    "mortgage_payment": 1334.63,
+    "monthly_tax": 583.44,
+    "monthly_insurance": 127.25,
+    "monthly_cash_flow": 32.6,
+    "breakeven_rent": 2550.94,
+    "rent_cushion_pct": 1.5,
+    "breakeven_price": 258556,
+    "discount_needed_pct": -1.6,
+    "cap_rate_pct": 6.45,
+    "cash_on_cash_pct": 0.55,
+    "stress_cash_flow": -150.42,
+    "tax_rate_pct": 2.751,
+    "rent_low": 2434,
+    "rent_high": 2752,
+    "rank_score": 0.55,
+    "local_rent_adjust_pct": 0.6,
+    "local_rent_evidence": 7.1,
+    "rent_value_effect_pct": -11.6,
+    "value_source": "estimate",
+    "rent_method": "regression(n=1354)",
+    "best_case_score": 5.93,
+    "neighborhood": 4,
+    "neighbors": [
+      {
+        "property_id": "9180383228",
+        "address": "1625 Rosy Finch Dr",
+        "price": 249000.0,
+        "cash_on_cash_pct": -2.58
+      },
+      {
+        "property_id": "9717554133",
+        "address": "1815 Sanderling St",
+        "price": 228999.0,
+        "cash_on_cash_pct": -2.7
+      },
+      {
+        "property_id": "9208812757",
+        "address": "1138 Barbary Fields St",
+        "price": 239900.0,
+        "cash_on_cash_pct": -2.82
+      },
+      {
+        "property_id": "9487763885",
+        "address": "1730 Coachman Dr",
+        "price": 329999.0,
+        "cash_on_cash_pct": -3.2
+      },
+      {
+        "property_id": "9377274112",
+        "address": "1254 Green Timber Dr",
+        "price": 330000.0,
+        "cash_on_cash_pct": -3.26
+      },
+      {
+        "property_id": "9972949864",
+        "address": "1711 High Perch Ln",
+        "price": 275000.0,
+        "cash_on_cash_pct": -3.78
+      },
+      {
+        "property_id": "9058200108",
+        "address": "1221 Cider Mill Ln",
+        "price": 349900.0,
+        "cash_on_cash_pct": -3.82
+      },
+      {
+        "property_id": "9066786238",
+        "address": "1937 Aves Glen Ln",
+        "price": 219900.0,
+        "cash_on_cash_pct": -3.83
+      },
+      {
+        "property_id": "9347463074",
+        "address": "2311 Albion Way",
+        "price": 394500.0,
+        "cash_on_cash_pct": -4.11
+      },
+      {
+        "property_id": "9918766191",
+        "address": "1205 Cider Mill Ln",
+        "price": 288990.0,
+        "cash_on_cash_pct": -4.24
+      },
+      {
+        "property_id": "7317193949",
+        "address": "1952 Knoxbridge Rd",
+        "price": 370000.0,
+        "cash_on_cash_pct": -4.49
+      },
+      {
+        "property_id": "9040657079",
+        "address": "1405 Rolling Fox Dr",
+        "price": 355000.0,
+        "cash_on_cash_pct": -4.99
+      },
+      {
+        "property_id": "9852852635",
+        "address": "1448 Dovekie Dr",
+        "price": 239000.0,
+        "cash_on_cash_pct": -5.57
+      },
+      {
+        "property_id": "9917562173",
+        "address": "1118 Spectra Dr",
+        "price": 353000.0,
+        "cash_on_cash_pct": -5.69
+      },
+      {
+        "property_id": "9691430928",
+        "address": "1640 Gracehill Way",
+        "price": 359900.0,
+        "cash_on_cash_pct": -5.72
+      },
+      {
+        "property_id": "9677215719",
+        "address": "2130 Sunnymede Dr",
+        "price": 419999.0,
+        "cash_on_cash_pct": -6.08
+      },
+      {
+        "property_id": "9506948956",
+        "address": "1809 Ash Oak Ln",
+        "price": 319900.0,
+        "cash_on_cash_pct": -6.11
+      },
+      {
+        "property_id": "9300496089",
+        "address": "1079 Canterbury Ln",
+        "price": 397000.0,
+        "cash_on_cash_pct": -6.27
+      },
+      {
+        "property_id": "9269724706",
+        "address": "1421 Rolling Fox Dr",
+        "price": 280000.0,
+        "cash_on_cash_pct": -6.27
+      },
+      {
+        "property_id": "9115991150",
+        "address": "1223 Cider Mill Ln",
+        "price": 294900.0,
+        "cash_on_cash_pct": -6.33
+      },
+      {
+        "property_id": "9776328705",
+        "address": "2133 Devonblue Dr",
+        "price": 425000.0,
+        "cash_on_cash_pct": -6.4
+      },
+      {
+        "property_id": "9910870529",
+        "address": "1206 Cider Mill Ln",
+        "price": 374900.0,
+        "cash_on_cash_pct": -6.5
+      },
+      {
+        "property_id": "9587956001",
+        "address": "1634 Gracehill Way",
+        "price": 368990.0,
+        "cash_on_cash_pct": -6.64
+      },
+      {
+        "property_id": "9706193943",
+        "address": "1202 Willet Sound Ln",
+        "price": 360990.0,
+        "cash_on_cash_pct": -6.65
+      },
+      {
+        "property_id": "9148417965",
+        "address": "2125 Sunnymede Dr",
+        "price": 420000.0,
+        "cash_on_cash_pct": -6.69
+      },
+      {
+        "property_id": "9348583675",
+        "address": "1518 Wind Springs Dr",
+        "price": 329900.0,
+        "cash_on_cash_pct": -6.86
+      },
+      {
+        "property_id": "9134493859",
+        "address": "1215 Willet Sound Ln",
+        "price": 364900.0,
+        "cash_on_cash_pct": -6.89
+      },
+      {
+        "property_id": "9934433065",
+        "address": "2228 Cliff Springs Dr",
+        "price": 307900.0,
+        "cash_on_cash_pct": -6.94
+      },
+      {
+        "property_id": "9482474286",
+        "address": "1120 Canterbury Ln",
+        "price": 359900.0,
+        "cash_on_cash_pct": -6.97
+      },
+      {
+        "property_id": "9010681720",
+        "address": "1818 Ash Oak Ln",
+        "price": 272000.0,
+        "cash_on_cash_pct": -7.12
+      },
+      {
+        "property_id": "9103570903",
+        "address": "2504 Flaxfield Ln",
+        "price": 394000.0,
+        "cash_on_cash_pct": -7.32
+      },
+      {
+        "property_id": "9705274602",
+        "address": "2373 Aspen Hill Dr",
+        "price": 325000.0,
+        "cash_on_cash_pct": -7.54
+      },
+      {
+        "property_id": "9317493516",
+        "address": "2378 Aspen Hill Dr",
+        "price": 325000.0,
+        "cash_on_cash_pct": -7.55
+      },
+      {
+        "property_id": "9818631772",
+        "address": "2343 Aspen Hill Dr",
+        "price": 350000.0,
+        "cash_on_cash_pct": -7.62
+      },
+      {
+        "property_id": "9389095570",
+        "address": "1824 Ash Oak Ln",
+        "price": 268900.0,
+        "cash_on_cash_pct": -7.72
+      },
+      {
+        "property_id": "9400905054",
+        "address": "1303 Highcroft Ln",
+        "price": 458000.0,
+        "cash_on_cash_pct": -8.39
+      },
+      {
+        "property_id": "9664844048",
+        "address": "1646 Granton Way",
+        "price": 435000.0,
+        "cash_on_cash_pct": -8.55
+      },
+      {
+        "property_id": "9689044314",
+        "address": "1636 Granton Way",
+        "price": 475000.0,
+        "cash_on_cash_pct": -8.66
+      },
+      {
+        "property_id": "9810672403",
+        "address": "2115 Devonblue Dr",
+        "price": 424900.0,
+        "cash_on_cash_pct": -8.98
+      },
+      {
+        "property_id": "7845556688",
+        "address": "2044 Longbridge Rd",
+        "price": 489900.0,
+        "cash_on_cash_pct": -9.19
+      },
+      {
+        "property_id": "9044694992",
+        "address": "2112 Stilton Cv",
+        "price": 465000.0,
+        "cash_on_cash_pct": -10.14
+      },
+      {
+        "property_id": "7209748839",
+        "address": "1925 Knoxbridge Rd",
+        "price": 459875.0,
+        "cash_on_cash_pct": -10.24
+      },
+      {
+        "property_id": "9979506531",
+        "address": "2010 Dundalk Ln",
+        "price": 419900.0,
+        "cash_on_cash_pct": -10.31
+      },
+      {
+        "property_id": "9221554900",
+        "address": "1819 Huntsman Way",
+        "price": 399000.0,
+        "cash_on_cash_pct": -10.47
+      }
+    ],
+    "schools": {
+      "elementary": 7,
+      "middle": 6,
+      "high": 3,
+      "score": 5.5,
+      "district": "Forney Independent School District",
+      "in_district": true
+    },
+    "flood_zone": "X (unshaded)",
+    "flood_factor": 1,
+    "tax_source": "actual",
+    "hoa_source": "actual",
+    "estimate_gap_pct": 0.4,
+    "days_listed": 22,
+    "distances": {
+      "hospital_mi": 6.970293693896909,
+      "supermarket_mi": 7.203316099451742,
+      "supermarkets_2mi": 0,
+      "freeway_mi": 7.843441177889994,
+      "ramp_mi": 7.843321948137814,
+      "center_mi": 9.959829604637584
+    },
+    "zip_rent_premium_pct": 3.9331080437831734
+  },
+  {
+    "property_id": "9246674480",
+    "listing_id": "2990403974",
+    "address": "1864 Everglades Dr",
+    "city": "Forney",
+    "address_city": "Forney",
+    "zip": "75126",
+    "county": "Kaufman",
+    "price": 258000.0,
+    "sqft": 1940.0,
+    "price_per_sqft": 132.99,
+    "beds": 4.0,
+    "baths": 2.0,
+    "lat": 32.721279,
+    "lon": -96.409436,
+    "lot_sqft": 6011.0,
+    "year_built": 2023,
+    "property_type": "single_family",
+    "list_date": "2026-01-18T01:57:31.000000Z",
+    "price_reduced_amount": 37000,
+    "realtor_estimate": 294800.0,
+    "description": "Pristine 2023 Build: Modern Elegance Meets Open-Concept Comfort Experience the luxury of a nearly-new home without the wait of construction. This stunning 4-bedroom, 2-bath residence, completed in 2023, is a masterclass in modern design. The heart of the home is a light-filled open concept featuring durable wood-vinyl flooring and a gourmet kitchen that dazzles with crisp white cabinetry and premium granite countertops. The private Owner's Suite serves as a personal retreat, boasting a deep soaking tub for evening relaxation and an oversized walk-in closet. Outside, your private backyard and covered patio offer the perfect setting for morning coffee or weekend BBQs. Complete with a spacious 2-car garage, this home is the perfect blend of style and functionality,great location minutes away from a great shopping area. Highest and best offers",
+    "url": "https://www.realtor.com/realestateandhomes-detail/1864-Everglades-Dr_Forney_TX_75126_M92466-74480",
+    "is_new_construction": false,
+    "is_foreclosure": false,
+    "has_specials": false,
+    "mud_pid_mentioned": false,
+    "tenant_occupied": false,
+    "incentives_mentioned": false,
+    "motivated_seller": false,
+    "postal_city": "Forney",
+    "isd": "Forney Independent School District",
+    "incorporated": true,
+    "excluded_reason": null,
+    "hoa_monthly": 74.0,
+    "estimated_monthly_rent": 2383.35,
+    "mortgage_payment": 1352.98,
+    "monthly_tax": 460.74,
+    "monthly_insurance": 129.0,
+    "monthly_cash_flow": 32.12,
+    "breakeven_rent": 2348.05,
+    "rent_cushion_pct": 1.5,
+    "breakeven_price": 262266,
+    "discount_needed_pct": -1.7,
+    "cap_rate_pct": 6.44,
+    "cash_on_cash_pct": 0.53,
+    "stress_cash_flow": -142.24,
+    "tax_rate_pct": 2.143,
+    "rent_low": 2241,
+    "rent_high": 2534,
+    "rank_score": 0.53,
+    "local_rent_adjust_pct": 0.6,
+    "local_rent_evidence": 14.3,
+    "rent_value_effect_pct": -7.0,
+    "value_source": "estimate",
+    "rent_method": "regression(n=1354)",
+    "best_case_score": 4.06,
+    "neighborhood": 12,
+    "neighbors": [
+      {
+        "property_id": "9216995061",
+        "address": "1748 Sheldon Dr",
+        "price": 339000.0,
+        "cash_on_cash_pct": -2.79
+      },
+      {
+        "property_id": "7336714210",
+        "address": "1592 Sugarberry Dr",
+        "price": 355000.0,
+        "cash_on_cash_pct": -4.91
+      },
+      {
+        "property_id": "9803918386",
+        "address": "1276 Caprock Dr",
+        "price": 365000.0,
+        "cash_on_cash_pct": -6.03
+      },
+      {
+        "property_id": "9359821793",
+        "address": "1804 McCree St",
+        "price": 359000.0,
+        "cash_on_cash_pct": -6.15
+      },
+      {
+        "property_id": "9056330814",
+        "address": "1729 Whitney Dr",
+        "price": 385000.0,
+        "cash_on_cash_pct": -6.25
+      },
+      {
+        "property_id": "9978781634",
+        "address": "1865 Arbor Dr",
+        "price": 305000.0,
+        "cash_on_cash_pct": -6.39
+      },
+      {
+        "property_id": "9044415573",
+        "address": "1825 Sandlin Dr",
+        "price": 349000.0,
+        "cash_on_cash_pct": -6.55
+      },
+      {
+        "property_id": "8815673149",
+        "address": "1572 Cedar Crest Dr",
+        "price": 309000.0,
+        "cash_on_cash_pct": -6.61
+      },
+      {
+        "property_id": "9422300572",
+        "address": "1737 Sheldon Dr",
+        "price": 384900.0,
+        "cash_on_cash_pct": -6.65
+      },
+      {
+        "property_id": "7406675530",
+        "address": "1321 Meridian Dr",
+        "price": 379000.0,
+        "cash_on_cash_pct": -6.7
+      },
+      {
+        "property_id": "9948191305",
+        "address": "1316 Parkdale St",
+        "price": 435000.0,
+        "cash_on_cash_pct": -6.8
+      },
+      {
+        "property_id": "9905852760",
+        "address": "1809 Arbor Dr",
+        "price": 335000.0,
+        "cash_on_cash_pct": -7.45
+      },
+      {
+        "property_id": "7622775411",
+        "address": "1249 Meridian Dr",
+        "price": 400000.0,
+        "cash_on_cash_pct": -7.62
+      },
+      {
+        "property_id": "7785879240",
+        "address": "1612 Village Creek Dr",
+        "price": 399800.0,
+        "cash_on_cash_pct": -7.86
+      },
+      {
+        "property_id": "9050713407",
+        "address": "1744 Everglades Dr",
+        "price": 449900.0,
+        "cash_on_cash_pct": -8.67
+      },
+      {
+        "property_id": "9354117730",
+        "address": "1469 Lawnview Dr",
+        "price": 475000.0,
+        "cash_on_cash_pct": -9.27
+      },
+      {
+        "property_id": "9797253049",
+        "address": "1728 Pegasus Dr",
+        "price": 389990.0,
+        "cash_on_cash_pct": -9.31
+      },
+      {
+        "property_id": "9288517066",
+        "address": "1716 Everglades Dr",
+        "price": 399900.0,
+        "cash_on_cash_pct": -9.37
+      },
+      {
+        "property_id": "9091593283",
+        "address": "1736 Everglades Dr",
+        "price": 405000.0,
+        "cash_on_cash_pct": -10.27
+      },
+      {
+        "property_id": "8137169352",
+        "address": "1609 Cedar Crest Dr",
+        "price": 495000.0,
+        "cash_on_cash_pct": -12.03
+      }
+    ],
+    "schools": {
+      "elementary": 6,
+      "middle": 6,
+      "high": 1,
+      "score": 4.5,
+      "district": "Forney Independent School District",
+      "in_district": true
+    },
+    "flood_zone": "X (unshaded)",
+    "flood_factor": 1,
+    "tax_source": "actual",
+    "hoa_source": "actual",
+    "estimate_gap_pct": 14.3,
+    "days_listed": 279,
+    "distances": {
+      "hospital_mi": 11.749821808339279,
+      "supermarket_mi": 11.95367824637824,
+      "supermarkets_2mi": 0,
+      "freeway_mi": 12.418049014061616,
+      "ramp_mi": 12.591975627400403,
+      "center_mi": 14.777243545191814
+    },
+    "zip_rent_premium_pct": 3.9331080437831734
+  },
+  {
+    "property_id": "7785221201",
+    "listing_id": "2998237420",
+    "address": "1994 Obsidian Trl",
+    "city": "Forney",
+    "address_city": "Forney",
+    "zip": "75126",
+    "county": "Kaufman",
+    "price": 237500.0,
+    "sqft": 2435.0,
+    "price_per_sqft": 97.54,
+    "beds": 4.0,
+    "baths": 2.5,
+    "lat": 32.68084,
+    "lon": -96.4605,
+    "lot_sqft": 4792.0,
+    "year_built": 2018,
+    "property_type": "single_family",
+    "list_date": "2026-07-08T05:41:22.000000Z",
+    "price_reduced_amount": 12500,
+    "realtor_estimate": 239600.0,
+    "description": "Home located in the highly sought-after Heartland community! This beautifully maintained two-story Impression Home offers 4 spacious bedrooms, 2.5 bathrooms, and approximately 2,455 square feet of thoughtfully designed living space. The open-concept floor plan features two generous living areas, creating the perfect balance of comfort and functionality for everyday living and entertaining. The primary suite is conveniently located on the main floor and includes dual vanities, a relaxing garden tub, a separate shower, and a spacious walk-in closet. The kitchen is equipped with a gas cooktop, ample cabinetry, and a breakfast area overlooking the living room. Additional highlights include a charming bay window in the dining area, durable wood-look flooring in the main living spaces, ceiling fans, energy-efficient features, and a covered back patio ideal for outdoor gatherings. The rear-entry two-car garage adds both convenience and curb appeal. Located in the award-winning Heartland master-planned community, residents enjoy exceptional amenities including multiple pools, a clubhouse, fitness center, parks, playgrounds, scenic walking and biking trails, stocked ponds, and year-round community events. With convenient access to major highways, shopping, dining, and schools, this home offers the perfect combination of comfort, convenience, and community living.",
+    "url": "https://www.realtor.com/realestateandhomes-detail/1994-Obsidian-Trl_Forney_TX_75126_M77852-21201",
+    "is_new_construction": false,
+    "is_foreclosure": false,
+    "has_specials": false,
+    "mud_pid_mentioned": false,
+    "tenant_occupied": false,
+    "incentives_mentioned": false,
+    "motivated_seller": false,
+    "postal_city": "Forney",
+    "isd": "Crandall Independent School District",
+    "incorporated": false,
+    "excluded_reason": null,
+    "hoa_monthly": 46.0,
+    "estimated_monthly_rent": 2421.66,
+    "mortgage_payment": 1245.48,
+    "monthly_tax": 551.4,
+    "monthly_insurance": 118.75,
+    "monthly_cash_flow": 25.22,
+    "breakeven_rent": 2392.67,
+    "rent_cushion_pct": 1.2,
+    "breakeven_price": 240627,
+    "discount_needed_pct": -1.3,
+    "cap_rate_pct": 6.42,
+    "cash_on_cash_pct": 0.46,
+    "stress_cash_flow": -146.17,
+    "tax_rate_pct": 2.786,
+    "rent_low": 2277,
+    "rent_high": 2575,
+    "rank_score": 0.46,
+    "local_rent_adjust_pct": 4.8,
+    "local_rent_evidence": 2.5,
+    "rent_value_effect_pct": -13.6,
+    "value_source": "estimate",
+    "rent_method": "regression(n=1354)",
+    "best_case_score": 5.88,
+    "neighborhood": 9,
+    "neighbors": [
+      {
+        "property_id": "9340527124",
+        "address": "1894 Indigo Ln # 15",
+        "price": 224990.0,
+        "cash_on_cash_pct": 0.01
+      },
+      {
+        "property_id": "9180593730",
+        "address": "3951 Bellingham Ln",
+        "price": 201500.0,
+        "cash_on_cash_pct": -1.04
+      },
+      {
+        "property_id": "8276782309",
+        "address": "2110 Danibelle Dr",
+        "price": 254900.0,
+        "cash_on_cash_pct": -2.47
+      },
+      {
+        "property_id": "9275129906",
+        "address": "4109 Kettlewood Ct",
+        "price": 225000.0,
+        "cash_on_cash_pct": -3.31
+      },
+      {
+        "property_id": "9399596096",
+        "address": "4036 Aurora Ln",
+        "price": 299999.0,
+        "cash_on_cash_pct": -4.17
+      },
+      {
+        "property_id": "8329727369",
+        "address": "3413 Agate Trl",
+        "price": 220000.0,
+        "cash_on_cash_pct": -4.43
+      },
+      {
+        "property_id": "9506494248",
+        "address": "3608 Kimberly Ct",
+        "price": 357000.0,
+        "cash_on_cash_pct": -6.73
+      },
+      {
+        "property_id": "8614085922",
+        "address": "1965 Travertine Ave",
+        "price": 354800.0,
+        "cash_on_cash_pct": -6.77
+      },
+      {
+        "property_id": "9408309634",
+        "address": "2994 Cedeno Dr",
+        "price": 244500.0,
+        "cash_on_cash_pct": -7.16
+      },
+      {
+        "property_id": "8987707658",
+        "address": "2112 Danibelle Dr",
+        "price": 259500.0,
+        "cash_on_cash_pct": -7.27
+      },
+      {
+        "property_id": "7674388314",
+        "address": "2106 Danibelle Dr",
+        "price": 285000.0,
+        "cash_on_cash_pct": -8.13
+      },
+      {
+        "property_id": "8898221003",
+        "address": "4035 Merriman Dr",
+        "price": 231000.0,
+        "cash_on_cash_pct": -8.6
+      },
+      {
+        "property_id": "7251859659",
+        "address": "2009 Indigo Ln",
+        "price": 359000.0,
+        "cash_on_cash_pct": -8.79
+      },
+      {
+        "property_id": "8932397265",
+        "address": "4108 Rain Lilly Dr",
+        "price": 265000.0,
+        "cash_on_cash_pct": -9.14
+      }
+    ],
+    "schools": {
+      "elementary": 2,
+      "middle": 3,
+      "high": 4,
+      "score": 2.9,
+      "district": "Crandall Independent School District",
+      "in_district": true
+    },
+    "flood_zone": "X (unshaded)",
+    "flood_factor": 1,
+    "tax_source": "actual",
+    "hoa_source": "actual",
+    "estimate_gap_pct": 0.9,
+    "days_listed": 108,
+    "distances": {
+      "hospital_mi": 14.078354475157612,
+      "supermarket_mi": 14.17532321333564,
+      "supermarkets_2mi": 0,
+      "freeway_mi": 13.961987590074589,
+      "ramp_mi": 14.7072190918063,
+      "center_mi": 16.453879529228406
+    },
+    "zip_rent_premium_pct": 3.9331080437831734
+  },
+  {
+    "property_id": "9355324213",
+    "listing_id": "2999693079",
+    "address": "7057 Helena Hl",
+    "city": "Royse City",
+    "address_city": "Royse City",
+    "zip": "75189",
+    "county": "Rockwall",
+    "price": 270000.0,
+    "sqft": 2077.0,
+    "price_per_sqft": 130.0,
+    "beds": 4.0,
+    "baths": 3.0,
+    "lat": 32.927078,
+    "lon": -96.326916,
+    "lot_sqft": 4844.0,
+    "year_built": 2023,
+    "property_type": "single_family",
+    "list_date": "2026-08-14T16:58:42.000000Z",
+    "price_reduced_amount": null,
+    "realtor_estimate": 269400.0,
+    "description": "Motivated Seller!! Welcome to this stunning, move-in ready home in the highly sought-after Waterscape community of Royse City! This beautiful property offers a perfect blend of modern design and comfortable living. The open-concept floor plan features a bright and airy living area with abundant natural light, a spacious kitchen with quartz countertops, stainless steel appliances, and a large island perfect for entertaining. The primary suite provides a private retreat with a spa-like ensuite bath and walk-in closet. Enjoy outdoor living in the fully fenced backyard-ideal for family gatherings or relaxing evenings. It is conveniently located near schools, shopping, dining, and offers easy access to I-30 for a smooth commute to Rockwall and the Dallas metro area. Experience the perfect balance of small-town charm and city convenience!",
+    "url": "https://www.realtor.com/realestateandhomes-detail/7057-Helena-Hl_Royse-City_TX_75189_M93553-24213",
+    "is_new_construction": false,
+    "is_foreclosure": false,
+    "has_specials": false,
+    "mud_pid_mentioned": false,
+    "tenant_occupied": false,
+    "incentives_mentioned": false,
+    "motivated_seller": true,
+    "postal_city": "Royse City",
+    "isd": "Royse City Independent School District",
+    "incorporated": true,
+    "excluded_reason": null,
+    "hoa_monthly": 53.0,
+    "estimated_monthly_rent": 2440.19,
+    "mortgage_payment": 1415.91,
+    "monthly_tax": 468.9,
+    "monthly_insurance": 135.0,
+    "monthly_cash_flow": 27.76,
+    "breakeven_rent": 2409.68,
+    "rent_cushion_pct": 1.3,
+    "breakeven_price": 273711,
+    "discount_needed_pct": -1.4,
+    "cap_rate_pct": 6.42,
+    "cash_on_cash_pct": 0.44,
+    "stress_cash_flow": -150.26,
+    "tax_rate_pct": 2.084,
+    "rent_low": 2295,
+    "rent_high": 2595,
+    "rank_score": 0.44,
+    "local_rent_adjust_pct": 7.7,
+    "local_rent_evidence": 1.8,
+    "rent_value_effect_pct": -9.9,
+    "value_source": "estimate",
+    "rent_method": "regression(n=1354)",
+    "best_case_score": 3.37,
+    "neighborhood": 7,
+    "neighbors": [
+      {
+        "property_id": "9323408642",
+        "address": "3234 Summerland Dr",
+        "price": 264990.0,
+        "cash_on_cash_pct": -0.78
+      },
+      {
+        "property_id": "9418429943",
+        "address": "5723 Huffines Blvd",
+        "price": 379900.0,
+        "cash_on_cash_pct": -2.12
+      },
+      {
+        "property_id": "9773873418",
+        "address": "5652 Huffines Blvd",
+        "price": 289900.0,
+        "cash_on_cash_pct": -3.54
+      },
+      {
+        "property_id": "9177864354",
+        "address": "1262 Falls Rush Way",
+        "price": 274990.0,
+        "cash_on_cash_pct": -3.76
+      },
+      {
+        "property_id": "9380726932",
+        "address": "7041 Helena Hl",
+        "price": 339990.0,
+        "cash_on_cash_pct": -4.08
+      },
+      {
+        "property_id": "9850165985",
+        "address": "7158 Helena Hl",
+        "price": 379999.0,
+        "cash_on_cash_pct": -4.57
+      },
+      {
+        "property_id": "9195910108",
+        "address": "2150 Clear Branch Way",
+        "price": 319900.0,
+        "cash_on_cash_pct": -4.82
+      },
+      {
+        "property_id": "9088730586",
+        "address": "3162 Duck Heights Ave",
+        "price": 314990.0,
+        "cash_on_cash_pct": -4.89
+      },
+      {
+        "property_id": "9619826219",
+        "address": "1002 Pompano Way",
+        "price": 429990.0,
+        "cash_on_cash_pct": -5.24
+      },
+      {
+        "property_id": "9821527266",
+        "address": "3158 Duck Heights Ave",
+        "price": 424990.0,
+        "cash_on_cash_pct": -5.32
+      },
+      {
+        "property_id": "9017475598",
+        "address": "6106 Gully Grove Dr",
+        "price": 499400.0,
+        "cash_on_cash_pct": -5.38
+      },
+      {
+        "property_id": "9571716015",
+        "address": "5660 Huffines Blvd",
+        "price": 425000.0,
+        "cash_on_cash_pct": -5.48
+      },
+      {
+        "property_id": "9729778553",
+        "address": "3019 Duck Heights Ave",
+        "price": 340000.0,
+        "cash_on_cash_pct": -5.76
+      },
+      {
+        "property_id": "9681837882",
+        "address": "3031 Aqueduct Ave",
+        "price": 329990.0,
+        "cash_on_cash_pct": -5.94
+      },
+      {
+        "property_id": "9853883607",
+        "address": "3110 Estuary Dr",
+        "price": 377000.0,
+        "cash_on_cash_pct": -6.35
+      },
+      {
+        "property_id": "9759828279",
+        "address": "9022 Palafox St",
+        "price": 493199.0,
+        "cash_on_cash_pct": -6.47
+      },
+      {
+        "property_id": "9759624093",
+        "address": "3014 Water Light Ln",
+        "price": 320000.0,
+        "cash_on_cash_pct": -6.56
+      },
+      {
+        "property_id": "9290564496",
+        "address": "8102 Grotto Dr",
+        "price": 469900.0,
+        "cash_on_cash_pct": -6.57
+      },
+      {
+        "property_id": "9903646841",
+        "address": "3134 Duck Heights Ave",
+        "price": 330990.0,
+        "cash_on_cash_pct": -6.57
+      },
+      {
+        "property_id": "9149474729",
+        "address": "1175 Waterscape Blvd",
+        "price": 334900.0,
+        "cash_on_cash_pct": -6.68
+      },
+      {
+        "property_id": "9066827633",
+        "address": "3059 Duck Heights Ave",
+        "price": 479400.0,
+        "cash_on_cash_pct": -6.8
+      },
+      {
+        "property_id": "9063690282",
+        "address": "4129 Cerulean Cir",
+        "price": 409700.0,
+        "cash_on_cash_pct": -6.92
+      },
+      {
+        "property_id": "9580468726",
+        "address": "3115 Little River Ln",
+        "price": 439000.0,
+        "cash_on_cash_pct": -6.97
+      },
+      {
+        "property_id": "9776291753",
+        "address": "4135 Down Rush Dr",
+        "price": 390000.0,
+        "cash_on_cash_pct": -7.25
+      },
+      {
+        "property_id": "8198007272",
+        "address": "4030 Lagoon Pl",
+        "price": 342000.0,
+        "cash_on_cash_pct": -7.36
+      },
+      {
+        "property_id": "9780976014",
+        "address": "5719 Huffines Blvd",
+        "price": 305000.0,
+        "cash_on_cash_pct": -7.4
+      },
+      {
+        "property_id": "9894969888",
+        "address": "9033 Palafox St",
+        "price": 477163.0,
+        "cash_on_cash_pct": -7.57
+      },
+      {
+        "property_id": "9275537923",
+        "address": "3119 Duck Heights Ave",
+        "price": 493180.0,
+        "cash_on_cash_pct": -7.91
+      },
+      {
+        "property_id": "9987614792",
+        "address": "3115 Duck Heights Ave",
+        "price": 404563.0,
+        "cash_on_cash_pct": -8.28
+      },
+      {
+        "property_id": "9344646981",
+        "address": "4020 Grotto Dr",
+        "price": 395000.0,
+        "cash_on_cash_pct": -8.32
+      },
+      {
+        "property_id": "9932453242",
+        "address": "4010 Rio Run",
+        "price": 448100.0,
+        "cash_on_cash_pct": -8.39
+      },
+      {
+        "property_id": "9775027248",
+        "address": "2146 Mossbrook Dr",
+        "price": 394000.0,
+        "cash_on_cash_pct": -8.56
+      },
+      {
+        "property_id": "9218712894",
+        "address": "3226 Buffalo Creek Cir",
+        "price": 379999.0,
+        "cash_on_cash_pct": -8.57
+      },
+      {
+        "property_id": "9345163006",
+        "address": "3135 Duck Heights Ave",
+        "price": 439746.0,
+        "cash_on_cash_pct": -8.85
+      },
+      {
+        "property_id": "8193237231",
+        "address": "4034 Lagoon Pl",
+        "price": 395000.0,
+        "cash_on_cash_pct": -8.93
+      },
+      {
+        "property_id": "9763249597",
+        "address": "3219 Buffalo Creek Cir",
+        "price": 485000.0,
+        "cash_on_cash_pct": -9.26
+      },
+      {
+        "property_id": "9785139138",
+        "address": "2550 Brookside Dr",
+        "price": 420000.0,
+        "cash_on_cash_pct": -9.79
+      },
+      {
+        "property_id": "9528727172",
+        "address": "3011 Duck Heights Ave",
+        "price": 429400.0,
+        "cash_on_cash_pct": -9.79
+      },
+      {
+        "property_id": "9861045469",
+        "address": "3107 Duck Heights Ave",
+        "price": 490000.0,
+        "cash_on_cash_pct": -10.66
+      }
+    ],
+    "schools": {
+      "elementary": 4,
+      "middle": 6,
+      "high": 5,
+      "score": 4.9,
+      "district": "Royse City Independent School District",
+      "in_district": true
+    },
+    "flood_zone": "X (unshaded)",
+    "flood_factor": 1,
+    "tax_source": "actual",
+    "hoa_source": "actual",
+    "estimate_gap_pct": -0.2,
+    "days_listed": 71,
+    "distances": {
+      "hospital_mi": 8.561807993386438,
+      "supermarket_mi": 7.881891517014407,
+      "supermarkets_2mi": 0,
+      "freeway_mi": 6.212804011815769,
+      "ramp_mi": 7.224657474410745,
+      "center_mi": 7.696010064603601
+    },
+    "zip_rent_premium_pct": 0.195527998171241
+  },
+  {
+    "property_id": "9720165771",
+    "listing_id": "3000127539",
+    "address": "2850 Robertson Way",
+    "city": "Royse City",
+    "address_city": "Royse City",
+    "zip": "75189",
+    "county": "Collin",
+    "price": 284999.0,
+    "sqft": 2148.0,
+    "price_per_sqft": 132.68,
+    "beds": 5.0,
+    "baths": 2.0,
+    "lat": 33.008449,
+    "lon": -96.29805,
+    "lot_sqft": 6490.0,
+    "year_built": 2023,
+    "property_type": "single_family",
+    "list_date": "2026-08-27T16:06:10.000000Z",
+    "price_reduced_amount": null,
+    "realtor_estimate": 281600.0,
+    "description": "Move-In Ready Single-Story Home. Priced to Sell Move-in ready, this like-new single-story home with 5 bed and 2 full baths. 5th bedroom can be used as a game room media room or an extra bedroom. The open-concept living area is anchored by a cozy wood-burning fireplace, and new luxury vinyl plank flooring runs throughout the entire home No carpet anywhere for a warm, low-maintenance, and move in ready feel from room to room. The kitchen serves as the heart of the home, featuring a large island, walk-in pantry, and sleek gas range. A split bedroom layout adds privacy, with the spacious primary suite tucked away at the back of the home. It features dual vanities, a walk-in shower, and a deep walk in closet Three additional bedrooms provide flexibility for guests, a home office, or hobby space. Just off the dining area, step onto a covered patio overlooking a landscaped yard ready for a grill, a fire pit. Built in 2023, this home features energy-efficient systems, modern finishes, and thoughtful storage throughout, including a full size laundry room and a two-car garage with built-in shelving potential. Located in Royse City ISD with easy access to major highways, this home offers a straight shot to shopping and dining where peaceful living meets everyday convenience. Buyer and its agent to veriy all the inforamtion. Priced aggressively to sell. This one won't last long. Schedule your showing today!",
+    "url": "https://www.realtor.com/realestateandhomes-detail/2850-Robertson-Way_Royse-City_TX_75189_M97201-65771",
+    "is_new_construction": false,
+    "is_foreclosure": false,
+    "has_specials": false,
+    "mud_pid_mentioned": false,
+    "tenant_occupied": false,
+    "incentives_mentioned": false,
+    "motivated_seller": true,
+    "postal_city": "Royse City",
+    "isd": "Royse City Independent School District",
+    "incorporated": true,
+    "excluded_reason": null,
+    "hoa_monthly": 48.0,
+    "estimated_monthly_rent": 2539.33,
+    "mortgage_payment": 1494.57,
+    "monthly_tax": 490.2,
+    "monthly_insurance": 142.5,
+    "monthly_cash_flow": 15.53,
+    "breakeven_rent": 2522.27,
+    "rent_cushion_pct": 0.7,
+    "breakeven_price": 287079,
+    "discount_needed_pct": -0.7,
+    "cap_rate_pct": 6.36,
+    "cash_on_cash_pct": 0.23,
+    "stress_cash_flow": -169.94,
+    "tax_rate_pct": 2.064,
+    "rent_low": 2388,
+    "rent_high": 2700,
+    "rank_score": 0.23,
+    "local_rent_adjust_pct": 8.4,
+    "local_rent_evidence": 6.5,
+    "rent_value_effect_pct": -8.5,
+    "value_source": "estimate",
+    "rent_method": "regression(n=1354)",
+    "best_case_score": 2.97,
+    "neighborhood": 10,
+    "neighbors": [
+      {
+        "property_id": "9563144000",
+        "address": "309 Banner Ave",
+        "price": 254900.0,
+        "cash_on_cash_pct": -0.62
+      },
+      {
+        "property_id": "9409559992",
+        "address": "3108 Glatonbury Rd",
+        "price": 330000.0,
+        "cash_on_cash_pct": -2.2
+      },
+      {
+        "property_id": "9493101878",
+        "address": "3203 Dunbar Dr",
+        "price": 392000.0,
+        "cash_on_cash_pct": -3.11
+      },
+      {
+        "property_id": "9090303685",
+        "address": "2420 Leighton Top Rd",
+        "price": 283805.0,
+        "cash_on_cash_pct": -3.27
+      },
+      {
+        "property_id": "9657624570",
+        "address": "3024 Beau Daniel Dr",
+        "price": 345000.0,
+        "cash_on_cash_pct": -3.66
+      },
+      {
+        "property_id": "9968012201",
+        "address": "3104 Glatonbury Rd",
+        "price": 320000.0,
+        "cash_on_cash_pct": -3.78
+      },
+      {
+        "property_id": "9179786275",
+        "address": "2908 Wooten Trl",
+        "price": 285490.0,
+        "cash_on_cash_pct": -3.85
+      },
+      {
+        "property_id": "9108812006",
+        "address": "3103 Goldfinch Dr",
+        "price": 385000.0,
+        "cash_on_cash_pct": -3.88
+      },
+      {
+        "property_id": "9644116895",
+        "address": "2945 Roper St",
+        "price": 279900.0,
+        "cash_on_cash_pct": -4.07
+      },
+      {
+        "property_id": "9926985826",
+        "address": "2429 Spring Side Dr",
+        "price": 289900.0,
+        "cash_on_cash_pct": -4.13
+      },
+      {
+        "property_id": "9829235925",
+        "address": "2263 River Bend Rd",
+        "price": 355000.0,
+        "cash_on_cash_pct": -4.31
+      },
+      {
+        "property_id": "9353916556",
+        "address": "3309 Fikes Ave",
+        "price": 409000.0,
+        "cash_on_cash_pct": -4.35
+      },
+      {
+        "property_id": "9997547507",
+        "address": "2524 Gaulding St",
+        "price": 299900.0,
+        "cash_on_cash_pct": -4.48
+      },
+      {
+        "property_id": "9652400541",
+        "address": "2315 Aspen Chase Dr",
+        "price": 328650.0,
+        "cash_on_cash_pct": -4.52
+      },
+      {
+        "property_id": "9778440753",
+        "address": "2214 Spring Side Dr",
+        "price": 320000.0,
+        "cash_on_cash_pct": -5.11
+      },
+      {
+        "property_id": "9436879997",
+        "address": "2956 Peppergrass St",
+        "price": 275000.0,
+        "cash_on_cash_pct": -5.49
+      },
+      {
+        "property_id": "9549183182",
+        "address": "2513 Moser Ln",
+        "price": 339900.0,
+        "cash_on_cash_pct": -5.56
+      },
+      {
+        "property_id": "9985006458",
+        "address": "2207 River Bend Rd",
+        "price": 345000.0,
+        "cash_on_cash_pct": -5.69
+      },
+      {
+        "property_id": "9981916578",
+        "address": "2820 Spring Side Dr",
+        "price": 375000.0,
+        "cash_on_cash_pct": -5.81
+      },
+      {
+        "property_id": "9237375979",
+        "address": "3020 Wooten Trl",
+        "price": 307500.0,
+        "cash_on_cash_pct": -5.97
+      },
+      {
+        "property_id": "9321114900",
+        "address": "113 Clason Rd",
+        "price": 304999.0,
+        "cash_on_cash_pct": -6.09
+      },
+      {
+        "property_id": "9298159987",
+        "address": "2271 River Bend Rd",
+        "price": 429840.0,
+        "cash_on_cash_pct": -7.32
+      },
+      {
+        "property_id": "9714572715",
+        "address": "2452 Wheatfield Nook Rd",
+        "price": 428000.0,
+        "cash_on_cash_pct": -7.39
+      },
+      {
+        "property_id": "9187851914",
+        "address": "2004 Leighton Top Rd",
+        "price": 417895.0,
+        "cash_on_cash_pct": -7.58
+      },
+      {
+        "property_id": "9288611238",
+        "address": "2275 River Bend Rd",
+        "price": 374245.0,
+        "cash_on_cash_pct": -7.64
+      }
+    ],
+    "schools": {
+      "elementary": 4,
+      "middle": 4,
+      "high": 5,
+      "score": 4.3,
+      "district": "Royse City Independent School District",
+      "in_district": true
+    },
+    "flood_zone": "X (unshaded)",
+    "flood_factor": 1,
+    "tax_source": "actual",
+    "hoa_source": "actual",
+    "estimate_gap_pct": -1.2,
+    "days_listed": 58,
+    "distances": {
+      "hospital_mi": 12.930565294092426,
+      "supermarket_mi": 9.989716878294335,
+      "supermarkets_2mi": 0,
+      "freeway_mi": 10.10919455809501,
+      "ramp_mi": 11.138799772520787,
+      "center_mi": 10.768486039915981
+    },
+    "zip_rent_premium_pct": 0.195527998171241
+  },
+  {
+    "property_id": "9571332522",
+    "listing_id": "2994444982",
+    "address": "1308 Windermere Way",
+    "city": "Princeton",
+    "address_city": "Princeton",
+    "zip": "75407",
+    "county": "Collin",
+    "price": 299990.0,
+    "sqft": 2533.0,
+    "price_per_sqft": 118.43,
+    "beds": 5.0,
+    "baths": 2.5,
+    "lat": 33.187393,
+    "lon": -96.491051,
+    "lot_sqft": 5401.0,
+    "year_built": 2022,
+    "property_type": "single_family",
+    "list_date": "2026-04-23T20:36:55.000000Z",
+    "price_reduced_amount": 10000,
+    "realtor_estimate": 447100.0,
+    "description": "Five bedrooms and a massive game room. LVP flooring downstairs. Kitchen has granite, gas stove, white shaker cabinets, black hardware, stainless steel kitchen appliances. Crown molding detail, 2\" faux-wood blinds on all operable windows, a Wi-Fi-enabled garage door opener, a fully fenced backyard and more! Refrigerator, washer and dryer are included.",
+    "url": "https://www.realtor.com/realestateandhomes-detail/1308-Windermere-Way_Princeton_TX_75407_M95713-32522",
+    "is_new_construction": false,
+    "is_foreclosure": false,
+    "has_specials": false,
+    "mud_pid_mentioned": false,
+    "tenant_occupied": false,
+    "incentives_mentioned": false,
+    "motivated_seller": false,
+    "postal_city": "Princeton",
+    "isd": "Princeton Independent School District",
+    "incorporated": true,
+    "excluded_reason": null,
+    "hoa_monthly": 36.0,
+    "estimated_monthly_rent": 2681.6,
+    "mortgage_payment": 1573.18,
+    "monthly_tax": 469.48,
+    "monthly_insurance": 150.0,
+    "monthly_cash_flow": -15.67,
+    "breakeven_rent": 2699.61,
+    "rent_cushion_pct": -0.7,
+    "breakeven_price": 297846,
+    "discount_needed_pct": 0.7,
+    "cap_rate_pct": 6.23,
+    "cash_on_cash_pct": -0.22,
+    "stress_cash_flow": -204.96,
+    "tax_rate_pct": 1.878,
+    "rent_low": 2522,
+    "rent_high": 2851,
+    "rank_score": -0.22,
+    "local_rent_adjust_pct": 1.3,
+    "local_rent_evidence": 4.3,
+    "rent_value_effect_pct": 7.6,
+    "value_source": "estimate",
+    "rent_method": "regression(n=1354)",
+    "best_case_score": 1.64,
+    "neighborhood": 11,
+    "neighbors": [
+      {
+        "property_id": "8258601146",
+        "address": "823 Parkplace Rdg",
+        "price": 175000.0,
+        "cash_on_cash_pct": -3.61
+      },
+      {
+        "property_id": "9628700613",
+        "address": "601 Colgate Cir",
+        "price": 299250.0,
+        "cash_on_cash_pct": -3.71
+      },
+      {
+        "property_id": "9427770464",
+        "address": "1217 Princeton Hts",
+        "price": 269900.0,
+        "cash_on_cash_pct": -5.8
+      },
+      {
+        "property_id": "9626516393",
+        "address": "1216 Princeton Hts",
+        "price": 370000.0,
+        "cash_on_cash_pct": -6.55
+      },
+      {
+        "property_id": "9262040807",
+        "address": "1312 Butler Ave",
+        "price": 365000.0,
+        "cash_on_cash_pct": -7.24
+      },
+      {
+        "property_id": "9399039470",
+        "address": "1901 Marquette Rd",
+        "price": 315000.0,
+        "cash_on_cash_pct": -7.25
+      },
+      {
+        "property_id": "9524534925",
+        "address": "1103 Witherspoon Ln",
+        "price": 254999.0,
+        "cash_on_cash_pct": -7.53
+      },
+      {
+        "property_id": "9920943381",
+        "address": "1108 Ginsburg Ln",
+        "price": 329900.0,
+        "cash_on_cash_pct": -7.81
+      },
+      {
+        "property_id": "9725786581",
+        "address": "1200 Windermere Way",
+        "price": 350000.0,
+        "cash_on_cash_pct": -8.2
+      },
+      {
+        "property_id": "9359234296",
+        "address": "1205 Butler Ave",
+        "price": 319900.0,
+        "cash_on_cash_pct": -8.43
+      },
+      {
+        "property_id": "9960422810",
+        "address": "702 Declaration Dr",
+        "price": 349900.0,
+        "cash_on_cash_pct": -8.74
+      },
+      {
+        "property_id": "9947683207",
+        "address": "621 Colgate Cir",
+        "price": 392000.0,
+        "cash_on_cash_pct": -9.1
+      },
+      {
+        "property_id": "9659922634",
+        "address": "405 Covington Cv",
+        "price": 280000.0,
+        "cash_on_cash_pct": -9.12
+      },
+      {
+        "property_id": "9273510335",
+        "address": "1812 Washington St",
+        "price": 349900.0,
+        "cash_on_cash_pct": -9.21
+      },
+      {
+        "property_id": "9416819769",
+        "address": "908 1st St",
+        "price": 465000.0,
+        "cash_on_cash_pct": -9.22
+      },
+      {
+        "property_id": "9816915942",
+        "address": "611 Colgate Cir",
+        "price": 325000.0,
+        "cash_on_cash_pct": -9.75
+      },
+      {
+        "property_id": "9514790582",
+        "address": "1101 Witherspoon Ln",
+        "price": 325000.0,
+        "cash_on_cash_pct": -10.46
+      }
+    ],
+    "schools": {
+      "elementary": 3,
+      "middle": 8,
+      "high": 7,
+      "score": 5.7,
+      "district": "Princeton Independent School District",
+      "in_district": true
+    },
+    "flood_zone": "X (unshaded)",
+    "flood_factor": 1,
+    "tax_source": "actual",
+    "hoa_source": "actual",
+    "estimate_gap_pct": 49.0,
+    "days_listed": 184,
+    "distances": {
+      "hospital_mi": 8.742500649792019,
+      "supermarket_mi": 1.5518047581272936,
+      "supermarkets_2mi": 1,
+      "freeway_mi": 0.9407833865039531,
+      "ramp_mi": 8.246889974573701,
+      "center_mi": 0.6442834572243097
+    },
+    "zip_rent_premium_pct": -8.500574920429182
+  },
+  {
+    "property_id": "9665202951",
+    "listing_id": "2998770355",
+    "address": "2457 Arbutus Dr",
+    "city": "Forney",
+    "address_city": "Forney",
+    "zip": "75126",
+    "county": "Kaufman",
+    "price": 314990.0,
+    "sqft": 2429.0,
+    "price_per_sqft": 129.68,
+    "beds": 4.0,
+    "baths": 3.0,
+    "lat": 32.782036,
+    "lon": -96.414814,
+    "lot_sqft": 4792.0,
+    "year_built": 2026,
+    "property_type": "single_family",
+    "list_date": "2026-07-22T15:49:56.000000Z",
+    "price_reduced_amount": 5000,
+    "realtor_estimate": 319100.0,
+    "description": "NEW CONSTRUCTION: Welcome to Arbordale by Centex. Discover a beautiful community in Forney, offering numerous recreation and dining opportunities. Introducing the Monroe plan, featuring 4 bedrooms, 3 bathrooms, and 2,429 sq. ft. of elegant living space. This home boasts stainless steel appliances and luxurious quartz countertops. Enjoy the convenience of a large shower with a linen closet. The owner's suite features a double vanity for added luxury. Available NOW. Located in the charming community of Arbordale, you'll enjoy serene living with easy access to local amenities and recreational activities. This family-friendly neighborhood offers beautiful green spaces and walking trails, perfect for relaxation and recreation. Experience the perfect blend of tranquility and convenience at Arbordale.",
+    "url": "https://www.realtor.com/realestateandhomes-detail/2457-Arbutus-Dr_Forney_TX_75126_M96652-02951",
+    "is_new_construction": true,
+    "is_foreclosure": false,
+    "has_specials": false,
+    "mud_pid_mentioned": false,
+    "tenant_occupied": false,
+    "incentives_mentioned": false,
+    "motivated_seller": false,
+    "postal_city": "Forney",
+    "isd": "Forney Independent School District",
+    "incorporated": false,
+    "excluded_reason": null,
+    "hoa_monthly": 50.0,
+    "estimated_monthly_rent": 2834.57,
+    "mortgage_payment": 1651.84,
+    "monthly_tax": 669.62,
+    "monthly_insurance": 157.5,
+    "monthly_cash_flow": -69.49,
+    "breakeven_rent": 2910.94,
+    "rent_cushion_pct": -2.6,
+    "breakeven_price": 306160,
+    "discount_needed_pct": 2.8,
+    "cap_rate_pct": 6.03,
+    "cash_on_cash_pct": -0.95,
+    "stress_cash_flow": -276.21,
+    "tax_rate_pct": 2.551,
+    "rent_low": 2666,
+    "rent_high": 3014,
+    "rank_score": -0.95,
+    "local_rent_adjust_pct": 5.6,
+    "local_rent_evidence": 10.8,
+    "rent_value_effect_pct": -4.4,
+    "value_source": "estimate",
+    "rent_method": "regression(n=1354)",
+    "best_case_score": 2.67,
+    "neighborhood": 13,
+    "neighbors": [
+      {
+        "property_id": "9986243010",
+        "address": "2453 Arbutus Dr",
+        "price": 309990.0,
+        "cash_on_cash_pct": -1.24
+      },
+      {
+        "property_id": "9209485661",
+        "address": "2459 Arbutus Dr",
+        "price": 309990.0,
+        "cash_on_cash_pct": -1.57
+      },
+      {
+        "property_id": "9113990701",
+        "address": "1431 Embrook Trl",
+        "price": 300000.0,
+        "cash_on_cash_pct": -1.8
+      },
+      {
+        "property_id": "9173557432",
+        "address": "1804 Sanderling St",
+        "price": 239999.0,
+        "cash_on_cash_pct": -2.38
+      },
+      {
+        "property_id": "9333659406",
+        "address": "1802 Sanderling St",
+        "price": 228999.0,
+        "cash_on_cash_pct": -2.6
+      },
+      {
+        "property_id": "9179753881",
+        "address": "1653 Box Elder Rd",
+        "price": 349990.0,
+        "cash_on_cash_pct": -4.08
+      },
+      {
+        "property_id": "9459632243",
+        "address": "1911 Applewood Trl",
+        "price": 347900.0,
+        "cash_on_cash_pct": -4.1
+      },
+      {
+        "property_id": "9381306156",
+        "address": "2111 Sugar Maple Ln",
+        "price": 314999.0,
+        "cash_on_cash_pct": -5.85
+      },
+      {
+        "property_id": "8478630885",
+        "address": "1538 Tavistock Rd",
+        "price": 321000.0,
+        "cash_on_cash_pct": -6.04
+      },
+      {
+        "property_id": "8446945938",
+        "address": "1032 Wedgewood Dr",
+        "price": 338990.0,
+        "cash_on_cash_pct": -7.16
+      },
+      {
+        "property_id": "8757563316",
+        "address": "1306 Torrington Ln",
+        "price": 395000.0,
+        "cash_on_cash_pct": -7.86
+      },
+      {
+        "property_id": "9583022669",
+        "address": "1500 Wheatley Way",
+        "price": 385000.0,
+        "cash_on_cash_pct": -8.17
+      },
+      {
+        "property_id": "8749946543",
+        "address": "1516 Tavistock Rd",
+        "price": 424499.0,
+        "cash_on_cash_pct": -8.34
+      },
+      {
+        "property_id": "8008676383",
+        "address": "1008 Hoxton Ln",
+        "price": 347000.0,
+        "cash_on_cash_pct": -10.25
+      }
+    ],
+    "schools": {
+      "elementary": 2,
+      "middle": 4,
+      "high": 3,
+      "score": 2.9,
+      "district": "Forney Independent School District",
+      "in_district": true
+    },
+    "flood_zone": "X (unshaded)",
+    "flood_factor": 1,
+    "tax_source": "district median of 14 resales",
+    "hoa_source": "actual",
+    "estimate_gap_pct": null,
+    "days_listed": 94,
+    "distances": {
+      "hospital_mi": 7.685502594525446,
+      "supermarket_mi": 7.9341044925284585,
+      "supermarkets_2mi": 0,
+      "freeway_mi": 8.539941901987273,
+      "ramp_mi": 8.552926873801491,
+      "center_mi": 10.61845372259257
+    },
+    "zip_rent_premium_pct": 3.9331080437831734
+  }
+]

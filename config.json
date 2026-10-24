@@ -8,14 +8,17 @@
     "Allen, TX",
     "Prosper, TX",
     "Celina, TX",
-    "Melissa, TX"
+    "Melissa, TX",
+    "Forney, TX"
   ],
   "filters": {
     "max_price": 500000,
     "min_year_built": 2011,
     "property_types": "House,Multi_Family",
     "max_pages_per_city": 3,
-    "min_beds": null
+    "min_beds": null,
+    "min_price_per_sqft_ratio": 0.55,
+    "exclude_foreclosures": true
   },
   "exclude_description_patterns": [
     "auction",
@@ -39,7 +42,11 @@
     "55 and older",
     "active adult",
     "age-restricted",
-    "age restricted"
+    "age restricted",
+    "no showings",
+    "do not disturb occupants",
+    "do not trespass",
+    "please do not disturb"
   ],
   "assumptions": {
     "down_payment_pct": 25.0,
@@ -49,7 +56,6 @@
     "vacancy_rate_pct": 5.0,
     "maintenance_rate_pct": 8.0,
     "property_tax_rate_pct": 2.1,
-    "home_insurance_rate_pct": 0.9,
     "property_tax_rate_pct_by_city": {
       "Carrollton": 2.1,
       "Richardson": 2.2,
@@ -59,7 +65,8 @@
       "Allen": 2.1,
       "Prosper": 1.95,
       "Celina": 2.05,
-      "Melissa": 1.95
+      "Melissa": 1.95,
+      "Forney": 2.4
     },
     "hoa_default_monthly": 50,
     "management_fee": {
@@ -79,7 +86,11 @@
         "max_age": null,
         "rate_pct": 12.0
       }
-    ]
+    ],
+    "home_insurance": {
+      "type": "percent",
+      "value": 0.6
+    }
   },
   "rent": {
     "property_types": "House,Townhome",
@@ -88,7 +99,8 @@
       "McKinney, TX",
       "Melissa, TX",
       "Frisco, TX",
-      "Prosper, TX"
+      "Prosper, TX",
+      "Forney, TX"
     ],
     "max_days_on_market": 90,
     "spatial": {
@@ -96,7 +108,7 @@
       "shrink": 1.0
     },
     "local": {
-      "targets": 40,
+      "targets": 25,
       "cluster_radius_miles": 0.75,
       "search_radius_miles": 1.5,
       "max_calls": 22,
@@ -123,9 +135,14 @@
   },
   "detail_check": {
     "min": 12,
-    "max": 60
+    "max": 75
   },
   "ranking": {
-    "metric": "cash_on_cash_pct"
-  }
+    "metric": "cash_on_cash_pct",
+    "max_per_city": 3
+  },
+  "neighborhood": {
+    "radius_miles": 0.75
+  },
+  "also_allow_places": []
 }

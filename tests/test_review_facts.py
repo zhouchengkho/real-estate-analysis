@@ -39,12 +39,12 @@ class TestHomeNotes(unittest.TestCase):
     def test_assumed_hoa_and_tax_are_called_out(self):
         notes = home_notes(home(hoa_source="assumed", tax_source="city assumption", tax_rate_pct=1.85), CFG)
         self.assertTrue(any("HOA is assumed" in n for n in notes))
-        self.assertTrue(any("1.85% city assumption" in n for n in notes))
+        self.assertTrue(any("1.85% assumption (city assumption)" in n for n in notes))
 
     def test_ceiling_incentive_plan_mud_tenant_and_estimate_gap(self):
-        notes = " | ".join(home_notes(home(price=499999, incentives_mentioned=True, same_plan_count=3, mud_pid_mentioned=True,
+        notes = " | ".join(home_notes(home(price=499999, incentives_mentioned=True, neighbors=[{}, {}, {}], mud_pid_mentioned=True,
                                            tenant_occupied=True, estimate_gap_pct=31.5), CFG))
-        for expected in ("budget ceiling", "lender-tied incentive", "3 listings of the same builder plan", "MUD/PID", "tenant or lease", "+32%"):
+        for expected in ("budget ceiling", "lender-tied incentive", "3 other homes for sale in the same neighborhood", "MUD/PID", "tenant or lease", "+32%"):
             self.assertIn(expected, notes)
 
     def test_old_home_mentions_the_raised_repair_reserve(self):
