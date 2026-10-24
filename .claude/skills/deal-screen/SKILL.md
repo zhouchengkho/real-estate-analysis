@@ -27,6 +27,9 @@ Everything you need is in this repo. Never rely on remembered conversation: read
 - Privacy: the GitHub repo is private and `.env` must never be committed (`.gitignore` covers `.env*` except `.env.example`). Do not print secrets. Commit and push only when the user asks.
 - No scraping of Redfin or Zillow, no browser automation on them, no getting past their CAPTCHA/WAF. All data comes through RealtyAPI.
 
+## Pending input from the owner: real leases
+The owner will supply recent achieved leases from their property manager (ideal: 20-30 in these cities with address, sqft, beds, baths, build year if known, monthly rent, lease start date, days vacant before the lease, and typical tenancy length). When they arrive: (1) compare each lease with the model's rent for that address (`RentModel.predict`) to measure the gap between asking and achieved rent and whether it varies by home type; (2) set vacancy from days vacant and tenancy length, not from location (location showed no usable vacancy effect); (3) only then change the rent model, validating on held-out leases before adopting anything. Do not treat asking rents as achieved rents until this is done.
+
 ## Cadence
 The corridor's listings turn fast (about 25% are new each week, about 90 price cuts a week, and most top picks are under two weeks old), while rent comps (30-day cache) and tax/HOA (180-day cache) change slowly. A weekly run suits deliberate review and costs roughly 25-30 credits (11 sale searches plus a few new local-rent and detail calls), about 110 a month on the 250 plan. Twice weekly is about 220 a month; daily does not fit the free plan. For a fresh-deal check between reports, search only recent listings (`daysOnMarketMax`) and score them with the cached rent model.
 
