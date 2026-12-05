@@ -20,7 +20,8 @@ HOME = {
     "breakeven_price": 290000, "monthly_tax": 470.0, "monthly_insurance": 225.0, "discount_needed_pct": 3.3, "list_date": "2026-09-01T00:00:00Z", "price_reduced_amount": 5000,
     "year_built": 2025, "hoa_monthly": 53, "tax_rate_pct": 1.85, "tax_source": "city assumption", "rent_cushion_pct": 5.8, "cash_on_cash_pct": 4.2,
 }
-CFG = {"assumptions": {"down_payment_pct": 25, "interest_rate_pct": 7.5, "loan_term_years": 30, "vacancy_rate_pct": 5, "maintenance_rate_pct": 8, "management_fee": {"type": "flat", "value": 120}},
+CFG = {"assumptions": {"down_payment_pct": 25, "interest_rate_pct": 7.5, "loan_term_years": 30, "vacancy_rate_pct": 5, "maintenance_rate_pct": 8, "management_fee": {"type": "flat", "value": 120},
+                       "closing_cost_pct": 3, "home_insurance": {"type": "percent", "value": 0.6}},
        "stress": {"vacancy_rate_pct": 7}, "funnel": "10 listings"}
 
 

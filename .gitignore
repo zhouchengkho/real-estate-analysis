@@ -9,3 +9,4 @@ cache/
 runs/*/raw/
 runs/*/email.html
 runs/*/email_table.html
+runs/*/email_explorer.html

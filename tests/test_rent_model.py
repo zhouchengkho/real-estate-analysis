@@ -87,7 +87,7 @@ class TestExtractDetailFacts(unittest.TestCase):
 
     def test_missing_data_returns_none(self):
         from src.candidates import extract_detail_facts
-        self.assertEqual(extract_detail_facts({"detail": {}}), {"hoa_monthly": None, "tax_rate_pct": None, "first_listed": None, "peak_price": None, "assessed_value": None})
+        self.assertEqual(extract_detail_facts({"detail": {}}), {"hoa_monthly": None, "tax_rate_pct": None, "annual_tax": None, "in_place_rent": None, "first_listed": None, "peak_price": None, "assessed_value": None})
 
 
 class TestRentModel(unittest.TestCase):

@@ -1,0 +1,212 @@
+address,city,price,property_type,year_built,excluded_reason,url
+2317 Cortellia St,Plano,380000.0,multi_family,2017,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/2317-Cortellia-St_Plano_TX_75074_M77856-26938
+3276 Fish Hook Ln,Frisco,400000.0,single_family,2017,pattern:55+,https://www.realtor.com/realestateandhomes-detail/3276-Fish-Hook-Ln_Frisco_TX_75036_M85413-77103
+7409 Kite Ln,Frisco,334000.0,single_family,2013,pattern:55+,https://www.realtor.com/realestateandhomes-detail/7409-Kite-Ln_Frisco_TX_75036_M83478-98444
+6445 Paragon Dr,Frisco,375000.0,single_family,2015,pattern:55+,https://www.realtor.com/realestateandhomes-detail/6445-Paragon-Dr_Frisco_TX_75036_M71037-02225
+3206 Full Sail Ln,Frisco,475000.0,single_family,2017,pattern:55+,https://www.realtor.com/realestateandhomes-detail/3206-Full-Sail-Ln_Frisco_TX_75036_M85421-22421
+7928 Cool River Dr,Frisco,350000.0,single_family,2016,pattern:55+,https://www.realtor.com/realestateandhomes-detail/7928-Cool-River-Dr_Frisco_TX_75036_M85665-68880
+7769 Gulf Walk Rd,Frisco,398990.0,single_family,2016,pattern:55+,https://www.realtor.com/realestateandhomes-detail/7769-Gulf-Walk-Rd_Frisco_TX_75036_M89397-71917
+3060 Oyster Bay Dr,Frisco,340000.0,single_family,2015,pattern:55+,https://www.realtor.com/realestateandhomes-detail/3060-Oyster-Bay-Dr_Frisco_TX_75036_M88698-72350
+3181 Club Meadows Dr,Frisco,340000.0,single_family,2017,pattern:55+,https://www.realtor.com/realestateandhomes-detail/3181-Club-Meadows-Dr_Frisco_TX_75036_M85414-88900
+2948 Oyster Bay Dr,Frisco,419000.0,single_family,2013,pattern:55+,https://www.realtor.com/realestateandhomes-detail/2948-Oyster-Bay-Dr_Frisco_TX_75036_M77562-10200
+8975 Shore Crest Rd,Frisco,350000.0,single_family,2018,pattern:55+,https://www.realtor.com/realestateandhomes-detail/8975-Shore-Crest-Rd_Frisco_TX_75036_M89910-95496
+7740 Gulf Breeze Ln,Frisco,400000.0,single_family,2016,pattern:55+,https://www.realtor.com/realestateandhomes-detail/7740-Gulf-Breeze-Ln_Frisco_TX_75036_M71044-98781
+7536 Wiley Ln,Frisco,393900.0,single_family,2012,pattern:55+,https://www.realtor.com/realestateandhomes-detail/7536-Wiley-Ln_Frisco_TX_75036_M84287-39645
+7420 Wiley Ln,Frisco,374999.0,single_family,2012,pattern:active adult,https://www.realtor.com/realestateandhomes-detail/7420-Wiley-Ln_Frisco_TX_75036_M70561-04415
+8188 Harlow Ln,Frisco,475000.0,single_family,2017,pattern:55+,https://www.realtor.com/realestateandhomes-detail/8188-Harlow-Ln_Frisco_TX_75036_M85680-96783
+7579 Kite Ln,Frisco,325000.0,single_family,2012,pattern:55+,https://www.realtor.com/realestateandhomes-detail/7579-Kite-Ln_Frisco_TX_75036_M83477-49380
+8873 Shore Crest Rd,Frisco,449000.0,single_family,2018,pattern:55+,https://www.realtor.com/realestateandhomes-detail/8873-Shore-Crest-Rd_Frisco_TX_75036_M78922-10499
+1843 Windy Hill Dr,Frisco,434900.0,single_family,2011,pattern:55+,https://www.realtor.com/realestateandhomes-detail/1843-Windy-Hill-Dr_Frisco_TX_75036_M88608-69921
+311 Mariposa Ln,Frisco,349900.0,single_family,2014,pattern:age-restricted,https://www.realtor.com/realestateandhomes-detail/311-Mariposa-Ln_Frisco_TX_75036_M82442-65007
+146 Montague Ln,Frisco,345000.0,single_family,2014,pattern:55+,https://www.realtor.com/realestateandhomes-detail/146-Montague-Ln_Frisco_TX_75036_M86916-34820
+8915 Twin Pines Ln,Frisco,385000.0,single_family,2018,pattern:55+,https://www.realtor.com/realestateandhomes-detail/8915-Twin-Pines-Ln_Frisco_TX_75036_M80545-02975
+8730 Silent River Rd,Frisco,479000.0,single_family,2019,pattern:55+,https://www.realtor.com/realestateandhomes-detail/8730-Silent-River-Rd_Frisco_TX_75036_M98636-27275
+2941 Oyster Bay Dr,Frisco,415000.0,single_family,2013,pattern:55+,https://www.realtor.com/realestateandhomes-detail/2941-Oyster-Bay-Dr_Frisco_TX_75036_M77914-63782
+7601 Gulf Breeze Ln,Frisco,329900.0,single_family,2016,pattern:55+,https://www.realtor.com/realestateandhomes-detail/7601-Gulf-Breeze-Ln_Frisco_TX_75036_M73287-67118
+2490 Honeybee Ln,Frisco,330000.0,single_family,2013,pattern:55+,https://www.realtor.com/realestateandhomes-detail/2490-Honeybee-Ln_Frisco_TX_75036_M77904-20335
+1562 Troon Dr,Frisco,325000.0,single_family,2011,pattern:55+,https://www.realtor.com/realestateandhomes-detail/1562-Troon-Dr_Frisco_TX_75036_M88576-65050
+7564 Wiley Ln,Frisco,371500.0,single_family,2012,pattern:55+,https://www.realtor.com/realestateandhomes-detail/7564-Wiley-Ln_Frisco_TX_75036_M70558-43554
+3706 Valwood Dr,Princeton,265990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3706-Valwood-Dr_McKinney_TX_75071_M93558-05090
+707 Knox River Dr,Princeton,259990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/707-Knox-River-Dr_McKinney_TX_75071_M97057-23882
+818 Antioch Dr,Princeton,363990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/818-Antioch-Dr_McKinney_TX_75071_M91553-28894
+9933 Myrtle Rd,McKinney,485185.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/9933-Myrtle-Rd_McKinney_TX_75071_M91781-03431
+111 Fairlawn Dr,Princeton,392990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/111-Fairlawn-Dr_McKinney_TX_75071_M97362-47547
+5213 Bellhurst Dr,Princeton,459900.0,single_family,2023,outside_corridor,https://www.realtor.com/realestateandhomes-detail/5213-Bellhurst-Dr_McKinney_TX_75071_M98620-17307
+601 Wild Goose Ln,Princeton,350000.0,single_family,2024,outside_corridor,https://www.realtor.com/realestateandhomes-detail/601-Wild-Goose-Ln_McKinney_TX_75071_M98528-97116
+512 Green Grass Dr,Princeton,310000.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/512-Green-Grass-Dr_McKinney_TX_75071_M92562-31545
+9221 Refuge Way,McKinney,450000.0,single_family,2022,pattern:55+,https://www.realtor.com/realestateandhomes-detail/9221-Refuge-Way_McKinney_TX_75071_M99775-11660
+727 Williams Way,Lowry Crossing,289900.0,single_family,2023,outside_corridor,https://www.realtor.com/realestateandhomes-detail/727-Williams-Way_McKinney_TX_75069_M94682-50570
+903 Edgehurst Dr,Princeton,299900.0,single_family,2025,outside_corridor,https://www.realtor.com/realestateandhomes-detail/903-Edgehurst-Dr_McKinney_TX_75071_M94001-51727
+725 Windward Ct,Lowry Crossing,494000.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/725-Windward-Ct_McKinney_TX_75069_M95366-34295
+3603 Copperwood Dr,Princeton,427990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3603-Copperwood-Dr_McKinney_TX_75071_M91584-20446
+118 Whitlow Dr,Princeton,402990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/118-Whitlow-Dr_McKinney_TX_75071_M92640-18730
+1103 Bridgewalk Dr,Princeton,348490.0,single_family,2027,outside_corridor,https://www.realtor.com/realestateandhomes-detail/1103-Bridgewalk-Dr_McKinney_TX_75071_M98872-72930
+711 Williams Way,Lowry Crossing,465000.0,single_family,2024,outside_corridor,https://www.realtor.com/realestateandhomes-detail/711-Williams-Way_McKinney_TX_75069_M90750-96830
+4803 Grandiose Dr,Princeton,365000.0,single_family,2024,outside_corridor,https://www.realtor.com/realestateandhomes-detail/4803-Grandiose-Dr_McKinney_TX_75071_M97104-44297
+424 Long Pines Dr,McKinney,415000.0,single_family,2023,pattern:55+,https://www.realtor.com/realestateandhomes-detail/424-Long-Pines-Dr_McKinney_TX_75071_M94242-84095
+506 Green Gables Dr,Princeton,249990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/506-Green-Gables-Dr_McKinney_TX_75071_M90634-55626
+4806 Everly Ct,Princeton,270000.0,single_family,2023,outside_corridor,https://www.realtor.com/realestateandhomes-detail/4806-Everly-Ct_McKinney_TX_75071_M98287-67697
+9232 Riverlight Rd,McKinney,382500.0,single_family,2023,pattern:55+,https://www.realtor.com/realestateandhomes-detail/9232-Riverlight-Rd_McKinney_TX_75071_M98898-39522
+3607 Copperwood Dr,Princeton,432490.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3607-Copperwood-Dr_McKinney_TX_75071_M90410-22451
+921 Hearthside Way,McKinney,348950.0,single_family,2021,pattern:55+,https://www.realtor.com/realestateandhomes-detail/921-Hearthside-Way_McKinney_TX_75071_M78911-64087
+4805 Ellison Dr,Princeton,275000.0,single_family,2024,outside_corridor,https://www.realtor.com/realestateandhomes-detail/4805-Ellison-Dr_McKinney_TX_75071_M99683-77072
+321 Cloverdale Ln,McKinney,493990.0,single_family,2026,pattern:55+,https://www.realtor.com/realestateandhomes-detail/321-Cloverdale-Ln_McKinney_TX_75071_M95083-26545
+316 Terra Verde Ln,McKinney,380000.0,single_family,2012,pattern:55+,https://www.realtor.com/realestateandhomes-detail/316-Terra-Verde-Ln_McKinney_TX_75069_M84841-91368
+610 Melody Hill Dr,Princeton,325000.0,single_family,2024,outside_corridor,https://www.realtor.com/realestateandhomes-detail/610-Melody-Hill-Dr_McKinney_TX_75071_M98301-67894
+113 Greenbriar Dr,Princeton,285000.0,single_family,2025,outside_corridor,https://www.realtor.com/realestateandhomes-detail/113-Greenbriar-Dr_McKinney_TX_75071_M92469-78612
+9109 Tranquil Trl,McKinney,359900.0,single_family,2019,pattern:55+,https://www.realtor.com/realestateandhomes-detail/9109-Tranquil-Trl_McKinney_TX_75071_M96806-35642
+516 Green Gables Dr,Princeton,259990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/516-Green-Gables-Dr_McKinney_TX_75071_M94075-27321
+3914 Sandstone Dr,Princeton,349900.0,single_family,2025,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3914-Sandstone-Dr_McKinney_TX_75071_M96333-77697
+520 Green Gables Dr,Princeton,269990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/520-Green-Gables-Dr_McKinney_TX_75071_M98924-20289
+4005 High Valley Dr,Princeton,325000.0,single_family,2024,outside_corridor,https://www.realtor.com/realestateandhomes-detail/4005-High-Valley-Dr_McKinney_TX_75071_M93842-36514
+3610 Valwood Dr,Princeton,335990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3610-Valwood-Dr_McKinney_TX_75071_M97063-77658
+3701 Copperwood Dr,Princeton,427990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3701-Copperwood-Dr_McKinney_TX_75071_M90776-28293
+209 Whitlow Dr,Princeton,394990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/209-Whitlow-Dr_McKinney_TX_75071_M96193-41178
+722 Tidal Dr,Princeton,473000.0,single_family,2025,outside_corridor,https://www.realtor.com/realestateandhomes-detail/722-Tidal-Dr_McKinney_TX_75071_M93628-38822
+5301 Millbrook Dr,Princeton,318990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/5301-Millbrook-Dr_McKinney_TX_75071_M99312-08363
+320 Terra Verde Ln,McKinney,399000.0,single_family,2012,pattern:55+,https://www.realtor.com/realestateandhomes-detail/320-Terra-Verde-Ln_McKinney_TX_75069_M84840-42304
+5911 Broadacre Dr,Princeton,300000.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/5911-Broadacre-Dr_McKinney_TX_75071_M93900-05298
+3712 Fireside Ln,McKinney,349000.0,single_family,2022,pattern:55+,https://www.realtor.com/realestateandhomes-detail/3712-Fireside-Ln_McKinney_TX_75071_M78920-95736
+808 Antioch Dr,Princeton,333990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/808-Antioch-Dr_McKinney_TX_75071_M97358-60664
+5307 Millbrook Dr,Princeton,352055.0,single_family,2025,outside_corridor,https://www.realtor.com/realestateandhomes-detail/5307-Millbrook-Dr_McKinney_TX_75071_M97366-58239
+4713 Whitehill Trl,Princeton,330000.0,single_family,2023,outside_corridor,https://www.realtor.com/realestateandhomes-detail/4713-Whitehill-Trl_McKinney_TX_75071_M93246-04132
+6007 Broadacre Dr,Princeton,447990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6007-Broadacre-Dr_McKinney_TX_75071_M94660-76934
+805 Hearthside Way,McKinney,409000.0,single_family,2022,pattern:55+,https://www.realtor.com/realestateandhomes-detail/805-Hearthside-Way_McKinney_TX_75071_M78910-52289
+700 Caraway Dr,Princeton,400000.0,single_family,2025,outside_corridor,https://www.realtor.com/realestateandhomes-detail/700-Caraway-Dr_McKinney_TX_75071_M96234-32948
+713 Edgehurst Dr,Princeton,350490.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/713-Edgehurst-Dr_McKinney_TX_75071_M99012-35048
+3512 Valwood Dr,Princeton,299990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3512-Valwood-Dr_McKinney_TX_75071_M98566-52098
+3700 Creek View Dr,McKinney,400000.0,single_family,2026,pattern:55+,https://www.realtor.com/realestateandhomes-detail/3700-Creek-View-Dr_McKinney_TX_75071_M78904-93300
+914 Rosemary Hill Dr,Princeton,315000.0,single_family,2025,outside_corridor,https://www.realtor.com/realestateandhomes-detail/914-Rosemary-Hill-Dr_McKinney_TX_75071_M90566-89145
+706 River Ridge Dr,Princeton,337990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/706-River-Ridge-Dr_McKinney_TX_75071_M99713-01945
+702 River Ridge Dr,Princeton,408490.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/702-River-Ridge-Dr_McKinney_TX_75071_M99265-76553
+204 Whitlow Dr,Princeton,312990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/204-Whitlow-Dr_McKinney_TX_75071_M98708-86973
+6004 Broadacre Dr,Princeton,322990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6004-Broadacre-Dr_McKinney_TX_75071_M99335-47475
+6001 Broadacre Dr,Princeton,415490.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6001-Broadacre-Dr_McKinney_TX_75071_M95340-71986
+208 Mountain Meadow Ln,Princeton,319900.0,single_family,2022,outside_corridor,https://www.realtor.com/realestateandhomes-detail/208-Mountain-Meadow-Ln_McKinney_TX_75071_M98757-72515
+3704 Valwood Dr,Princeton,299990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3704-Valwood-Dr_McKinney_TX_75071_M92780-16276
+202 Whitlow Dr,Princeton,337990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/202-Whitlow-Dr_McKinney_TX_75071_M90276-59376
+805 Edgehurst Dr,Princeton,347990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/805-Edgehurst-Dr_McKinney_TX_75071_M97430-51469
+201 Fairlawn Dr,Princeton,309990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/201-Fairlawn-Dr_McKinney_TX_75071_M93863-96694
+704 River Ridge Dr,Princeton,322990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/704-River-Ridge-Dr_McKinney_TX_75071_M92126-44951
+710 River Ridge Dr,Princeton,417990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/710-River-Ridge-Dr_McKinney_TX_75071_M92167-11166
+3514 Valwood Dr,Princeton,280990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3514-Valwood-Dr_McKinney_TX_75071_M92618-56178
+3700 Valwood Dr,Princeton,270990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3700-Valwood-Dr_McKinney_TX_75071_M96734-73309
+1111 Bridgewalk Dr,Princeton,288990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/1111-Bridgewalk-Dr_McKinney_TX_75071_M96199-23936
+803 Edgehurst Dr,Princeton,322990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/803-Edgehurst-Dr_McKinney_TX_75071_M94315-98702
+715 Summerberry Dr,Princeton,329990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/715-Summerberry-Dr_McKinney_TX_75071_M96164-79769
+1100 Old Stead Dr,Princeton,365990.0,single_family,2027,outside_corridor,https://www.realtor.com/realestateandhomes-detail/1100-Old-Stead-Dr_McKinney_TX_75071_M93899-05804
+114 Whitlow Dr,Princeton,415490.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/114-Whitlow-Dr_McKinney_TX_75071_M92508-43934
+3512 Brompton Dr,Princeton,399990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3512-Brompton-Dr_McKinney_TX_75071_M98172-34960
+715 Edgehurst Dr,Princeton,377990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/715-Edgehurst-Dr_McKinney_TX_75071_M93415-21799
+3513 Copperwood Dr,Princeton,397990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3513-Copperwood-Dr_McKinney_TX_75071_M90547-16596
+3601 Copperwood Dr,Princeton,467990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3601-Copperwood-Dr_McKinney_TX_75071_M90648-47576
+120 Whitlow Dr,Princeton,312990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/120-Whitlow-Dr_McKinney_TX_75071_M93743-52858
+703 Edgehurst Dr,Princeton,344990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/703-Edgehurst-Dr_McKinney_TX_75071_M90373-78408
+3510 Valwood Dr,Princeton,335990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3510-Valwood-Dr_McKinney_TX_75071_M96551-25763
+812 Antioch Dr,Princeton,324215.0,single_family,2025,outside_corridor,https://www.realtor.com/realestateandhomes-detail/812-Antioch-Dr_McKinney_TX_75071_M91205-51951
+3600 Valwood Dr,Princeton,270990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3600-Valwood-Dr_McKinney_TX_75071_M98995-64249
+5305 Millbrook Dr,Princeton,320665.0,single_family,2025,outside_corridor,https://www.realtor.com/realestateandhomes-detail/5305-Millbrook-Dr_McKinney_TX_75071_M99707-08722
+821 Whitmore Dr,Princeton,352940.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/821-Whitmore-Dr_McKinney_TX_75071_M96027-02686
+3506 Brompton Dr,Princeton,312990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3506-Brompton-Dr_McKinney_TX_75071_M93743-94856
+1123 Bridgewalk Dr,Princeton,274990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/1123-Bridgewalk-Dr_McKinney_TX_75071_M97335-21158
+3605 Copperwood Dr,Princeton,442990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3605-Copperwood-Dr_McKinney_TX_75071_M96904-23981
+5209 Millbrook Dr,Princeton,335310.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/5209-Millbrook-Dr_McKinney_TX_75071_M93093-70201
+709 Knox River Dr,Princeton,284990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/709-Knox-River-Dr_McKinney_TX_75071_M90576-98622
+807 Edgehurst Dr,Princeton,380990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/807-Edgehurst-Dr_McKinney_TX_75071_M96555-65867
+5218 Noland Dr,Princeton,342230.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/5218-Noland-Dr_Princeton_TX_75071_M96820-31028
+1121 Bridgewalk Dr,Princeton,288990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/1121-Bridgewalk-Dr_McKinney_TX_75071_M96288-36937
+5207 Millbrook Dr,Princeton,299950.0,single_family,2025,outside_corridor,https://www.realtor.com/realestateandhomes-detail/5207-Millbrook-Dr_McKinney_TX_75071_M94835-33967
+707 Edgehurst Dr,Princeton,319990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/707-Edgehurst-Dr_McKinney_TX_75071_M92430-91299
+3703 Copperwood Dr,Princeton,424990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3703-Copperwood-Dr_McKinney_TX_75071_M95668-98701
+808 Whitmore Dr,Princeton,375410.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/808-Whitmore-Dr_McKinney_TX_75071_M92150-39191
+714 Summerberry Dr,Princeton,339990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/714-Summerberry-Dr_McKinney_TX_75071_M95611-08913
+717 Edgehurst Dr,Princeton,422990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/717-Edgehurst-Dr_McKinney_TX_75071_M99073-44769
+711 Edgehurst Dr,Princeton,332990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/711-Edgehurst-Dr_McKinney_TX_75071_M95907-45711
+820 Metcalf Dr,Princeton,397234.0,single_family,2025,outside_corridor,https://www.realtor.com/realestateandhomes-detail/820-Metcalf-Dr_McKinney_TX_75071_M94013-06595
+6003 Broadacre Dr,Princeton,407990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/6003-Broadacre-Dr_McKinney_TX_75071_M97919-62684
+1109 Bridgewalk Dr,Princeton,309990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/1109-Bridgewalk-Dr_McKinney_TX_75071_M99890-40925
+3360 Winecup Rd,Celina,324130.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/3360-Winecup-Rd_Celina_TX_75009_M90909-83733
+4104 Princess Ln,Celina,429990.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4104-Princess-Ln_Celina_TX_75009_M95243-52525
+3129 Rock Rose Dr,Celina,352182.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/3129-Rock-Rose-Dr_Celina_TX_75009_M90795-84913
+706 Rain Barrel Pl,Weston,439000.0,single_family,2023,outside_corridor,https://www.realtor.com/realestateandhomes-detail/706-Rain-Barrel-Pl_Celina_TX_75009_M95647-24853
+2024 Beeflower St,Celina,466765.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/2024-Beeflower-St_Celina_TX_75009_M92577-96556
+405 Hoot Owl Hl,Weston,399000.0,single_family,2022,outside_corridor,https://www.realtor.com/realestateandhomes-detail/405-Hoot-Owl-Hl_Celina_TX_75009_M94918-51175
+14565 Helena St,Pilot Point,440000.0,single_family,2025,outside_corridor,https://www.realtor.com/realestateandhomes-detail/14565-Helena-St_Celina_TX_75009_M92024-83376
+14457 Lovelace St,Pilot Point,424960.0,single_family,2025,outside_corridor,https://www.realtor.com/realestateandhomes-detail/14457-Lovelace-St_Celina_TX_75009_M91551-41947
+509 Walker Pkwy,Celina,499990.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/509-Walker-Pkwy_Celina_TX_75009_M93037-78328
+517 Hoot Owl Hl,Weston,459000.0,single_family,2023,outside_corridor,https://www.realtor.com/realestateandhomes-detail/517-Hoot-Owl-Hl_Celina_TX_75009_M90787-49322
+14561 Helena St,Pilot Point,390000.0,single_family,2025,outside_corridor,https://www.realtor.com/realestateandhomes-detail/14561-Helena-St_Celina_TX_75009_M96535-49983
+14546 Curie Ct,Pilot Point,489000.0,single_family,2024,outside_corridor,https://www.realtor.com/realestateandhomes-detail/14546-Curie-Ct_Celina_TX_75009_M91573-17831
+1653 Cloud Cover Vw,Weston,438900.0,single_family,2022,outside_corridor,https://www.realtor.com/realestateandhomes-detail/1653-Cloud-Cover-Vw_Celina_TX_75009_M92484-42649
+713 Rain Barrel Pl,Weston,339900.0,single_family,2022,outside_corridor,https://www.realtor.com/realestateandhomes-detail/713-Rain-Barrel-Pl_Celina_TX_75009_M94100-75149
+4905 Dee St,Celina,499875.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4905-Dee-St_Celina_TX_75009_M95860-31746
+1509 Payrone Rd,Celina,370000.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/1509-Payrone-Rd_Celina_TX_75009_M94441-73697
+205 Glade Ln,Celina,369990.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/205-Glade-Ln_Celina_TX_75009_M90253-67441
+1717 Topaz Trl,Celina,333990.0,single_family,2026,pattern:to be built,https://www.realtor.com/realestateandhomes-detail/1717-Topaz-Trl_Celina_TX_75009_M94208-35606
+416 Boot Strap Pl,Weston,415000.0,single_family,2024,outside_corridor,https://www.realtor.com/realestateandhomes-detail/416-Boot-Strap-Pl_Celina_TX_75009_M96620-62810
+504 Conestoga Pass,Weston,480000.0,single_family,2022,outside_corridor,https://www.realtor.com/realestateandhomes-detail/504-Conestoga-Pass_Celina_TX_75009_M97793-91291
+4116 Princess Ln,Celina,473281.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4116-Princess-Ln_Celina_TX_75009_M93043-97085
+14517 Herschel St,Pilot Point,498900.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/14517-Herschel-St_Celina_TX_75009_M95792-13514
+14542 Lovelace St,Pilot Point,474379.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/14542-Lovelace-St_Celina_TX_75009_M92933-95960
+705 Rusty Spurs Pl,Weston,339900.0,single_family,2022,outside_corridor,https://www.realtor.com/realestateandhomes-detail/705-Rusty-Spurs-Pl_Celina_TX_75009_M98833-34470
+14506 Herschel St,Pilot Point,499920.0,single_family,2025,outside_corridor,https://www.realtor.com/realestateandhomes-detail/14506-Herschel-St_Celina_TX_75009_M92645-58421
+14534 Lovelace St,Pilot Point,424910.0,single_family,2025,outside_corridor,https://www.realtor.com/realestateandhomes-detail/14534-Lovelace-St_Celina_TX_75009_M92626-27083
+4906 Heirloom Ln,Celina,467317.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4906-Heirloom-Ln_Celina_TX_75009_M99734-63531
+14557 Herschel St,Pilot Point,499900.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/14557-Herschel-St_Celina_TX_75009_M99506-53181
+4113 Picton Ave,Celina,427167.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4113-Picton-Ave_Aubrey_TX_76227_M91849-79838
+317 Country Ct,Weston,308999.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/317-Country-Ct_Celina_TX_75009_M90407-35436
+14458 Lovelace St,Pilot Point,499000.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/14458-Lovelace-St_Celina_TX_75009_M90730-93586
+4889 Dee St,Celina,449990.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4889-Dee-St_Celina_TX_75009_M94491-20211
+4890 Heirloom Ln,Celina,459990.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4890-Heirloom-Ln_Celina_TX_75009_M91326-48303
+14542 Jemison St,Pilot Point,409000.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/14542-Jemison-St_Celina_TX_75009_M91641-26058
+14449 Mietner St,Pilot Point,489000.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/14449-Mietner-St_Celina_TX_75009_M92379-38918
+1432 Clare Ct,Celina,449990.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/1432-Clare-Ct_Celina_TX_75009_M97872-40713
+14450 Mietner St,Pilot Point,399000.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/14450-Mietner-St_Celina_TX_75009_M93763-05425
+16112 Hidden Cove Dr,Celina,468990.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/16112-Hidden-Cove-Dr_Celina_TX_75009_M99207-00875
+4100 Princess Ln,Celina,484087.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4100-Princess-Ln_Celina_TX_75009_M95857-06915
+4898 Heirloom Ln,Celina,484897.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4898-Heirloom-Ln_Celina_TX_75009_M92397-90461
+4108 Princess Ln,Celina,399990.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4108-Princess-Ln_Celina_TX_75009_M95030-00558
+14510 Lovelace St,Pilot Point,499000.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/14510-Lovelace-St_Celina_TX_75009_M90405-41029
+619 Rain Barrel Pl,Weston,324900.0,single_family,2022,outside_corridor,https://www.realtor.com/realestateandhomes-detail/619-Rain-Barrel-Pl_Celina_TX_75009_M96711-79077
+1604 Open Range Rd,Weston,324900.0,single_family,2022,outside_corridor,https://www.realtor.com/realestateandhomes-detail/1604-Open-Range-Rd_Celina_TX_75009_M99345-08627
+621 Taylor Pkwy,Celina,366600.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/621-Taylor-Pkwy_Celina_TX_75009_M96240-66637
+4112 Buffalo Dr,Melissa,453490.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4112-Buffalo-Dr_Melissa_TX_75454_M90665-47928
+4124 Buffalo Dr,Melissa,433490.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/4124-Buffalo-Dr_Melissa_TX_75454_M94671-33775
+9204 Persimmon Ln,Mesquite,369900.0,single_family,2025,outside_corridor,https://www.realtor.com/realestateandhomes-detail/9204-Persimmon-Ln_Forney_TX_75126_M92325-13789
+3115 Kirby Ln,Forney,180560.0,single_family,2021,foreclosure,https://www.realtor.com/realestateandhomes-detail/3115-Kirby-Ln_Forney_TX_75126_M94900-47436
+9540 Talia Blvd,Mesquite,499990.0,single_family,2027,outside_corridor,https://www.realtor.com/realestateandhomes-detail/9540-Talia-Blvd_Forney_TX_75126_M90774-16822
+2012 Brenham Dr,Heartland,270000.0,single_family,2016,outside_corridor,https://www.realtor.com/realestateandhomes-detail/2012-Brenham-Dr_Heartland_TX_75126_M84860-33173
+2828 Journey Ln,Heartland,237850.0,single_family,2021,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/2828-Journey-Ln_Heartland_TX_75126_M94220-69049
+3113 Glazner Dr,Mesquite,269900.0,single_family,2021,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3113-Glazner-Dr_Forney_TX_75126_M90571-74816
+3205 Conley Ct,Mesquite,249900.0,single_family,2022,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3205-Conley-Ct_Forney_TX_75126_M97734-67583
+3603 Monticello Way,Heartland,455000.0,single_family,2021,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3603-Monticello-Way_Heartland_TX_75126_M94150-81758
+3140 Patton Ln,Mesquite,309900.0,single_family,2021,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3140-Patton-Ln_Forney_TX_75126_M96520-86729
+1315 Draper Ln,Forney,275000.0,single_family,2023,pattern:to be built,https://www.realtor.com/realestateandhomes-detail/1315-Draper-Ln_Forney_TX_75126_M97567-17511
+9716 Talia Blvd,Mesquite,394999.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/9716-Talia-Blvd_Forney_TX_75126_M95050-41073
+4505 Mares Tail Dr,Forney,225000.0,multi_family,2019,multi_family_not_duplex,https://www.realtor.com/realestateandhomes-detail/4505-Mares-Tail-Dr_Forney_TX_75126_M95857-72395
+9608 Westchester Ln,Mesquite,416390.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/9608-Westchester-Ln_Forney_TX_75126_M94384-09687
+3128 Bettin Dr,Mesquite,273722.0,single_family,2022,outside_corridor,https://www.realtor.com/realestateandhomes-detail/3128-Bettin-Dr_Forney_TX_75126_M94689-69474
+9548 Talia Blvd,Mesquite,429990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/9548-Talia-Blvd_Forney_TX_75126_M93363-46867
+9516 Stonefruit Way,Mesquite,424999.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/9516-Stonefruit-Way_Forney_TX_75126_M91754-88931
+1459 Kingswell Ln,Heath,389900.0,single_family,2024,outside_corridor,https://www.realtor.com/realestateandhomes-detail/1459-Kingswell-Ln_Heath_TX_75126_M94438-75623
+9829 Palermo Ln,Mesquite,449087.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/9829-Palermo-Ln_Forney_TX_75126_M94352-66727
+9324 Laurel Wreath Dr,Mesquite,379000.0,single_family,2025,outside_corridor,https://www.realtor.com/realestateandhomes-detail/9324-Laurel-Wreath-Dr_Forney_TX_75126_M93085-88646
+9825 Palermo Ln,Mesquite,454790.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/9825-Palermo-Ln_Forney_TX_75126_M95894-46717
+9840 Chesney Dr,Mesquite,459990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/9840-Chesney-Dr_Forney_TX_75126_M91737-24593
+1064 Bingham Way,Forney,474990.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/1064-Bingham-Way_Forney_TX_75126_M97713-14348
+9629 Westchester Ln,Mesquite,449129.0,single_family,2027,outside_corridor,https://www.realtor.com/realestateandhomes-detail/9629-Westchester-Ln_Forney_TX_75126_M96604-86024
+9608 Talia Blvd,Mesquite,469990.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/9608-Talia-Blvd_Forney_TX_75126_M95859-45885
+9816 Dahlia Blvd,Mesquite,424999.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/9816-Dahlia-Blvd_Forney_TX_75126_M95003-61814
+1409 Revolution St,Forney,332047.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/1409-Revolution-St_Forney_TX_75126_M96981-71936
+1407 Revolution St,Forney,259990.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/1407-Revolution-St_Forney_TX_75126_M96460-35424
+1403 Revolution St,Forney,321206.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/1403-Revolution-St_Forney_TX_75126_M94957-96112
+9636 Westchester Ln,Mesquite,478950.0,single_family,2024,outside_corridor,https://www.realtor.com/realestateandhomes-detail/9636-Westchester-Ln_Forney_TX_75126_M90183-77591
+9520 Talia Blvd,Mesquite,459990.0,single_family,2027,outside_corridor,https://www.realtor.com/realestateandhomes-detail/9520-Talia-Blvd_Forney_TX_75126_M98201-79830
+108 National Ct,Forney,463240.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/108-National-Ct_Forney_TX_75126_M99264-48572
+1611 Yorkie Dr,Forney,314990.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/1611-Yorkie-Dr_Forney_TX_75126_M92197-34843
+9221 Persimmon Ln,Mesquite,419000.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/9221-Persimmon-Ln_Forney_TX_75126_M90293-00580
+9816 Palermo Ln,Mesquite,449930.0,single_family,2026,outside_corridor,https://www.realtor.com/realestateandhomes-detail/9816-Palermo-Ln_Forney_TX_75126_M96369-79977
+2509 Sturgis St,Forney,286372.0,single_family,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/2509-Sturgis-St_Forney_TX_75126_M91331-37824
+1703 Shortbow Run,Forney,286700.0,single_family,2021,implausibly_cheap,https://www.realtor.com/realestateandhomes-detail/1703-Shortbow-Run_Forney_TX_75126_M94830-73320
+3010 Cassinia Pkwy,Forney,179900.0,single_family,2017,foreclosure,https://www.realtor.com/realestateandhomes-detail/3010-Cassinia-Pkwy_Forney_TX_75126_M78140-02248
+314 Chapel Hill Dr,Forney,366000.0,single_family,2023,foreclosure,https://www.realtor.com/realestateandhomes-detail/314-Chapel-Hill-Dr_Forney_TX_75126_M90324-97244

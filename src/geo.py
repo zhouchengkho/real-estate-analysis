@@ -20,8 +20,9 @@ def _name(layer):
 def parse_geographies(geographies):
     """Pull the city limits, school district, county and tract out of a Census geocoder response."""
     place = _name(geographies.get("Incorporated Places") or [])
+    suffix = next((s for s in (" city", " town", " borough") if place and place.endswith(s)), "")
     return {
-        "place": place[: -len(" city")] if place and place.endswith(" city") else (place[: -len(" town")] if place and place.endswith(" town") else place),
+        "place": place[: len(place) - len(suffix)] if place else place,
         "isd": _name(geographies.get("Unified School Districts") or []),
         "county": _name(geographies.get("Counties") or []),
         "tract": (geographies.get("Census Tracts") or [{}])[0].get("GEOID"),

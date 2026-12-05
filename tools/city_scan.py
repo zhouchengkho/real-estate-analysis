@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.candidates import rent_model_input, implausibly_cheap, parse_rent_comp, parse_sale_listing, screen_listing
+from src.candidates import impute_duplex_sqft, implausibly_cheap, parse_rent_comp, parse_sale_listing, rent_model_input, screen_listing
 from src.financials import monthly_mortgage_payment, score_candidate
 from src.geo import apply_geo
 from src.rent_model import RentModel, usable_comps
@@ -41,12 +41,13 @@ def summarize_places(scored, corridor, bar):
     return sorted(rows, key=lambda r: -r["homes"])
 
 
-def main():
-    cfg = json.loads((ROOT / "config.json").read_text())
+def score_cached_pool(cfg, label_glob=None, min_year_built=None, max_year_built=None, allowed_types=("single_family", "multi_family"), hoa_monthly=None, rent_factor=1.0):
+    """Every cached for-sale listing that passes the screens, scored like the pipeline does, each row = listing fields + financials."""
     a, f, rules = cfg["assumptions"], cfg["filters"], cfg["tax_actual_rules"]
+    min_year = min_year_built or f["min_year_built"]
     geo = json.loads((ROOT / "cache" / "geo_lookup.json").read_text())
     listings = {}
-    for path in glob.glob(str(ROOT / "cache" / f"sale_{f['max_price']}_y{f['min_year_built']}_up_*.json")):
+    for path in glob.glob(str(ROOT / "cache" / (label_glob or f"sale_{f['max_price']}_y{f['min_year_built']}_up_*.json"))):
         for raw in json.load(open(path))["searchResults"]:
             listing = parse_sale_listing(raw)
             listings[(listing["address"], listing["zip"])] = apply_geo(listing, geo)
@@ -58,16 +59,26 @@ def main():
                 comps += usable_comps([parse_rent_comp(raw)])
     model = RentModel(comps, spatial=cfg["rent"].get("spatial"), **cfg["rent"].get("model", {}))
     district_rates = observed_district_rates(ROOT / "cache", geo, rules)
+    impute_duplex_sqft(list(listings.values()))
     scored = []
     cheap_ids = implausibly_cheap(list(listings.values()), f["min_price_per_sqft_ratio"])
     for l in listings.values():
-        if screen_listing(l, max_price=f["max_price"], min_year_built=f["min_year_built"], exclude_patterns=cfg["exclude_description_patterns"], allowed_cities=None, cheap_ids=cheap_ids,
-                         exclude_foreclosures=f.get("exclude_foreclosures", True)):
+        if screen_listing(l, max_price=f["max_price"], min_year_built=min_year, exclude_patterns=cfg["exclude_description_patterns"], allowed_cities=None, cheap_ids=cheap_ids,
+                         exclude_foreclosures=f.get("exclude_foreclosures", True), allowed_types=allowed_types):
+            continue
+        if max_year_built and l["year_built"] > max_year_built:
             continue
         modeled, _ = rent_model_input(l)
-        rent = model.predict_listing(modeled)[0]
+        rent = model.predict_listing(modeled)[0] * rent_factor
         tax, _ = assumed_tax_rate(l, district_rates, a["property_tax_rate_pct_by_city"], a["property_tax_rate_pct"])
-        scored.append(score_candidate({**l, "hoa_monthly": a["hoa_default_monthly"]}, monthly_rent=rent, assumptions={**a, "property_tax_rate_pct": tax}))
+        scored.append({**l, **score_candidate({**l, "hoa_monthly": hoa_monthly if hoa_monthly is not None else a["hoa_default_monthly"]}, monthly_rent=rent, assumptions={**a, "property_tax_rate_pct": tax}), "tax_rate_pct": tax})
+    return scored
+
+
+def main():
+    cfg = json.loads((ROOT / "config.json").read_text())
+    a, f = cfg["assumptions"], cfg["filters"]
+    scored = score_cached_pool(cfg)
     corridor = {c.split(",")[0].strip().lower() for c in cfg["cities"]}
     bar = (1 - a["down_payment_pct"] / 100) * monthly_mortgage_payment(1.0, a["interest_rate_pct"], a["loan_term_years"]) * 12 * 100
     print(f"Searched cities (config.json): {', '.join(c.split(',')[0] for c in cfg['cities'])}")

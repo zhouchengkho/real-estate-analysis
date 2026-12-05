@@ -13,7 +13,7 @@ def flag_text(c):
     flags = []
     if c.get("is_new_construction"):
         flags.append("new build")
-    if c.get("hoa_source") == "assumed":
+    if c.get("hoa_source") == "assumed" and c.get("hoa_monthly"):
         flags.append("HOA assumed")
     if c.get("mud_pid_mentioned"):
         flags.append("MUD/PID?")
@@ -43,6 +43,12 @@ def neighbors_text(c, limit=4):
     return f"{len(found)} other home{'s' if len(found) != 1 else ''} for sale in this neighborhood: {shown}{more}"
 
 
+def rent_error_text(cfg):
+    """Typical rent-model error, measured per market by cross-validation (`rent.typical_error_pct`; Dallas 9%, half within 7%)."""
+    err = cfg.get("rent", {}).get("typical_error_pct", 9)
+    return f"about {err:g}% typical error" + (" (half of homes within about 7%)" if err == 9 else "")
+
+
 def money(x):
     return f"{'-' if x < 0 else ''}${abs(x):,.0f}"
 
@@ -57,7 +63,7 @@ def write_report(path, shortlist, funnel, cfg):
         f"maintenance {describe_maintenance(a)}, management fee {describe_management(a)} in every case, insurance {describe_insurance(a)}. "
         f"Worst case: the rent model's 25th-percentile rent and vacancy {s['vacancy_rate_pct']}%.", "",
         "Ranked by cash-on-cash return (annual cash flow divided by the cash invested: down payment plus closing costs), which does not favour expensive houses the way raw dollars of cash flow do. "
-        "Rent comes from a regression on asking-rent comps (typical error about 9%; half of homes land within about 7%; identical homes' asking rents differ by about 7% on their own), so ranks close together are not meaningfully different. "
+        f"Rent comes from a regression on asking-rent comps ({rent_error_text(cfg)}; identical homes' asking rents differ by about 7% on their own), so ranks close together are not meaningfully different. "
         "'Price where cash flow = 0' is the most you could pay and still break even in the base case; a negative percentage is the discount from list you would need.", "",
         "| # | Address | City | Price | Sqft | Bd | Rent (p25-p75) | Cash-on-cash | Cash flow | Cap rate | Worst case | Price where cash flow = 0 (vs list) | HOA | Tax % | Property tax /mo | Insurance /mo | Listed | Flags | Link |",
         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
@@ -134,7 +140,7 @@ def _legend(funnel, cfg, extra=""):
         f'<p style="{note}"><b>Base case:</b> {a["down_payment_pct"]:.0f}% down, {a["interest_rate_pct"]}% / {a["loan_term_years"]}yr, '
         f'vacancy {a["vacancy_rate_pct"]}%, maintenance {describe_maintenance(a)}, {describe_management(a)} management fee.<br>'
         + WORST_CASE_TEXT.format(vacancy=s["vacancy_rate_pct"], fee=describe_management(a), maint=describe_maintenance(a))
-        + f' Ranked by cash-on-cash return (annual cash flow divided by the down payment plus closing costs); rent has about 9% typical error (half of homes within about 7%), so close ranks are not meaningfully different.{extra}</p>')
+        + f' Ranked by cash-on-cash return (annual cash flow divided by the down payment plus closing costs); rent has {rent_error_text(cfg)}, so close ranks are not meaningfully different.{extra}</p>')
 
 
 def _review_html(review_text):
@@ -143,14 +149,24 @@ def _review_html(review_text):
     return f'<h3>Review notes</h3><div style="white-space:pre-wrap;font-size:17px;line-height:1.5;max-width:700px;">{html.escape(review_text)}</div>'
 
 
-def render_html(shortlist, funnel, cfg, review_text=None):
-    """Email body: one large card per home. Cards wrap to any screen width, unlike a wide table, which Gmail's phone app shrinks to fit."""
+def _requested_html(requested, cfg):
+    if not requested:
+        return ""
+    from src.breakdown import render_breakdown_html
+    return ('<h3>Requested breakdowns</h3>' + "".join(render_breakdown_html(c, cfg) for c in requested)
+            + '<p style="font-size:15px;color:#555;max-width:700px;">To change any of these numbers, open the attached deal-explorer.html in a browser.</p>')
+
+
+def render_html(shortlist, funnel, cfg, review_text=None, requested=()):
+    """Email body: one large card per home. Cards wrap to any screen width, unlike a wide table, which Gmail's phone app shrinks to fit.
+    Homes the operator asked about get a line-by-line cash flow first."""
     cards = "".join(_card(i, c) for i, c in enumerate(shortlist, 1))
     return (
         '<div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;font-size:17px;color:#222;">'
         f'<h2>Deal screen, {datetime.date.today().isoformat()}</h2>'
-        + _legend(funnel, cfg, " The full comparison table is attached (open it in a browser to scroll sideways).")
-        + cards + _review_html(review_text) + "</div>")
+        + _legend(funnel, cfg, " The full comparison table is attached (open it in a browser to scroll sideways), and so is deal-explorer.html, "
+                  "where you can pick any home and drag its rent, price, rate, tax and other assumptions.")
+        + _requested_html(requested, cfg) + cards + _review_html(review_text) + "</div>")
 
 
 def render_table_page(shortlist, funnel, cfg, review_text=None):

@@ -3,6 +3,7 @@ import re
 
 from src.candidates import description_bedroom_count
 from src.financials import maintenance_rate_pct
+from src.report import rent_error_text
 
 COMPLETION_RE = re.compile(r"move[- ]in|quick move|available now|completed|ready now|ready for|turnkey|built in (19|20)\d\d", re.I)
 
@@ -15,7 +16,7 @@ def home_notes(c, cfg):
     # Only this year's builds can still be unfinished; anything built in an earlier year is a completed home.
     if c["is_new_construction"] and c["year_built"] >= a.get("as_of_year", datetime.date.today().year) and not COMPLETION_RE.search(c["description"] or ""):
         notes.append("description never says the home is finished (completion unverified)")
-    if c["hoa_source"] == "assumed":
+    if c["hoa_source"] == "assumed" and c["hoa_monthly"]:
         notes.append(f"HOA is assumed at ${c['hoa_monthly']:.0f}, not known")
     if c["tax_source"] != "actual":
         notes.append(f"tax is a {c['tax_rate_pct']:.2f}% assumption ({c['tax_source']}), since this home has no usable tax history")
@@ -25,9 +26,12 @@ def home_notes(c, cfg):
         notes.append("priced at the budget ceiling")
     if c.get("neighbors"):
         notes.append(f"{len(c['neighbors'])} other homes for sale in the same neighborhood, so several builder or resale options and some negotiating leverage")
-    if c.get("incorporated") is False:
+    texas = cfg.get("region", "TX") == "TX"
+    if c.get("owner_utilities_monthly"):
+        notes.append(f"owner pays water/sewer, assumed ${c['owner_utilities_monthly']:.0f}/month for {c.get('units') or 2} units; get the actual bills")
+    if c.get("incorporated") is False and texas:
         notes.append("outside city limits (no city tax, but check for a MUD or PID, common outside city limits)")
-    if c.get("mud_pid_mentioned"):
+    if c.get("mud_pid_mentioned") and texas:
         notes.append("mentions a MUD/PID district, whose tax is not in the numbers")
     if c.get("tenant_occupied"):
         notes.append("mentions a tenant or lease")
@@ -81,8 +85,8 @@ def build_review_facts(shortlist, cfg):
         head = f"None of the {len(shortlist)} homes cash-flow in the base case."
     lines = [
         f"Bottom line: {head} In the worst case all {len(shortlist)} are "
-        f"{'negative' if max(worst) < 0 else 'not all negative'}, ranging from {money(min(worst))} to {money(max(worst))} a month. "
-        "Treat this list as where to negotiate, not where to buy. Rent is typically off by about 9% (half of homes land within about 7%), so ranks beyond the first few are close to a tie.",
+        f"{'negative' if max(worst) < 0 else ('positive' if min(worst) >= 0 else 'not all negative')}, ranging from {money(min(worst))} to {money(max(worst))} a month. "
+        f"Treat this list as where to negotiate, not where to buy. Rent has {rent_error_text(cfg)}, so ranks beyond the first few are close to a tie.",
         "",
         "Facts per home (generated from the data):",
     ]
@@ -94,9 +98,9 @@ def build_review_facts(shortlist, cfg):
             f"Cash flow is zero at ${c['breakeven_price']:,.0f} versus ${c['price']:,.0f} list.")
         for note in home_notes(c, cfg):
             lines.append(f"   - {note}")
-    lines += [
-        "",
-        "Not visible in the data: MUD/PID district taxes; whether 'actual' tax rates include a homestead exemption an investor will not get; "
-        "asking versus achieved rent; and the repair reserve is an age bracket, not an inspection.",
-    ]
+    unseen = ("MUD/PID district taxes; whether 'actual' tax rates include a homestead exemption an investor will not get; "
+              if cfg.get("region", "TX") == "TX" else
+              "whether the school district appeals the assessment after the sale (the 'actual' tax is the seller's current bill; an appeal resets "
+              "it to about price x the county's common level ratio); whether the seller's bill carries a homestead or senior exemption; ")
+    lines += ["", f"Not visible in the data: {unseen}asking versus achieved rent; and the repair reserve is an age bracket, not an inspection."]
     return "\n".join(lines) + "\n"

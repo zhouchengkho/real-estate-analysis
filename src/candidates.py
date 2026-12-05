@@ -142,7 +142,7 @@ def parse_sale_listing(raw):
     }
 
 
-MUD_PID_RE = re.compile(r"\b(mud|pid|pud|municipal utility district|public improvement district)\b", re.I)
+MUD_PID_RE = re.compile(r"\b(mud(?![ -]?rooms?\b)|pid|pud|municipal utility district|public improvement district)\b", re.I)  # not "mud room"
 NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}
 BEDROOM_RE = re.compile(r"\b(\d{1,2}|one|two|three|four|five|six|seven|eight)[\s-]*(?:bed(?:room)?s?|br)\b", re.I)
 MOTIVATED_RE = re.compile(r"motivated seller|must sell|priced to sell|bring (?:all )?offers", re.I)
@@ -169,6 +169,22 @@ def description_flags(description):
     }
 
 
+DEFAULT_SQFT_PER_BED = 456  # median total sqft per bedroom of the 12 duplexes that report a size
+
+
+def impute_duplex_sqft(listings, max_units=2):
+    """Most duplex listings carry no square footage, which would drop them at the first screen. Give them the size typical of duplexes with
+    the same bedroom count (median sqft per bedroom among those that do report it, 456 when too few do) so the rent model prices them like
+    any other home. Marks `sqft_imputed`. With `max_units` above 2 the same applies to triplexes and fourplexes."""
+    small = [l for l in listings if l.get("property_type") == "multi_family" and l.get("beds") and is_small_multi(l, max_units)]
+    reported = [l["sqft"] / l["beds"] for l in small if l.get("sqft")]
+    per_bed = statistics.median(reported) if len(reported) >= 5 else DEFAULT_SQFT_PER_BED
+    for l in small:
+        if not l.get("sqft"):
+            l["sqft"], l["sqft_imputed"] = round(per_bed * l["beds"]), True
+    return listings
+
+
 VALUE_TRUST_RANGE = (0.8, 1.25)
 
 
@@ -191,6 +207,28 @@ def is_duplex(listing):
     return "duplex" in desc and not any(t in desc for t in MULTI_UNIT_TERMS)
 
 
+UNIT_PATTERNS = ((4, re.compile(r"fourplex|quadplex|4-plex|\bquad\b|\b(?:four|4)[- ]units?\b", re.I)),
+                 (3, re.compile(r"triplex|3-plex|\b(?:three|3)[- ]units?\b", re.I)),
+                 (2, re.compile(r"duplex|\b(?:two|2)[- ]units?\b|up/down|side[- ]by[- ]side", re.I)))
+
+
+def unit_count(listing):
+    """Units in a multi-family listing from its description (the largest count it names), 1 for anything else, None when the text never says.
+    Search results carry no unit count, so the text is all there is before a detail call."""
+    if listing.get("property_type") != "multi_family":
+        return 1
+    return next((n for n, pattern in UNIT_PATTERNS if pattern.search(listing.get("description") or "")), None)
+
+
+def is_small_multi(listing, max_units=2):
+    """A multi-family listing we can underwrite: a duplex by the original strict test when `max_units` is 2 (Dallas), otherwise any building
+    whose description names 2 to `max_units` units (Pittsburgh's stock is full of up/down duplexes, triplexes and fourplexes)."""
+    if max_units <= 2:
+        return is_duplex(listing)
+    n = unit_count(listing)
+    return n is not None and 2 <= n <= max_units
+
+
 def implausibly_cheap(listings, ratio=0.55, min_zip_homes=5):
     """property_ids priced below `ratio` of their ZIP's median price per square foot (the corridor-wide median when the ZIP has fewer than
     `min_zip_homes` homes). These are price errors, placeholder prices or distressed sales, not bargains: of 3,257 homes only 15 fell below
@@ -208,8 +246,10 @@ def implausibly_cheap(listings, ratio=0.55, min_zip_homes=5):
     return {pid for pid, v in per_sqft.items() if v < ratio * medians.get(zip_of[pid], overall)}
 
 
-def screen_listing(listing, *, max_price, min_year_built, exclude_patterns, min_beds=None, allowed_cities=None, max_year_built=None, this_year=2026, cheap_ids=(), exclude_foreclosures=False):
-    """Return None if the listing is a plausible rentable candidate, else a short reason string."""
+def screen_listing(listing, *, max_price, min_year_built, exclude_patterns, min_beds=None, allowed_cities=None, max_year_built=None, this_year=2026, cheap_ids=(), exclude_foreclosures=False,
+                   allowed_types=("single_family", "multi_family"), min_price=None, allowed_zips=None, max_units=2):
+    """Return None if the listing is a plausible rentable candidate, else a short reason string. `allowed_zips` replaces the city check where
+    one city name covers the whole market (every home inside Pittsburgh is 'Pittsburgh')."""
     if listing["price"] is None or listing["sqft"] is None:
         return "missing_price_or_sqft"
     if listing.get("property_id") in cheap_ids:
@@ -218,19 +258,23 @@ def screen_listing(listing, *, max_price, min_year_built, exclude_patterns, min_
         return "foreclosure"          # the listed price is an opening bid on a sale nobody can inspect, not a price you would pay
     if allowed_cities is not None and (listing["city"] or "").lower() not in allowed_cities:
         return "outside_corridor"
+    if allowed_zips is not None and listing.get("zip") not in allowed_zips:
+        return "outside_zips"
     if not listing["beds"]:
         return "no_beds"
     if listing["price"] > max_price:
         return "over_price"
+    if min_price is not None and listing["price"] < min_price:
+        return "under_price"
     if listing["year_built"] is None or listing["year_built"] < min_year_built:
         return "year_built"
     if max_year_built is not None and listing["year_built"] > max_year_built:
         return "year_built"
     if listing["year_built"] > this_year:
         return "future_year_built"
-    if listing["property_type"] == "multi_family" and not is_duplex(listing):
-        return "multi_family_not_duplex"
-    if listing["property_type"] not in ("single_family", "multi_family"):
+    if listing["property_type"] == "multi_family" and not is_small_multi(listing, max_units):
+        return "multi_family_not_duplex" if max_units <= 2 else "multi_family_units"
+    if listing["property_type"] not in allowed_types:
         return f"type_{listing['property_type']}"
     if min_beds is not None and (listing["beds"] or 0) < min_beds:
         return "min_beds"
@@ -280,7 +324,44 @@ def extract_detail_facts(detail_json):
         if tax and assessed:
             tax_rate = round(tax / assessed * 100, 3)
             break
-    return {"hoa_monthly": hoa, "tax_rate_pct": tax_rate, **history_facts(detail)}
+    return {"hoa_monthly": hoa, "tax_rate_pct": tax_rate, "annual_tax": annual_tax_amount(detail), "in_place_rent": in_place_rent(detail),
+            **history_facts(detail)}
+
+
+UNIT_RENT_RE = re.compile(r"Unit \d+ Total Actual Rent:\s*\$?([\d,.]+)")
+UNITS_RE = re.compile(r"Number of Units:\s*(\d+)")
+
+
+def in_place_rent(detail):
+    """Monthly rent on the current leases of a multi-unit listing (MLS 'Unit N Total Actual Rent'), only when every unit reports one:
+    a partly vacant building's rent roll would understate it."""
+    texts = [t for section in detail.get("details_sections") or [] for t in section.get("text") or []]
+    rents = [_to_number(m.group(1).replace(",", "")) for t in texts for m in [UNIT_RENT_RE.search(t)] if m]
+    units = next((int(m.group(1)) for t in texts for m in [UNITS_RE.search(t)] if m), None)
+    rents = [r for r in rents if r]
+    return sum(rents) if rents and units and len(rents) == units else None
+
+
+ANNUAL_TAX_RE = re.compile(r"Annual Tax Amount:\s*\$?([\d,.]+)")
+
+
+def annual_tax_amount(detail):
+    """The listing's stated yearly tax bill (MLS 'Annual Tax Amount'), for markets whose details carry no tax history (Pittsburgh)."""
+    for section in detail.get("details_sections") or []:
+        for text in section.get("text") or []:
+            m = ANNUAL_TAX_RE.search(text)
+            if m:
+                return _to_number(m.group(1).replace(",", ""))
+    return None
+
+
+def tax_rate_from_facts(facts, price, rules):
+    """Tax rate (percent) to apply to the price. Texas reassesses at sale, so the bill/assessment rate is applied to the price. Where the
+    assessment does not follow the sale (Allegheny County still uses 2012 values), `rules["bill_carries_over"]` keeps the current bill instead,
+    expressed as a share of the price."""
+    if rules.get("bill_carries_over"):
+        return round(facts["annual_tax"] / price * 100, 3) if facts.get("annual_tax") and price else None
+    return facts["tax_rate_pct"]
 
 
 def history_facts(detail, window_days=540):

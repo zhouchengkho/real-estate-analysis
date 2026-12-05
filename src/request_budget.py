@@ -16,8 +16,9 @@ class RequestBudget:
 
     def __init__(self, path, monthly_limit):
         self.path = Path(path)
-        self.monthly_limit = monthly_limit
         self._state = self._load()
+        # The vendor-reported limit (saved by reconcile) outlives the process: without it every run restarts at the configured default.
+        self.monthly_limit = self._state.get("limit") or monthly_limit
 
     @staticmethod
     def _current_period():
@@ -30,6 +31,7 @@ class RequestBudget:
             data = json.loads(self.path.read_text())
             if data.get("period") == period:
                 return data
+            return {"period": period, "count": 0, **({"limit": data["limit"]} if data.get("limit") else {})}
         return {"period": period, "count": 0}
 
     def _save(self):
@@ -52,6 +54,6 @@ class RequestBudget:
         in case other tools/processes have used the same API key."""
         if not credit_info:
             return
-        self.monthly_limit = credit_info["limit"]
+        self.monthly_limit = self._state["limit"] = credit_info["limit"]
         self._state["count"] = credit_info["limit"] - credit_info["remaining"]
         self._save()

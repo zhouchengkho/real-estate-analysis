@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.emailer import send_email
 from src.env import load_env
+from src.explorer import render_explorer
 from src.report import money, render_html, render_table_page
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -36,8 +37,11 @@ def build_email(run_dir):
     top = shortlist[0]
     subject = f"Deal screen {run_dir.name}: top pick {top['address']}, {top['city']} (${top['price']:,.0f}, {'+' if top['monthly_cash_flow'] >= 0 else ''}{money(top['monthly_cash_flow'])}/mo)"
     text = report.read_text() + (f"\n\n## Review notes\n{review_text}" if review_text else "")
-    attachment = ("deal-screen-table.html", render_table_page(shortlist, cfg["funnel"], cfg, review_text).encode(), "html")
-    return subject, text, render_html(shortlist, cfg["funnel"], cfg, review_text), [attachment], notes is not None
+    requested_path = run_dir / "requested.json"
+    requested = json.loads(requested_path.read_text()) if requested_path.exists() else []
+    attachments = [("deal-screen-table.html", render_table_page(shortlist, cfg["funnel"], cfg, review_text).encode(), "html"),
+                   ("deal-explorer.html", render_explorer(shortlist, requested, cfg).encode(), "html")]
+    return subject, text, render_html(shortlist, cfg["funnel"], cfg, review_text, requested), attachments, notes is not None
 
 
 def main():
@@ -55,7 +59,8 @@ def main():
     if args.dry_run:
         (run_dir / "email.html").write_text(html_body)
         (run_dir / "email_table.html").write_bytes(attachments[0][1])
-        print(f"Subject: {subject}\nWrote email.html and email_table.html in {run_dir} (not sent)")
+        (run_dir / "email_explorer.html").write_bytes(attachments[1][1])
+        print(f"Subject: {subject}\nWrote email.html, email_table.html and email_explorer.html in {run_dir} (not sent)")
         return 0
     provider = send_email(subject, text, html_body, to=args.to, attachments=attachments)
     print(f"Sent via {provider} to {args.to or os.environ.get('EMAIL_TO')}: {subject}")

@@ -3,7 +3,7 @@ import statistics
 from collections import defaultdict
 from pathlib import Path
 
-from src.candidates import extract_detail_facts
+from src.candidates import extract_detail_facts, tax_rate_from_facts
 from src.geo import key
 
 
@@ -13,7 +13,7 @@ def _credible_observations(cache_dir, rules):
         detail = json.loads(path.read_text()).get("detail", {})
         year = (detail.get("details") or {}).get("year_built")
         addr = detail.get("address") or {}
-        rate = extract_detail_facts({"detail": detail})["tax_rate_pct"]
+        rate = tax_rate_from_facts(extract_detail_facts({"detail": detail}), detail.get("list_price"), rules)
         if rate and rate >= rules["min_credible_rate_pct"] and year and year <= rules["max_year_built"] and addr.get("latitude") is not None:
             yield addr["latitude"], addr["longitude"], rate
 

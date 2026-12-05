@@ -75,7 +75,8 @@ def score_candidate(candidate, *, monthly_rent, assumptions):
     All rates are annual percentages (e.g. 20.0 means 20%) unless noted otherwise.
     """
     price = candidate["price"]
-    hoa_monthly = candidate.get("hoa_monthly") or 0
+    # Owner-paid utilities (water/sewer on a multi-unit building) behave like HOA dues: a fixed monthly cost that does not scale with price.
+    hoa_monthly = (candidate.get("hoa_monthly") or 0) + (candidate.get("owner_utilities_monthly") or 0)
 
     down_payment = price * assumptions["down_payment_pct"] / 100
     loan_amount = price - down_payment

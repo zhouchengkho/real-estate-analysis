@@ -4,7 +4,7 @@ Spends API credits (about 1 per sale-search page, 1 per town for rent comps, and
 property tax rates by school district). Everything lands in cache/ under the pipeline's own labels, so a town that is later added to
 config.json reuses it. Towns already in the cache cost nothing.
 
-Run: python3 -I tools/scan_towns.py "Keller, TX" "Sherman, TX" ...     (no arguments: the default candidate list below)
+Run: python3 -I tools/scan_towns.py "Keller, TX" "Sherman, TX" ... [--tag=_ring]   (no towns: the default list below; --tag names the output files)
 """
 import json
 import os
@@ -70,7 +70,7 @@ def town_rows(scored, corridor, bar, neighborhood_radius=0.75):
     return sorted(rows, key=lambda r: (-r["median_cap"]))
 
 
-def main(towns):
+def main(towns, tag=""):
     cfg = json.loads((ROOT / "config.json").read_text())
     load_env(str(ROOT / ".env"))
     api_key = os.environ["REALTYAPI_API_KEY"]
@@ -132,12 +132,14 @@ def main(towns):
             continue
         print(f"{r['city']:<16}{'yes' if r['corridor'] else '':<9}{r['homes']:>6}{r['median_price']:>10,.0f}{r['rent_to_price']:>10.2f}%{r['median_tax']:>7.2f}"
               f"{r['median_cap']:>10.1f}%{r['p90_cap']:>11.1f}%{r['clear_bar']:>10}{r['within_10pct']:>10}{r['neighborhoods_within_10pct']:>11}{r['p10_discount']:>21.0f}%")
-    out = ROOT / "runs" / "town_scan.json"
+    out = ROOT / "runs" / f"town_scan{tag}.json"
     out.write_text(json.dumps(town_rows(scored, {c.split(",")[0].lower() for c in corridor}, bar, cfg["neighborhood"]["radius_miles"]), indent=1))
     best = sorted(scored, key=lambda h: -h["cash_on_cash_pct"])
-    (ROOT / "runs" / "town_scan_best_homes.json").write_text(json.dumps([{k: h.get(k) for k in ("address", "city", "isd", "price", "sqft", "year_built", "estimated_monthly_rent", "monthly_cash_flow", "cash_on_cash_pct", "discount_needed_pct", "tax_rate_pct", "tax_basis", "mud_pid_mentioned", "list_date", "url")} for h in best[:150]], indent=1))
+    (ROOT / "runs" / f"town_scan_best_homes{tag}.json").write_text(json.dumps([{k: h.get(k) for k in ("address", "city", "isd", "price", "sqft", "year_built", "estimated_monthly_rent", "monthly_cash_flow", "cash_on_cash_pct", "discount_needed_pct", "tax_rate_pct", "tax_basis", "mud_pid_mentioned", "list_date", "url")} for h in best[:150]], indent=1))
     print(f"\nwrote {out}")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or DEFAULT_TOWNS)
+    args = [a for a in sys.argv[1:] if not a.startswith("--tag=")]
+    tag = next((a[6:] for a in sys.argv[1:] if a.startswith("--tag=")), "")
+    main(args or DEFAULT_TOWNS, tag)

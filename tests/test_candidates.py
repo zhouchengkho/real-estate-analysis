@@ -110,3 +110,39 @@ class TestRentModelInputAndFlags(unittest.TestCase):
                   "tax_history": [{"year": 2025, "tax": 1, "assessment": {"total": 374000}}]}
         facts = history_facts(detail)
         self.assertEqual((facts["first_listed"], facts["peak_price"], facts["assessed_value"]), (recent(300), 339500, 374000))
+
+
+class TestAllowedTypes(unittest.TestCase):
+    def test_townhomes_are_screened_out_unless_allowed(self):
+        from src.candidates import screen_listing
+        home = {"price": 300000, "sqft": 1800, "beds": 3, "year_built": 2020, "property_type": "townhomes", "description": "", "city": "Plano"}
+        kwargs = dict(max_price=500000, min_year_built=2011, exclude_patterns=[])
+        self.assertEqual(screen_listing(home, **kwargs), "type_townhomes")
+        self.assertIsNone(screen_listing(home, allowed_types=("townhomes",), **kwargs))
+
+
+class TestImputeDuplexSqft(unittest.TestCase):
+    def test_duplex_without_size_gets_the_typical_size_for_its_bedrooms(self):
+        from src.candidates import impute_duplex_sqft
+        sized = [{"property_type": "multi_family", "sqft": 1800.0, "beds": 4.0, "description": "duplex"} for _ in range(5)]
+        target = {"property_type": "multi_family", "sqft": None, "beds": 6.0, "description": "full duplex"}
+        impute_duplex_sqft(sized + [target])
+        self.assertEqual(target["sqft"], 2700)  # 450 sqft per bedroom x 6
+        self.assertTrue(target["sqft_imputed"])
+
+    def test_only_duplexes_missing_size_are_touched(self):
+        from src.candidates import impute_duplex_sqft
+        house = {"property_type": "single_family", "sqft": None, "beds": 3.0, "description": "house"}
+        fourplex = {"property_type": "multi_family", "sqft": None, "beds": 8.0, "description": "fourplex"}
+        impute_duplex_sqft([house, fourplex])
+        self.assertIsNone(house["sqft"])
+        self.assertIsNone(fourplex["sqft"])
+
+
+class TestImputeIgnoresTownhomes(unittest.TestCase):
+    def test_only_duplexes_set_the_size_per_bedroom(self):
+        from src.candidates import impute_duplex_sqft
+        townhomes = [{"property_type": "multi_family", "sqft": 1500.0, "beds": 2.0, "description": "new townhome"} for _ in range(8)]  # 750 per bed
+        target = {"property_type": "multi_family", "sqft": None, "beds": 6.0, "description": "full duplex"}
+        impute_duplex_sqft(townhomes + [target])
+        self.assertEqual(target["sqft"], 2736)  # the 456 default x 6, untouched by the townhomes

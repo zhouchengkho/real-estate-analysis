@@ -74,7 +74,10 @@ class RentModel:
     Z = 0.674  # standard normal quartile, for the 25th/75th percentile band
 
     def __init__(self, comps, ridge=1.0, spatial=None, use_value=False, robust=False, band_scale=1.0):
-        comps = [c for c in comps if c.get("year_built") and c.get("zip")]
+        # Most old-city apartment listings give no build year; they take the comps' median year rather than being dropped
+        # (Pittsburgh: 137 of 195 comps). Dallas comps are searched with a year filter, so all of them carry one.
+        years = [c["year_built"] for c in comps if c.get("year_built")]
+        comps = [c if c.get("year_built") else {**c, "year_built": statistics.median(years)} for c in comps if c.get("zip") and (c.get("year_built") or years)]
         self.zips = sorted({c["zip"] for c in comps})
         values = [c["realtor_estimate"] for c in comps if c.get("realtor_estimate")]
         self.use_value = bool(use_value and values)
@@ -142,11 +145,12 @@ class RentModel:
         return num / (den + shrink), den
 
     def predict_listing(self, listing):
-        """Rent for a screened listing. A duplex is two units: predict one half-sized unit and double it."""
+        """Rent for a screened listing. A building of n units (`units`, default 2 for a duplex) is priced as n equal units."""
         year = min(listing["year_built"], 2026)
         value = listing.get("realtor_estimate")
         factor = math.exp(self.local_adjustment(listing.get("lat"), listing.get("lon"), listing.get("address"))[0])
         if listing["property_type"] == "multi_family":
-            unit_beds = max(round((listing["beds"] or 2) / 2), 1)
-            return tuple(2 * v * factor for v in self.predict(unit_beds, listing["sqft"] / 2, year, listing["zip"], value / 2 if value else None))
+            n = listing.get("units") or 2
+            unit_beds = max(round((listing["beds"] or n) / n), 1)
+            return tuple(n * v * factor for v in self.predict(unit_beds, listing["sqft"] / n, year, listing["zip"], value / n if value else None))
         return tuple(v * factor for v in self.predict(listing["beds"], listing["sqft"], year, listing["zip"], value))

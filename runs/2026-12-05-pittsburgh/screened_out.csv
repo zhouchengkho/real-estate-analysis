@@ -1,0 +1,72 @@
+address,city,price,property_type,year_built,excluded_reason,url
+5202 Keystone St,Pittsburgh,374900.0,single_family,1900,foreclosure,https://www.realtor.com/realestateandhomes-detail/5202-Keystone-St_Pittsburgh_PA_15201_M32305-02393
+109 43rd 1/2 St,Pittsburgh,275000.0,single_family,1905,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/109-43-12-St_Pittsburgh_PA_15201_M32554-55319
+11 Fairfield Ct,Pittsburgh,189000.0,single_family,1960,implausibly_cheap,https://www.realtor.com/realestateandhomes-detail/11-Fairfield-Ct_Pittsburgh_PA_15201_M31070-74841
+189 34th St,Pittsburgh,450000.0,single_family,1900,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/189-34th-St_Pittsburgh_PA_15201_M40764-69248
+304 and 306 38th St,Pittsburgh,325000.0,multi_family,1900,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/304-and-306-38th-St_Pittsburgh_PA_15201_M91094-35156
+5614 Donson Way,Pittsburgh,185000.0,single_family,1900,implausibly_cheap,https://www.realtor.com/realestateandhomes-detail/5614-Donson-Way_Pittsburgh_PA_15201_M39284-46479
+5270 Wickliff St,Pittsburgh,269000.0,single_family,1900,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/5270-Wickliff-St_Pittsburgh_PA_15201_M41148-28498
+323 Main St,Pittsburgh,405000.0,multi_family,1920,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/323-Main-St_Pittsburgh_PA_15201_M42157-80163
+405-409 52nd,Pittsburgh,425000.0,multi_family,1920,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/405-409-52nd_Pittsburgh_PA_15201_M93723-60365
+223 N Atlantic Ave,Pittsburgh,225000.0,single_family,2015,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/223-N-Atlantic-Ave_Pittsburgh_PA_15224_M40493-52602
+3928 Mintwood St,Pittsburgh,330000.0,single_family,1900,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/3928-Mintwood-St_Pittsburgh_PA_15224_M39922-97560
+327-329 Ella St,Pittsburgh,334900.0,multi_family,1920,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/327-329-Ella-St_Pittsburgh_PA_15224_M91748-70106
+340 Ophelia St,Pittsburgh,395000.0,multi_family,1920,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/340-Ophelia-St_Pittsburgh_PA_15213_M45949-71827
+5358 Beeler St,Pittsburgh,385000.0,single_family,1933,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/5358-Beeler-St_Pittsburgh_PA_15217_M32765-69090
+938 Greenfield Ave,Pittsburgh,179900.0,single_family,1922,implausibly_cheap,https://www.realtor.com/realestateandhomes-detail/938-Greenfield-Ave_Pittsburgh_PA_15217_M39391-51556
+5628 Cox Ave,Pittsburgh,244900.0,single_family,1940,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/5628-Cox-Ave_Pittsburgh_PA_15207_M46977-85414
+5015 Ampere St,Pittsburgh,155000.0,single_family,1936,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/5015-Ampere-St_Pittsburgh_PA_15207_M40193-80973
+2428 Arlington Ave,Pittsburgh,199900.0,multi_family,1923,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/2428-Arlington-Ave_Pittsburgh_PA_15210_M49186-41578
+206 Moore Ave,Pittsburgh,179900.0,single_family,1905,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/206-Moore-Ave_Pittsburgh_PA_15210_M39004-67276
+499-509 Brownsville Rd,Mount Oliver,279000.0,single_family,1920,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/509-Brownsville-Rd-501_Pittsburgh_PA_15210_M99648-68533
+222 Poplargrove St,Pittsburgh,159900.0,single_family,1925,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/222-Poplargrove-St_Pittsburgh_PA_15210_M44128-35497
+632 Industry St,Pittsburgh,210000.0,single_family,1916,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/632-Industry-St_Pittsburgh_PA_15210_M37663-00742
+2550 Brownsville Rd,Pittsburgh,399900.0,multi_family,1900,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/2550-Brownsville-Rd_Pittsburgh_PA_15210_M95103-03777
+119-121 Giffin Ave,Mount Oliver,359000.0,multi_family,1934,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/119-121-Giffin-Ave_Pittsburgh_PA_15210_M93987-59218
+2723 Cedric Ave,Pittsburgh,240000.0,single_family,1952,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/2723-Cedric-Ave_Pittsburgh_PA_15226_M40098-91976
+2239 Romine St,Pittsburgh,205000.0,single_family,1953,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/2239-Romine-St_Pittsburgh_PA_15226_M46794-89762
+339 Fernhill Ave,Pittsburgh,179000.0,single_family,1913,implausibly_cheap,https://www.realtor.com/realestateandhomes-detail/339-Fernhill-Ave_Pittsburgh_PA_15226_M36582-28500
+2906 Jameson Dr,Pittsburgh,204999.0,single_family,1955,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/2906-Jameson-Dr_Pittsburgh_PA_15226_M47528-88445
+2805 Neeld Ave,Pittsburgh,325000.0,multi_family,1925,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/2805-Neeld-Ave_Pittsburgh_PA_15216_M49727-55029
+1802 New Haven Ave,Dormont,329900.0,single_family,1910,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/1802-New-Haven-Ave_Pittsburgh_PA_15216_M30743-95360
+1305 Methyl St,Pittsburgh,265000.0,multi_family,1920,implausibly_cheap,https://www.realtor.com/realestateandhomes-detail/1305-Methyl-St_Pittsburgh_PA_15216_M42694-33002
+215 Shaler St,Pittsburgh,225000.0,single_family,1900,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/215-Shaler-St_Pittsburgh_PA_15211_M41799-88962
+155 Hallock St,Pittsburgh,215000.0,single_family,1910,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/155-Hallock-St_Pittsburgh_PA_15211_M33355-56034
+58 Greenbush St,Pittsburgh,160000.0,single_family,1905,implausibly_cheap,https://www.realtor.com/realestateandhomes-detail/58-Greenbush-St_Pittsburgh_PA_15211_M39341-31018
+433 Augusta St,Pittsburgh,240000.0,single_family,1940,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/433-Augusta-St_Pittsburgh_PA_15211_M45215-19401
+245-247 Natchez St,Pittsburgh,299000.0,multi_family,1910,implausibly_cheap,https://www.realtor.com/realestateandhomes-detail/245-247-Natchez-St_Pittsburgh_PA_15211_M97258-49341
+1110 Virginia Ave,Pittsburgh,205000.0,single_family,1920,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/1110-Virginia-Ave_Pittsburgh_PA_15211_M31905-00507
+124 Maple Ter,Pittsburgh,193590.0,single_family,1902,pattern:auction,https://www.realtor.com/realestateandhomes-detail/124-Maple-Ter_Pittsburgh_PA_15211_M46115-18578
+3911 Brandon Rd,Pittsburgh,247900.0,single_family,1960,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/3911-Brandon-Rd_Pittsburgh_PA_15212_M32437-31803
+1238 Superior Ave,Pittsburgh,185000.0,single_family,1904,implausibly_cheap,https://www.realtor.com/realestateandhomes-detail/1238-Superior-Ave_Pittsburgh_PA_15212_M49636-07203
+1850 Kleber St,Pittsburgh,199000.0,single_family,1956,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/1850-Kleber-St_Pittsburgh_PA_15212_M38313-31922
+1723 Lowrie St,Pittsburgh,175000.0,single_family,1906,implausibly_cheap,https://www.realtor.com/realestateandhomes-detail/1723-Lowrie-St_Pittsburgh_PA_15212_M98538-07669
+1428 Loraine St,Pittsburgh,429900.0,single_family,1910,foreclosure,https://www.realtor.com/realestateandhomes-detail/1428-Loraine-St_Pittsburgh_PA_15212_M41896-18799
+1711 Warren St,Pittsburgh,205000.0,single_family,1900,pattern:land trust,https://www.realtor.com/realestateandhomes-detail/1711-Warren-St_Pittsburgh_PA_15212_M40678-70965
+824 California Ave,Pittsburgh,169900.0,single_family,1900,implausibly_cheap,https://www.realtor.com/realestateandhomes-detail/824-California-Ave_Allegheny_PA_15212_M49735-34311
+1626 Hybla St,Pittsburgh,230000.0,single_family,1957,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/1626-Hybla-St_Pittsburgh_PA_15212_M34481-73713
+12 Luty Ave,Pittsburgh,215000.0,single_family,1901,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/12-Luty-Ave_Pittsburgh_PA_15212_M38802-48989
+3422-3424 Fleming Ave,Pittsburgh,175000.0,multi_family,1910,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/3422-3424-Fleming-Ave_Pittsburgh_PA_15212_M97198-71911
+853 Spring Garden Ave,Pittsburgh,380000.0,single_family,1900,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/853-Spring-Way_Pittsburgh_PA_15215_M96302-38423
+3654 Perrysville Ave,Pittsburgh,189000.0,multi_family,1900,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/3654-Perrysville-Ave_Pittsburgh_PA_15214_M95214-60089
+2329 Hazelton St,Pittsburgh,179900.0,single_family,1910,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/2329-Hazelton-St_Pittsburgh_PA_15214_M38855-04741
+125 Hawkins Ave,Pittsburgh,205000.0,single_family,1920,pattern:land trust,https://www.realtor.com/realestateandhomes-detail/125-Hawkins-Ave_Pittsburgh_PA_15214_M33637-18906
+1623 Lanark St,Pittsburgh,197500.0,single_family,1900,pattern:land trust,https://www.realtor.com/realestateandhomes-detail/1623-Lanark-St_Pittsburgh_PA_15214_M93042-08925
+322 Bascom Ave,Pittsburgh,249990.0,single_family,1950,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/322-Bascom-Ave_Pittsburgh_PA_15214_M43187-32695
+101 Hazlett St,Pittsburgh,199900.0,multi_family,1950,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/101-Hazlett-St_Pittsburgh_PA_15214_M95844-79329
+311 Elsdon St,Pittsburgh,180000.0,single_family,1910,pattern:land trust,https://www.realtor.com/realestateandhomes-detail/311-Elsdon-St_Pittsburgh_PA_15214_M37728-55391
+3884 East St,Pittsburgh,210000.0,multi_family,1930,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/3884-East-St_Pittsburgh_PA_15214_M45514-99623
+434 Maline St,Pittsburgh,150000.0,single_family,1920,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/434-Maline-St_Pittsburgh_PA_15214_M36835-31556
+282 Plummer Ave,Emsworth,190000.0,single_family,1920,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/282-Plummer-Ave_Pittsburgh_PA_15202_M32163-84593
+30 E Orchard Ave,Pittsburgh,160000.0,single_family,1920,implausibly_cheap,https://www.realtor.com/realestateandhomes-detail/30-E-Orchard-Ave_Pittsburgh_PA_15202_M41032-98281
+1027 Hamilton Ave,Avalon,295000.0,single_family,1919,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/1027-Hamilton-Ave_Pittsburgh_PA_15202_M46192-62924
+1 Lawson Ave,Crafton,255500.0,single_family,1915,foreclosure,https://www.realtor.com/realestateandhomes-detail/1-Lawson-Ave_Pittsburgh_PA_15205_M31066-15144
+27 Richmond St,Crafton,275000.0,multi_family,1925,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/27-Richmond-St_Pittsburgh_PA_15205_M35887-79425
+31 Stowe St,Ingram,245000.0,single_family,1920,foreclosure,https://www.realtor.com/realestateandhomes-detail/31-Stowe-St_Pittsburgh_PA_15205_M47355-49632
+1346 Kinmount St,Pittsburgh,222500.0,single_family,1956,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/1346-Kinmount-St_Pittsburgh_PA_15205_M39008-28013
+128 Dinsmore Ave,Crafton,165000.0,single_family,1900,implausibly_cheap,https://www.realtor.com/realestateandhomes-detail/128-Dinsmore-Ave_Pittsburgh_PA_15205_M30591-62731
+4 1/2 Barrington Dr,Pittsburgh,349900.0,single_family,1990,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/4-12-Barrington-Dr_Pittsburgh_PA_15209_M33755-16497
+118 Marzolf Road Ext,Pittsburgh,279900.0,single_family,1966,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/118-Marzolf-Road-Ext_Pittsburgh_PA_15209_M40068-01563
+17 Earlswood Ave,Mount Lebanon municipality,229900.0,single_family,1952,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/17-Earlswood-Ave_Pittsburgh_PA_15228_M34554-04617
+218 Birch Ave,Mount Lebanon municipality,419900.0,single_family,1930,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/218-Birch-Ave_Pittsburgh_PA_15228_M49565-02034
+473 Sleepy Hollow Rd,Mount Lebanon municipality,324900.0,single_family,1953,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/473-Sleepy-Hollow-Rd_Pittsburgh_PA_15228_M31824-52470
