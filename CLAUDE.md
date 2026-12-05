@@ -9,3 +9,4 @@ Conventions for any agent working here:
 - Config and all assumptions: `config.json` (Dallas) or `config_pittsburgh.json`. Secrets: `.env` (gitignored; never print or commit). Cached API responses: `cache/` (gitignored).
 - API credits cost money and belong to whoever's key is in `.env`. Check `.request_budget.json` (vendor-reported usage) and state the cost before any live call.
 - Tests: `python3 -I -m unittest discover -s tests`. Stdlib plus `requests` only. Commit and push only when the user asks.
+- This repo is PUBLIC. Never commit credentials or personal information (keys, signed URLs, `.env`, `cache/`, personal emails, phones, addresses). Scan the staged diff before every commit, use the GitHub noreply author email, and ask if anything looks personal. See "Privacy" in `SKILL.md`.
