@@ -14,7 +14,7 @@ Two markets ship ready to run:
 1. Python 3.10+ with `requests` (`pip install -r requirements.txt`). Node is optional (one test checks the calculator's JavaScript).
 2. Copy `.env.example` to `.env` and fill in:
    - `REALTYAPI_API_KEY`: your own key from realtyapi.io. Every API call costs 1 credit; see "Cost" below.
-   - `EMAIL_TO` plus either `RESEND_API_KEY` or `SMTP_HOST`/`SMTP_USER`/`SMTP_PASSWORD` (Gmail: smtp.gmail.com, port 587, a 16-letter app password). Only needed to email reports.
+   - Email (only needed to send reports): `EMAIL_TO` plus Gmail SMTP, `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, `SMTP_USER` (your Gmail address) and `SMTP_PASSWORD` (a 16-letter app password from myaccount.google.com/apppasswords; needs 2-Step Verification, and your normal password will not work). Resend (`RESEND_API_KEY`) also works and takes priority if set.
    `.env` is gitignored: never commit it.
 3. `python3 -I -m unittest discover -s tests` should pass.
 4. After your first run of a new market, cache its supermarkets/hospitals/freeways once (free): `python3 -I tools/fetch_poi.py --config config_pittsburgh.json`.
