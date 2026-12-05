@@ -11,6 +11,8 @@ sys.path.insert(0, str(ROOT))
 
 from src.breakdown import cash_flow_lines, explorer_inputs, render_breakdown_html
 from src.explorer import PAGE, render_explorer
+
+JS_FLAG = 'document.documentElement.classList.add("js");'
 from src.financials import score_candidate
 
 CFG = json.loads((ROOT / "config_pittsburgh.json").read_text())
@@ -63,9 +65,16 @@ class TestExplorer(unittest.TestCase):
         self.assertEqual([h["address"] for h in homes], ["3626-3628 Perrysville Ave", "Other St"])
         self.assertTrue(homes[0]["requested"])
 
+    def test_page_reads_without_scripts(self):
+        page = render_explorer([scored()], [], CFG)
+        static = page.split('<div id="static">')[1].split('<div class="grid live">')[0]
+        self.assertIn("3626-3628 Perrysville Ave", static)
+        self.assertIn(f'{scored()["monthly_cash_flow"]:,.0f}'.lstrip("-"), static)
+        self.assertIn("Open in", static)
+
     @unittest.skipUnless(shutil.which("node"), "node not installed")
     def test_javascript_matches_python(self):
-        script = PAGE.split("<script>")[1].split("let cur=")[0].replace("__DATA__", "[]")
+        script = PAGE.split("<script>")[1].split("let cur=")[0].replace("__DATA__", "[]").replace(JS_FLAG, "")
         for change in ({}, {"rate_pct": 6.0, "rent": 3000}, {"tax_follows_price": True, "price": 250000, "management_flat": 120, "management_pct": 0}):
             inputs = {**explorer_inputs(scored(), CFG), **change}
             js = script + f"\nconst r = compute({json.dumps(inputs)}); console.log(JSON.stringify([r.cf, r.cap, r.coc, r.noi]));"
@@ -78,7 +87,7 @@ class TestExplorer(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("node"), "node not installed")
     def test_javascript_breakeven_price_zeroes_cash_flow(self):
-        script = PAGE.split("<script>")[1].split("let cur=")[0].replace("__DATA__", "[]")
+        script = PAGE.split("<script>")[1].split("let cur=")[0].replace("__DATA__", "[]").replace(JS_FLAG, "")
         for follows in (False, True):
             inputs = {**explorer_inputs(scored(), CFG), "tax_follows_price": follows}
             js = script + f"""

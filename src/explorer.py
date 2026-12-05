@@ -4,7 +4,7 @@ import datetime
 import html
 import json
 
-from src.breakdown import explorer_inputs
+from src.breakdown import cash_flow_lines, explorer_inputs
 
 PAGE = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deal Explorer</title>
@@ -30,12 +30,15 @@ tr.t td{font-weight:700}td.note{color:var(--muted);font-size:13px}.neg{color:var
 .bar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:12px;flex-wrap:wrap}
 .btn{background:var(--chip);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;font-size:14px}
 .note{font-size:13px;color:var(--muted)}
+.live{display:none}.js .live{display:grid}.js #static{display:none}#static .card{margin-bottom:12px}#static h2{font-size:17px;margin:0 0 2px}
 </style></head><body><div class="wrap">
 <h1>Deal Explorer</h1><div class="sub">__SUBTITLE__</div>
-<div class="grid"><div class="card list" id="list"></div><div class="card" id="detail"></div></div>
+<div id="static"><p class="note">This preview cannot run the calculator. To drag the numbers, open this file in a browser (Safari or Chrome: share, then "Open in"). Every home's cash flow at the report's assumptions:</p>__STATIC__</div>
+<div class="grid live"><div class="card list" id="list"></div><div class="card" id="detail"></div></div>
 <p class="note">Same formulas as the emailed report. Starting values are the report's assumptions; dragging changes only this page. Rent is an estimate unless noted.</p>
 </div>
 <script>
+document.documentElement.classList.add("js");
 const HOMES = __DATA__;
 const SLIDERS = [
   ["rent","Rent / month",v=>[Math.round(v*0.6),Math.round(v*1.4),25],"$"],
@@ -120,10 +123,25 @@ def home_entry(c, cfg, requested=False):
             "notes": notes, "requested": requested, "inputs": explorer_inputs(c, cfg)}
 
 
+def static_card(h):
+    """The same breakdown as plain HTML, for viewers that never run scripts (phone attachment previews)."""
+    e = html.escape
+    rent, expenses, noi, mortgage, cash_flow, s = cash_flow_lines(h["inputs"])
+    money = lambda x: f'{"-" if x < 0 else ""}${abs(x):,.0f}'
+    rows = [("Rent", rent, h["rent_note"], True)] + [(f"− {label}", -v, "", False) for label, v in expenses if v] + [
+        ("Net operating income", noi, f'cap rate {s["cap_rate_pct"]:.1f}%', True), ("− Mortgage", -mortgage, f'{h["inputs"]["rate_pct"]:g}%, {h["inputs"]["down_pct"]:g}% down', False),
+        ("Cash flow", cash_flow, f'cash-on-cash {s["cash_on_cash_pct"]:+.1f}%; zero at {money(round(s["breakeven_price"], -3))}', True)]
+    body = "".join(f'<tr class="{"t" if bold else ""}"><td>{e(label)}</td><td class="n{" neg" if v < 0 and bold else ""}">{money(v)}</td><td class="note">{e(note)}</td></tr>'
+                   for label, v, note, bold in rows)
+    tag = '<span class="tag">requested</span>' if h["requested"] else ""
+    return (f'<div class="card"><h2>{e(h["address"])}{tag}</h2><div class="note">{e(h["area"])} · {money(h["inputs"]["price"])} · {e(h["facts"])}</div>'
+            f'<table>{body}</table></div>')
+
+
 def render_explorer(shortlist, requested, cfg):
     """`requested` homes (the operator asked for their breakdown) come first, then the shortlist without duplicates."""
     seen = {c.get("property_id") for c in requested}
     homes = [home_entry(c, cfg, True) for c in requested] + [home_entry(c, cfg) for c in shortlist if not c.get("property_id") or c.get("property_id") not in seen]
     data = json.dumps(homes).replace("</", "<\\/")
     subtitle = html.escape(f"Deal screen {datetime.date.today().isoformat()}: {len(homes)} homes. Pick one, then drag any assumption.")
-    return PAGE.replace("__DATA__", data).replace("__SUBTITLE__", subtitle)
+    return PAGE.replace("__DATA__", data).replace("__SUBTITLE__", subtitle).replace("__STATIC__", "".join(static_card(h) for h in homes))
