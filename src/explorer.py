@@ -1,10 +1,13 @@
 """Standalone interactive page (an email attachment, opened in a browser): pick a home, see its full monthly cash flow, and drag the
 assumptions. Emails cannot run scripts, so this travels as a file; it needs no network. The JavaScript repeats `breakdown.cash_flow_lines`."""
+import base64
 import datetime
 import html
 import json
 
 from src.breakdown import cash_flow_lines, explorer_inputs
+from src.candidates import type_label
+from src.report import map_html, map_pins
 
 PAGE = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deal Explorer</title>
@@ -32,7 +35,7 @@ tr.t td{font-weight:700}td.note{color:var(--muted);font-size:13px}.neg{color:var
 .note{font-size:13px;color:var(--muted)}
 .live{display:none}.js .live{display:grid}.js #static{display:none}#static .card{margin-bottom:12px}#static h2{font-size:17px;margin:0 0 2px}
 </style></head><body><div class="wrap">
-<h1>Deal Explorer</h1><div class="sub">__SUBTITLE__</div>
+<h1>Deal Explorer</h1><div class="sub">__SUBTITLE__</div>__MAP__
 <div id="static"><p class="note">This preview cannot run the calculator. To drag the numbers, open this file in a browser (Safari or Chrome: share, then "Open in"). Every home's cash flow at the report's assumptions:</p>__STATIC__</div>
 <div class="grid live"><div class="card list" id="list"></div><div class="card" id="detail"></div></div>
 <p class="note">Same formulas as the emailed report. Starting values are the report's assumptions; dragging changes only this page. Rent is an estimate unless noted.</p>
@@ -114,11 +117,11 @@ renderList();renderDetail();
 
 def home_entry(c, cfg, requested=False):
     beds = f'{c["beds"]:.0f} bd' if c.get("beds") else ""
-    units = f'{c["units"]} units' if (c.get("units") or 1) > 1 else ""
-    facts = " · ".join(x for x in (beds, units, f'{c["sqft"]:,.0f} sqft' if c.get("sqft") else "", f'built {c["year_built"]}') if x)
+    facts = " · ".join(x for x in (type_label(c), beds, f'{c["sqft"]:,.0f} sqft' if c.get("sqft") else "", f'built {c["year_built"]}') if x)
     rent_note = c.get("rent_note") or (f'model estimate, range ${c["rent_low"]:,}-${c["rent_high"]:,}' if c.get("rent_low") else "estimate")
+    fixed_bill = cfg.get("tax_actual_rules", {}).get("bill_carries_over") and not c.get("tax_floored")
     notes = f'Tax: {c.get("tax_source", "")}. ' + ("Price changes leave the tax bill as is (the county does not reassess at sale)."
-                                                   if cfg.get("tax_actual_rules", {}).get("bill_carries_over") else "Tax scales with price (reassessed at sale).")
+                                                   if fixed_bill else "Tax scales with price.")
     return {"address": c["address"], "area": c["city"], "url": c.get("url") or "#", "facts": facts, "rent_note": rent_note,
             "notes": notes, "requested": requested, "inputs": explorer_inputs(c, cfg)}
 
@@ -138,10 +141,10 @@ def static_card(h):
             f'<table>{body}</table></div>')
 
 
-def render_explorer(shortlist, requested, cfg):
+def render_explorer(shortlist, requested, cfg, map_png=None):
     """`requested` homes (the operator asked for their breakdown) come first, then the shortlist without duplicates."""
     seen = {c.get("property_id") for c in requested}
     homes = [home_entry(c, cfg, True) for c in requested] + [home_entry(c, cfg) for c in shortlist if not c.get("property_id") or c.get("property_id") not in seen]
     data = json.dumps(homes).replace("</", "<\\/")
     subtitle = html.escape(f"Deal screen {datetime.date.today().isoformat()}: {len(homes)} homes. Pick one, then drag any assumption.")
-    return PAGE.replace("__DATA__", data).replace("__SUBTITLE__", subtitle).replace("__STATIC__", "".join(static_card(h) for h in homes))
+    return PAGE.replace("__DATA__", data).replace("__SUBTITLE__", subtitle).replace("__MAP__", map_html(map_pins(shortlist, requested), "data:image/png;base64," + base64.b64encode(map_png).decode()) if map_png else "").replace("__STATIC__", "".join(static_card(h) for h in homes))

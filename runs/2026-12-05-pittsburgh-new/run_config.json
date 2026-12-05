@@ -1,0 +1,242 @@
+{
+  "run_at": "2026-12-05T20:22:51",
+  "funnel": "66 unique listings, 54 passed screening, 40 distinct neighborhoods (homes within 0.4 mi in one school district count once), 30 neighborhoods checked against real tax/HOA (the rest were ruled out: even with the lowest believable tax and no HOA, none could beat the #12 pick)",
+  "_comment": "Pittsburgh new builds (2015+), city zips plus 8 new-construction suburbs, $200k-650k, townhouses included. For comparison with config_pittsburgh.json (owner request 2026-12-05).",
+  "region": "PA",
+  "cities": [
+    "Pittsburgh, PA 15201",
+    "Pittsburgh, PA 15224",
+    "Pittsburgh, PA 15213",
+    "Pittsburgh, PA 15217",
+    "Pittsburgh, PA 15207",
+    "Pittsburgh, PA 15210",
+    "Pittsburgh, PA 15226",
+    "Pittsburgh, PA 15216",
+    "Pittsburgh, PA 15211",
+    "Pittsburgh, PA 15212",
+    "Pittsburgh, PA 15214",
+    "Pittsburgh, PA 15202",
+    "Pittsburgh, PA 15205",
+    "Pittsburgh, PA 15209",
+    "Pittsburgh, PA 15228",
+    "Cranberry Township, PA 16066",
+    "Wexford, PA 15090",
+    "Coraopolis, PA 15108",
+    "Bridgeville, PA 15017",
+    "Pittsburgh, PA 15237",
+    "Gibsonia, PA 15044",
+    "Pittsburgh, PA 15239",
+    "Monroeville, PA 15146"
+  ],
+  "allowed_zips": [
+    "15201",
+    "15224",
+    "15213",
+    "15217",
+    "15207",
+    "15210",
+    "15226",
+    "15216",
+    "15211",
+    "15212",
+    "15214",
+    "15202",
+    "15205",
+    "15209",
+    "15228",
+    "16066",
+    "15090",
+    "15108",
+    "15017",
+    "15237",
+    "15044",
+    "15239",
+    "15146"
+  ],
+  "zip_labels": {
+    "15201": "Lawrenceville",
+    "15224": "Bloomfield",
+    "15213": "Oakland",
+    "15217": "Squirrel Hill/Greenfield",
+    "15207": "Greenfield/Hazelwood",
+    "15210": "Carrick/Knoxville",
+    "15226": "Brookline",
+    "15216": "Beechview/Dormont",
+    "15211": "Mt Washington",
+    "15212": "North Side/Brighton Heights/Troy Hill",
+    "15214": "Observatory Hill/Perry North",
+    "15202": "Bellevue/Avalon",
+    "15205": "Crafton/Ingram",
+    "15209": "Millvale/Shaler",
+    "15228": "Mt Lebanon",
+    "16066": "Cranberry Twp",
+    "15090": "Wexford/Pine",
+    "15108": "Moon Twp",
+    "15017": "Bridgeville/South Fayette",
+    "15237": "Ross/McKnight",
+    "15044": "Gibsonia/Richland",
+    "15239": "Plum",
+    "15146": "Monroeville"
+  },
+  "filters": {
+    "min_price": 200000,
+    "max_price": 650000,
+    "min_year_built": 2015,
+    "property_types": "House,Townhome,Multi_Family",
+    "max_units": 4,
+    "max_pages_per_city": 3,
+    "min_beds": 2,
+    "min_price_per_sqft_ratio": 0.55,
+    "exclude_foreclosures": true,
+    "allowed_types": [
+      "single_family",
+      "multi_family",
+      "townhomes"
+    ]
+  },
+  "exclude_description_patterns": [
+    "auction",
+    "opening bid",
+    "cash only",
+    "cash buyers only",
+    "cash or rehab",
+    "fire damage",
+    "condemned",
+    "structural issue",
+    "gut rehab",
+    "full rehab",
+    "needs a full",
+    "tear down",
+    "teardown",
+    "vacant land",
+    "land only",
+    "55+",
+    "55 and over",
+    "55 and older",
+    "age-restricted",
+    "age restricted",
+    "no showings",
+    "do not disturb occupants",
+    "do not trespass",
+    "land trust",
+    "income restrictions",
+    "income-restricted",
+    "resale restrictions"
+  ],
+  "assumptions": {
+    "down_payment_pct": 25.0,
+    "loan_term_years": 30,
+    "interest_rate_pct": 7.5,
+    "closing_cost_pct": 4.0,
+    "vacancy_rate_pct": 7.0,
+    "maintenance_rate_pct": 12.0,
+    "property_tax_rate_pct": 1.8,
+    "property_tax_rate_pct_by_city": {
+      "Pittsburgh": 1.2
+    },
+    "hoa_default_monthly": 50,
+    "owner_utilities_per_unit_monthly": 125,
+    "management_fee": {
+      "type": "percent",
+      "value": 10
+    },
+    "maintenance_by_age": [
+      {
+        "max_age": 30,
+        "rate_pct": 8.0
+      },
+      {
+        "max_age": 70,
+        "rate_pct": 12.0
+      },
+      {
+        "max_age": null,
+        "rate_pct": 15.0
+      }
+    ],
+    "home_insurance": {
+      "type": "percent",
+      "value": 0.5
+    }
+  },
+  "rent": {
+    "property_types": null,
+    "min_year_built": null,
+    "fetch_cities": [
+      "Pittsburgh, PA 15201",
+      "Pittsburgh, PA 15224",
+      "Pittsburgh, PA 15213",
+      "Pittsburgh, PA 15217",
+      "Pittsburgh, PA 15207",
+      "Pittsburgh, PA 15210",
+      "Pittsburgh, PA 15226",
+      "Pittsburgh, PA 15216",
+      "Pittsburgh, PA 15211",
+      "Pittsburgh, PA 15212",
+      "Pittsburgh, PA 15214",
+      "Pittsburgh, PA 15202",
+      "Pittsburgh, PA 15205",
+      "Pittsburgh, PA 15209",
+      "Pittsburgh, PA 15228",
+      "Cranberry Township, PA 16066",
+      "Wexford, PA 15090",
+      "Coraopolis, PA 15108",
+      "Bridgeville, PA 15017",
+      "Pittsburgh, PA 15237",
+      "Gibsonia, PA 15044",
+      "Pittsburgh, PA 15239",
+      "Monroeville, PA 15146"
+    ],
+    "max_days_on_market": 90,
+    "spatial": {
+      "bandwidth_miles": 0.25,
+      "shrink": 1.0
+    },
+    "local": {
+      "targets": 15,
+      "cluster_radius_miles": 0.75,
+      "search_radius_miles": 1.0,
+      "max_calls": 8,
+      "cover_miles": 0.75
+    },
+    "model": {
+      "use_value": false,
+      "robust": true,
+      "band_scale": 1.08
+    },
+    "in_place_weight": 0.6,
+    "multi_unit_factor": 0.7,
+    "typical_error_pct": 13,
+    "own_ask_weight": 0.75
+  },
+  "shortlist_size": 12,
+  "tax_actual_rules": {
+    "min_credible_rate_pct": 0.5,
+    "max_year_built": 2026,
+    "bill_carries_over": true,
+    "min_rate_after_sale_pct": 1.3
+  },
+  "stress": {
+    "vacancy_rate_pct": 10.0
+  },
+  "cache_ttl_days": {
+    "sale": 1,
+    "rent": 30,
+    "details": 180
+  },
+  "detail_check": {
+    "min": 12,
+    "max": 40
+  },
+  "ranking": {
+    "metric": "cash_on_cash_pct",
+    "max_per_city": 3,
+    "cap_by": "zip"
+  },
+  "neighborhood": {
+    "radius_miles": 0.4
+  },
+  "poi_file": "cache/osm_poi_pittsburgh_new.json",
+  "also_allow_places": [],
+  "detail_properties": []
+}

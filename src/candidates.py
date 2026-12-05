@@ -220,6 +220,18 @@ def unit_count(listing):
     return next((n for n, pattern in UNIT_PATTERNS if pattern.search(listing.get("description") or "")), None)
 
 
+TYPE_NAMES = {"single_family": "Single family", "townhomes": "Townhouse", "condos": "Condo", "condo_townhome_rowhome_coop": "Condo/townhouse"}
+UNIT_NAMES = {2: "Duplex", 3: "Triplex", 4: "Fourplex"}
+
+
+def type_label(listing):
+    """'Single family', 'Duplex', 'Triplex', 'Fourplex', 'Townhouse'...; 'Multi-family' when the listing never says how many units."""
+    kind = listing.get("property_type")
+    if kind == "multi_family":
+        return UNIT_NAMES.get(listing.get("units") or unit_count(listing), "Multi-family")
+    return TYPE_NAMES.get(kind, (kind or "home").replace("_", " ").capitalize())
+
+
 def is_small_multi(listing, max_units=2):
     """A multi-family listing we can underwrite: a duplex by the original strict test when `max_units` is 2 (Dallas), otherwise any building
     whose description names 2 to `max_units` units (Pittsburgh's stock is full of up/down duplexes, triplexes and fourplexes)."""
@@ -325,11 +337,17 @@ def extract_detail_facts(detail_json):
             tax_rate = round(tax / assessed * 100, 3)
             break
     return {"hoa_monthly": hoa, "tax_rate_pct": tax_rate, "annual_tax": annual_tax_amount(detail), "in_place_rent": in_place_rent(detail),
-            **history_facts(detail)}
+            "units": detail_units(detail), **history_facts(detail)}
 
 
 UNIT_RENT_RE = re.compile(r"Unit \d+ Total Actual Rent:\s*\$?([\d,.]+)")
 UNITS_RE = re.compile(r"Number of Units:\s*(\d+)")
+
+
+def detail_units(detail):
+    """The MLS 'Number of Units', which beats the count read from the description (133-135 Bausman: '3-unit plus a studio' is 4)."""
+    texts = [t for section in detail.get("details_sections") or [] for t in section.get("text") or []]
+    return next((int(m.group(1)) for t in texts for m in [UNITS_RE.search(t)] if m), None)
 
 
 def in_place_rent(detail):
@@ -337,7 +355,7 @@ def in_place_rent(detail):
     a partly vacant building's rent roll would understate it."""
     texts = [t for section in detail.get("details_sections") or [] for t in section.get("text") or []]
     rents = [_to_number(m.group(1).replace(",", "")) for t in texts for m in [UNIT_RENT_RE.search(t)] if m]
-    units = next((int(m.group(1)) for t in texts for m in [UNITS_RE.search(t)] if m), None)
+    units = detail_units(detail)
     rents = [r for r in rents if r]
     return sum(rents) if rents and units and len(rents) == units else None
 

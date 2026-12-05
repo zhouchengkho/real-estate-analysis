@@ -96,7 +96,7 @@
     "loan_term_years": 30,
     "interest_rate_pct": 7.5,
     "closing_cost_pct": 4.0,
-    "vacancy_rate_pct": 5.0,
+    "vacancy_rate_pct": 7.0,
     "maintenance_rate_pct": 12.0,
     "property_tax_rate_pct": 1.3,
     "property_tax_rate_pct_by_city": {
@@ -106,7 +106,7 @@
     "owner_utilities_per_unit_monthly": 125,
     "management_fee": {
       "type": "percent",
-      "value": 8
+      "value": 10
     },
     "maintenance_by_age": [
       {
@@ -119,12 +119,12 @@
       },
       {
         "max_age": null,
-        "rate_pct": 15.0
+        "rate_pct": 18.0
       }
     ],
     "home_insurance": {
-      "type": "percent",
-      "value": 0.5
+      "type": "flat",
+      "value": 110
     }
   },
   "rent": {
@@ -166,16 +166,18 @@
     },
     "in_place_weight": 0.6,
     "multi_unit_factor": 0.7,
-    "typical_error_pct": 15
+    "typical_error_pct": 13,
+    "own_ask_weight": 0.75
   },
   "shortlist_size": 12,
   "tax_actual_rules": {
     "min_credible_rate_pct": 0.5,
     "max_year_built": 2026,
-    "bill_carries_over": true
+    "bill_carries_over": true,
+    "min_rate_after_sale_pct": 1.3
   },
   "stress": {
-    "vacancy_rate_pct": 8.0
+    "vacancy_rate_pct": 10.0
   },
   "cache_ttl_days": {
     "sale": 1,
@@ -194,6 +196,7 @@
   "neighborhood": {
     "radius_miles": 0.4
   },
+  "poi_file": "cache/osm_poi_pittsburgh.json",
   "also_allow_places": [],
   "detail_properties": [
     {

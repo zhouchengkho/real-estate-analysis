@@ -154,6 +154,33 @@ def score_with_stress(listing, rents, cfg, tax_rate_pct, hoa_monthly):
             "rent_low": round(rent_low), "rent_high": round(rent_high)}
 
 
+def tax_floor(rate, source, rules):
+    """(rate, source, floored). `tax_actual_rules.min_rate_after_sale_pct` is the least a buyer should expect to pay: in Allegheny County the
+    current bill reflects 2012 values, but a school-district appeal after a sale, or the court-ordered 2027 reassessment, moves it toward
+    millage x common level ratio x price (about 2.66% x 49.3% = 1.3%)."""
+    floor = rules.get("min_rate_after_sale_pct")
+    if floor and rate < floor:
+        return floor, f"expected after a sale; current bill {rate:.2f}%" + (f", {source}" if source else ""), True
+    return rate, source, False
+
+
+def cached_local_comps(caller, region, known):
+    """(search centers, new comps) from every unexpired local rent search in the cache, keeping only rentals in `region` (a state code): the
+    cache holds every market's searches, and Texas rentals once made up 23% of Pittsburgh's comps. Adds the new ids to `known`."""
+    centers, comps = [], []
+    for label in caller.fresh_labels("rentlocal_", "rent"):
+        match = LOCAL_LABEL.match(label)
+        found = [c for c in usable_comps([parse_rent_comp(r) for r in caller.read(label).get("searchResults", [])]) if c.get("state") == region] if match else []
+        if not found:
+            continue
+        centers.append((float(match.group(1)), float(match.group(2))))
+        for comp in found:
+            if comp["property_id"] not in known:
+                known.add(comp["property_id"])
+                comps.append(comp)
+    return centers, comps
+
+
 def requested_breakdowns(asks, final, prelim, screened_out, model, cfg, get_facts, rescore, prelim_row):
     """Homes the operator asked to see in full (`detail_properties`: [{"property_id", optional "rent" and "rent_note"}]), scored like any
     other home whether or not they made the shortlist; screened-out listings too, since the operator chose them. A stated `rent` (e.g. the
@@ -228,6 +255,7 @@ def main():
             listing, max_price=f["max_price"], min_year_built=f["min_year_built"], max_year_built=f.get("max_year_built"),
             exclude_patterns=cfg["exclude_description_patterns"], min_beds=f["min_beds"], allowed_cities=allowed_cities, cheap_ids=cheap_ids,
             exclude_foreclosures=f.get("exclude_foreclosures", True), min_price=f.get("min_price"), allowed_zips=allowed_zips, max_units=max_units,
+            allowed_types=tuple(f.get("allowed_types", ("single_family", "multi_family"))),
         )
         units = unit_count(listing)
         owner_utilities = (units or 2) * a.get("owner_utilities_per_unit_monthly", 0) if listing["property_type"] == "multi_family" else 0
@@ -250,14 +278,16 @@ def main():
             # high (Pittsburgh: median 1.43x over 11 buildings), so `rent.multi_unit_factor` scales it back. Dallas leaves it at 1.
             rents = tuple(r * cfg["rent"].get("multi_unit_factor", 1.0) for r in rents)
         # The same house is also listed for rent: its own asking rent is better evidence than the model. Weighted by inverse variance
-        # of the asking-rent noise (~7% SD) against the model's held-out error (~8.7%), i.e. about 0.6 on the ask.
+        # of the asking-rent noise (~7% SD) against the model's held-out error (~8.7%), i.e. about 0.6 on the ask. Pittsburgh's error is
+        # 12.6% (leave-one-out on 109 house comps, 2026-12-05), so `rent.own_ask_weight` is 0.75 there.
         own_ask = asks.get((listing["address"], listing["zip"]))
         if own_ask:
-            factor = math.exp(OWN_ASK_WEIGHT * (math.log(own_ask) - math.log(rents[0])))
+            factor = math.exp(cfg["rent"].get("own_ask_weight", OWN_ASK_WEIGHT) * (math.log(own_ask) - math.log(rents[0])))
             rents = tuple(r * factor for r in rents)
         adjustment, evidence = model.local_adjustment(listing.get("lat"), listing.get("lon"), listing.get("address"))
         assumed, tax_basis = assumed_tax(listing)
         best_tax = min(assumed, rules["min_credible_rate_pct"]) if listing["year_built"] <= rules["max_year_built"] else assumed
+        assumed, best_tax = tax_floor(assumed, "", rules)[0], tax_floor(best_tax, "", rules)[0]
         best_case = score_with_stress(listing, rents, cfg, best_tax, 0)[rank_metric]
         scored = score_with_stress(listing, rents, cfg, assumed, a["hoa_default_monthly"])
         return {**listing, **scored, "rank_score": scored[rank_metric],
@@ -282,17 +312,9 @@ def main():
     if local:
         rent_cfg = cfg["rent"]
         known = {c["property_id"] for c in pooled_comps}
-        centers = []
-        for label in caller.fresh_labels("rentlocal_", "rent"):
-            match = LOCAL_LABEL.match(label)
-            if not match:
-                continue
-            centers.append((float(match.group(1)), float(match.group(2))))
-            for comp in usable_comps([parse_rent_comp(r) for r in caller.read(label).get("searchResults", [])]):
-                if comp["property_id"] not in known:
-                    known.add(comp["property_id"])
-                    pooled_comps.append(comp)
-                    reused += 1
+        centers, extra = cached_local_comps(caller, cfg.get("region", "TX"), known)
+        pooled_comps += extra
+        reused = len(extra)
         prelim = build_prelim(pooled_comps)
         targets = [lead for lead, _ in group_neighborhoods(prelim, cfg["neighborhood"]["radius_miles"]) if lead.get("lat") and lead.get("lon")][: local["targets"]]
         uncovered = [t for t in targets if not any(miles_between(t["lat"], t["lon"], la, lo) <= local["cover_miles"] for la, lo in centers)]
@@ -316,6 +338,8 @@ def main():
 
     def rescore(p, facts):
         assumed, tax_basis = assumed_tax(p)
+        if p["property_type"] == "multi_family" and facts.get("units") and 1 < facts["units"] <= max_units:
+            p = {**p, "units": facts["units"], "owner_utilities_monthly": facts["units"] * a.get("owner_utilities_per_unit_monthly", 0)}
         # Leases in place are evidence of what this building actually rents for, weighted like a home's own rental ask.
         in_place, weight = facts.get("in_place_rent"), cfg["rent"].get("in_place_weight", 0)
         if in_place and weight:
@@ -326,12 +350,13 @@ def main():
         actual_rate = tax_rate_from_facts(facts, p["price"], rules)
         use_actual = bool(actual_rate) and actual_rate >= rules["min_credible_rate_pct"] and p["year_built"] <= rules["max_year_built"]
         hoa_known = facts["hoa_monthly"] is not None
-        scored = score_with_stress(p, (p["estimated_monthly_rent"], p["rent_low"], p["rent_high"]), cfg, actual_rate if use_actual else assumed,
+        tax_rate, tax_source, floored = tax_floor(actual_rate if use_actual else assumed, "actual" if use_actual else tax_basis, rules)
+        scored = score_with_stress(p, (p["estimated_monthly_rent"], p["rent_low"], p["rent_high"]), cfg, tax_rate,
                                    facts["hoa_monthly"] if hoa_known else a["hoa_default_monthly"])
         gap = None if p["is_new_construction"] or not p["realtor_estimate"] else round((p["realtor_estimate"] / p["price"] - 1) * 100, 1)
         loc = facts["location"]
         return {**p, **scored, "rank_score": scored[rank_metric], "schools": loc["schools"], "flood_zone": loc["flood_zone"],
-                "flood_factor": loc["flood_factor"], "tax_source": "actual" if use_actual else tax_basis,
+                "flood_factor": loc["flood_factor"], "tax_source": tax_source, "tax_floored": floored,
                 "hoa_source": "actual" if hoa_known else "assumed", "estimate_gap_pct": gap,
                 "days_listed": days_listed(p["list_date"]), "days_since_first_listed": days_listed(facts.get("first_listed")),
                 "peak_price": facts.get("peak_price"), "assessed_value": facts.get("assessed_value")}
@@ -350,8 +375,10 @@ def main():
                                               cap_by=cfg["ranking"].get("cap_by", "city"))
     final.sort(key=lambda c: c["rank_score"], reverse=True)
     shortlist = top_with_city_cap(final, cfg["shortlist_size"], cfg["ranking"].get("max_per_city"), cfg["ranking"].get("cap_by", "city"))
-    poi_path = PROJECT_ROOT / "cache" / "osm_poi.json"
+    poi_path = PROJECT_ROOT / cfg.get("poi_file", "cache/osm_poi.json")
     poi = json.loads(poi_path.read_text()) if poi_path.exists() else None
+    if poi is None:
+        print(f"No {poi_path.name}: cards will have no distances (run tools/fetch_poi.py --config ...)")
     rent_model = RentModel(pooled_comps, spatial=cfg["rent"].get("spatial"), **cfg["rent"].get("model", {}))
     for c in shortlist:
         if poi and c.get("lat") and c.get("lon"):

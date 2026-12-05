@@ -83,7 +83,7 @@ class TestLocationBlurb(unittest.TestCase):
              "zip_rent_premium_pct": 8.2, "zip": "75078"}
         text = location_blurb(c)
         for piece in ("Denton ISD, nearest rated schools 4/6/4", "1.1 mi to a supermarket", "4.8 to a hospital", "2.3 to a freeway ramp",
-                      "FEMA flood zone X", "75078 rents run +8% versus the corridor"):
+                      "FEMA flood zone X", "75078 rents run +8% versus the market average"):
             self.assertIn(piece, text)
 
     def test_missing_pieces_are_skipped_and_small_zip_premium_is_not_mentioned(self):

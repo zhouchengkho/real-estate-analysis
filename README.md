@@ -17,6 +17,7 @@ Two markets ship ready to run:
    - `EMAIL_TO` plus either `RESEND_API_KEY` or `SMTP_HOST`/`SMTP_USER`/`SMTP_PASSWORD` (Gmail: smtp.gmail.com, port 587, a 16-letter app password). Only needed to email reports.
    `.env` is gitignored: never commit it.
 3. `python3 -I -m unittest discover -s tests` should pass.
+4. After your first run of a new market, cache its supermarkets/hospitals/freeways once (free): `python3 -I tools/fetch_poi.py --config config_pittsburgh.json`.
 
 ## Run
 
@@ -28,7 +29,7 @@ python3 -I src/send_report.py --run runs/<date>-pittsburgh             # sends i
 
 Add `--offline` to any pipeline run to guarantee it spends nothing (it stops if something is not cached).
 
-Each run writes `runs/<date>[-name]/`: `report.md`, `review_facts.md` (generated cautions per home), `shortlist.json`, `explorer.html` (open in a browser: pick a home and drag rent, price, rate, tax, vacancy, repairs, management, utilities), `requested.json`, and CSVs of everything scored and screened out. The email carries one card per home, a line-by-line cash-flow table for any home you asked about, and two attachments: the wide table and the calculator.
+Each run writes `runs/<date>[-name]/`: `report.md`, `review_facts.md` (generated cautions per home), `shortlist.json`, `explorer.html` (open in a browser: pick a home and drag rent, price, rate, tax, vacancy, repairs, management, utilities), `requested.json`, and CSVs of everything scored and screened out. The email opens with a map (each home labelled with its number and street, from OpenStreetMap), then one card per home naming its type (single family, duplex, triplex...), a line-by-line cash-flow table for any home you asked about, and two attachments: the wide table and the calculator.
 
 ## Make it yours
 

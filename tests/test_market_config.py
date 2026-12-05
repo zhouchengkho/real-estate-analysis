@@ -142,5 +142,50 @@ class TestGeoAndConfigs(unittest.TestCase):
         self.assertNotIn("cap_by", cfg["ranking"])
 
 
+class TestCachedLocalComps(unittest.TestCase):
+    def test_other_markets_rentals_are_left_out(self):
+        from src.pipeline import cached_local_comps
+
+        def rental(pid, state):
+            return {"property_id": pid, "list_price": 1800, "sqft": 1200, "beds": 3, "address": {"state_code": state, "latitude": 1, "longitude": 1}}
+
+        class FakeCaller:
+            data = {"rentlocal_40.48_-80.04_1.0": [rental("pa1", "PA")], "rentlocal_33.10_-96.70_1.0": [rental("tx1", "TX")]}
+
+            def fresh_labels(self, prefix, kind):
+                return list(self.data)
+
+            def read(self, label):
+                return {"searchResults": self.data[label]}
+
+        centers, comps = cached_local_comps(FakeCaller(), "PA", set())
+        self.assertEqual([c["property_id"] for c in comps], ["pa1"])
+        self.assertEqual(centers, [(40.48, -80.04)])
+
+
+class TestTaxFloorAndUnits(unittest.TestCase):
+    def test_floor_lifts_a_2012_bill_and_leaves_higher_ones(self):
+        from src.pipeline import tax_floor
+        rules = {"min_rate_after_sale_pct": 1.3}
+        rate, source, floored = tax_floor(0.54, "actual", rules)
+        self.assertEqual((rate, floored), (1.3, True))
+        self.assertIn("0.54%", source)
+        self.assertEqual(tax_floor(1.8, "actual", rules), (1.8, "actual", False))
+        self.assertEqual(tax_floor(0.54, "actual", {}), (0.54, "actual", False))
+
+    def test_floored_tax_follows_price_in_the_calculator(self):
+        from src.breakdown import explorer_inputs
+        cfg = json.loads((ROOT / "config_pittsburgh.json").read_text())
+        home = {"price": 200000, "tax_rate_pct": 1.3, "estimated_monthly_rent": 2000, "rent_low": 1800, "rent_high": 2200, "year_built": 1920,
+                "hoa_monthly": 0, "monthly_cash_flow": 0}
+        self.assertTrue(explorer_inputs({**home, "tax_floored": True}, cfg)["tax_follows_price"])
+        self.assertFalse(explorer_inputs(home, cfg)["tax_follows_price"])
+
+    def test_mls_unit_count(self):
+        from src.candidates import detail_units
+        self.assertEqual(detail_units({"details_sections": [{"text": ["Number of Units: 4"]}]}), 4)
+        self.assertIsNone(detail_units({}))
+
+
 if __name__ == "__main__":
     unittest.main()

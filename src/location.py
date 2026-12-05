@@ -20,7 +20,11 @@ def count_within(points, lat, lon, miles):
 
 
 def location_features(lat, lon, poi):
-    """Distances in miles from a home to things people care about, from cached OpenStreetMap data (tools/fetch_poi.py)."""
+    """Distances in miles from a home to things people care about, from cached OpenStreetMap data (tools/fetch_poi.py).
+    None when the home is outside the data's bounding box or the file is half-fetched: another market's file would give distances of 1,000 miles."""
+    south, west, north, east = map(float, poi.get("bbox", "-90,-180,90,180").split(","))
+    if not (south <= lat <= north and west <= lon <= east) or not all(poi.get(k) for k in ("hospitals", "supermarkets", "freeway", "junctions", "centers")):
+        return None
     return {
         "hospital_mi": nearest_miles(poi["hospitals"], lat, lon),
         "supermarket_mi": nearest_miles(poi["supermarkets"], lat, lon),
@@ -113,5 +117,5 @@ def location_blurb(c):
         parts.append(f"FEMA flood zone {c['flood_zone'].replace(' (unshaded)', '')}")
     premium = c.get("zip_rent_premium_pct")
     if premium is not None and abs(premium) >= 3:
-        parts.append(f"{c.get('zip', 'ZIP')} rents run {premium:+.0f}% versus the corridor for the same house")
+        parts.append(f"{c.get('zip', 'ZIP')} rents run {premium:+.0f}% versus the market average for the same house")
     return "; ".join(parts)

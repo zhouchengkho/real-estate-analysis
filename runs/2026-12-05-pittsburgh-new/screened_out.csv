@@ -1,0 +1,13 @@
+address,city,price,property_type,year_built,excluded_reason,url
+223 N Atlantic Ave,Pittsburgh,225000.0,single_family,2015,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/223-N-Atlantic-Ave_Pittsburgh_PA_15224_M40493-52602
+214 Scenic Ridge Dr,Pittsburgh,384990.0,townhomes,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/214-Scenic-Ridge-Dr_Pittsburgh_PA_15205_M97198-69943
+318 Abacot Way,Cranberry Township,369999.0,townhomes,2024,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/318-Abacot-Way_Cranberry-Township_PA_16066_M91600-66200
+527 Captain Lee Boss Way,Cranberry Township,400000.0,townhomes,2020,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/527-Captain-Lee-Boss-Way_Cranberry-Township_PA_16066_M99897-49557
+113 Hemingway Ln,Coraopolis,554900.0,single_family,2019,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/113-Hemingway-Ln_Coraopolis_PA_15108_M40989-22756
+315 Susquehanna Cir,Moon Township,469990.0,townhomes,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/315-Susquehanna-Cir_Moon-Township_PA_15108_M99718-02392
+313 Susquehanna Cir,Moon Township,471990.0,townhomes,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/313-Susquehanna-Cir_Moon-Township_PA_15108_M95759-30957
+133 Shagbark Way,Coraopolis,369990.0,townhomes,2027,future_year_built,https://www.realtor.com/realestateandhomes-detail/133-Shagbark-Way_Coraopolis_PA_15108_M97726-54317
+208 Grant Ave,McKnight,625000.0,single_family,2026,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/208-Grant-Ave_McKnight_PA_15237_M91717-47075
+206 Grant Ave,McKnight,625000.0,single_family,2026,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/206-Grant-Ave_McKnight_PA_15237_M99638-29287
+8102 Walnut Way,Gibsonia,394900.0,townhomes,2022,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/8102-Walnut-Way_Gibsonia_PA_15044_M95132-00570
+190 Center New Texas Rd,Plum,450000.0,single_family,2020,missing_price_or_sqft,https://www.realtor.com/realestateandhomes-detail/190-Center-New-Texas-Rd_Pittsburgh_PA_15239_M98394-61130

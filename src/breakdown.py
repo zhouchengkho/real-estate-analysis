@@ -3,6 +3,7 @@
 Both use the formulas of `financials.score_candidate`; the explorer's JavaScript repeats them, and tests hold the two Python paths together."""
 import html
 
+from src.candidates import type_label
 from src.financials import insurance_terms, maintenance_rate_pct, management_terms, monthly_mortgage_payment
 
 
@@ -13,7 +14,7 @@ def explorer_inputs(c, cfg):
     mgmt_flat, mgmt_pct = management_terms(a)
     return {
         "price": c["price"], "rent": c["estimated_monthly_rent"], "rent_low": c.get("rent_low"), "rent_high": c.get("rent_high"),
-        "tax_annual": round(c["price"] * c["tax_rate_pct"] / 100), "tax_follows_price": not cfg.get("tax_actual_rules", {}).get("bill_carries_over", False),
+        "tax_annual": round(c["price"] * c["tax_rate_pct"] / 100), "tax_follows_price": bool(c.get("tax_floored")) or not cfg.get("tax_actual_rules", {}).get("bill_carries_over", False),
         "insurance_pct": ins_pct, "insurance_flat": ins_flat, "hoa": c.get("hoa_monthly") or 0, "utilities": c.get("owner_utilities_monthly") or 0,
         "vacancy_pct": a["vacancy_rate_pct"], "maintenance_pct": maintenance_rate_pct(a, c.get("year_built")),
         "management_pct": mgmt_pct, "management_flat": mgmt_flat, "down_pct": a["down_payment_pct"], "rate_pct": a["interest_rate_pct"],
@@ -76,6 +77,6 @@ def render_breakdown_html(c, cfg):
              row("- Mortgage (principal + interest)", -mortgage, f'${s["loan"]:,.0f} at {inputs["rate_pct"]:g}%, {inputs["term_years"]} yr; ${s["principal_month1"]:,.0f} of it is principal in month 1'),
              row("Cash flow", cash_flow, f'cash-on-cash {s["cash_on_cash_pct"]:+.1f}% on ${s["cash_invested"]:,.0f} invested ({inputs["down_pct"]:g}% down + {inputs["closing_pct"]:g}% closing)', True)]
     return (f'<div style="margin:0 0 20px 0;max-width:700px;"><div style="font-size:19px;font-weight:700;margin-bottom:4px;">{e(c["address"])}, {e(c["city"])} '
-            f'&middot; ${c["price"]:,.0f}</div><table style="border-collapse:collapse;font-size:16px;width:100%;">{"".join(rows)}</table>'
+            f'&middot; {e(type_label(c))} &middot; ${c["price"]:,.0f}</div><table style="border-collapse:collapse;font-size:16px;width:100%;">{"".join(rows)}</table>'
             f'<div style="font-size:14px;color:#666;margin-top:4px;">Cash flow is zero at ${s["breakeven_price"]:,.0f}. Worst case (low rent, higher vacancy): '
             f'{"-" if c["stress_cash_flow"] < 0 else ""}${abs(c["stress_cash_flow"]):,.0f}/month.</div></div>')

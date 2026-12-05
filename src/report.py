@@ -1,7 +1,9 @@
 import datetime
 import html
+import re
 
 from src.financials import describe_insurance, describe_maintenance, describe_management
+from src.candidates import type_label
 from src.location import location_blurb
 
 
@@ -126,7 +128,7 @@ def _card(i, c):
     place = f'<div style="font-size:15px;color:#555;margin-top:2px;"><b>Location:</b> {e(blurb)}</div>' if blurb else ""
     return (
         '<div style="border:1px solid #ccc;border-radius:12px;padding:16px 18px;margin:0 0 16px 0;max-width:640px;">'
-        f'<div style="font-size:15px;color:#777;">#{i} &middot; {e(c["city"])}</div>'
+        f'<div style="font-size:15px;color:#777;">#{i} &middot; <b>{e(type_label(c))}</b> &middot; {e(c["city"])}</div>'
         f'<div style="font-size:22px;font-weight:700;"><a href="{e(c["url"])}">{e(c["address"])}</a></div>'
         f'<div style="font-size:17px;margin:2px 0 12px 0;">${c["price"]:,.0f} &middot; {c["beds"]:.0f} bd &middot; {c["sqft"]:,.0f} sqft &middot; built {c["year_built"]} '
         f'&middot; listed {days_listed(c["list_date"])}d{e(cut_text(c))}</div>{metrics}{place}{nearby_html}{flags}</div>')
@@ -157,28 +159,60 @@ def _requested_html(requested, cfg):
             + '<p style="font-size:15px;color:#555;max-width:700px;">To change any of these numbers, open the attached deal-explorer.html in a browser.</p>')
 
 
-def render_html(shortlist, funnel, cfg, review_text=None, requested=()):
+PIN_BLUE, PIN_ORANGE = (31, 94, 168), (214, 90, 0)
+
+
+def map_pins(shortlist, requested):
+    """[(number, home, requested)]: the shortlist numbered by rank like its cards, then requested homes not on it. Homes without a location are skipped."""
+    on_list = {c.get("property_id") for c in shortlist}
+    homes = [(c, False) for c in shortlist] + [(c, True) for c in requested if c.get("property_id") not in on_list]
+    return [(n, c, req) for n, (c, req) in enumerate(homes, 1) if c.get("lat") and c.get("lon")]
+
+
+STREET_WORDS = re.compile(r"^[\d\-\s]+|\b(N|S|E|W|Ave|Avenue|St|Street|Rd|Road|Dr|Drive|Way|Ln|Lane|Blvd|Ct|Pl|Ter|Unit\b.*)\b\.?", re.I)
+
+
+def short_street(address):
+    """'1839 Realty Ave' -> 'Realty', '16 E Meyers St' -> 'Meyers': the word a reader recognises on the map."""
+    return " ".join(STREET_WORDS.sub("", address).split()) or address
+
+
+def pin_label(n, c):
+    return f"{n}: {short_street(c['address'])}"
+
+
+def map_html(pins, src):
+    """The map image plus a numbered key, so readers who do not know the neighborhoods can place each home."""
+    from src.staticmap import CREDIT
+    e = html.escape
+    key = "".join(f'<div><b style="color:#{"%02x%02x%02x" % (PIN_ORANGE if req else PIN_BLUE)};">{n}</b> {e(c["address"])} &middot; {e(type_label(c))} &middot; '
+                  f'{e(c["city"])}{" (requested)" if req else ""}</div>' for n, c, req in pins)
+    return (f'<h3>Where they are</h3><img src="{src}" alt="Map of the homes" style="width:100%;max-width:640px;height:auto;border-radius:8px;display:block;">'
+            f'<div style="font-size:12px;color:#888;margin:2px 0 8px 0;">{CREDIT}</div><div style="font-size:15px;line-height:1.6;max-width:700px;">{key}</div>')
+
+
+def render_html(shortlist, funnel, cfg, review_text=None, requested=(), map_src=None):
     """Email body: one large card per home. Cards wrap to any screen width, unlike a wide table, which Gmail's phone app shrinks to fit.
-    Homes the operator asked about get a line-by-line cash flow first."""
+    Homes the operator asked about get a line-by-line cash flow first. `map_src` (e.g. "cid:map.png") adds a map with numbered pins."""
     cards = "".join(_card(i, c) for i, c in enumerate(shortlist, 1))
     return (
         '<div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;font-size:17px;color:#222;">'
         f'<h2>Deal screen, {datetime.date.today().isoformat()}</h2>'
         + _legend(funnel, cfg, " The full comparison table is attached (open it in a browser to scroll sideways), and so is deal-explorer.html, "
                   "where you can pick any home and drag its rent, price, rate, tax and other assumptions.")
-        + _requested_html(requested, cfg) + cards + _review_html(review_text) + "</div>")
+        + (map_html(map_pins(shortlist, requested), map_src) if map_src else "") + _requested_html(requested, cfg) + cards + _review_html(review_text) + "</div>")
 
 
 def render_table_page(shortlist, funnel, cfg, review_text=None):
     """Standalone HTML page with the wide comparison table, meant to be opened in a browser (attachment)."""
     e = html.escape
     cell = "padding:10px 14px;border-bottom:1px solid #ddd;vertical-align:top;white-space:nowrap;"
-    columns = ("#", "Home", "City", "Price", "Bd", "Sqft", "Built", "Est. rent", "Rent p25-p75", "Cash-on-cash", "Cash flow", "Cap rate",
+    columns = ("#", "Home", "Type", "City", "Price", "Bd", "Sqft", "Built", "Est. rent", "Rent p25-p75", "Cash-on-cash", "Cash flow", "Cap rate",
                "Worst case", "Zero cash-flow price", "vs list", "HOA", "Tax %", "Property tax /mo", "Insurance /mo", "Tax source", "Listed", "Price cut", "Flags", "Location", "Same neighborhood")
     head = "".join(f'<th style="{cell}text-align:left;background:#f3f3f3;position:sticky;top:0;">{h}</th>' for h in columns)
     rows = []
     for i, c in enumerate(shortlist, 1):
-        values = (i, f'<a href="{e(c["url"])}">{e(c["address"])}</a>', e(c["city"]), f'${c["price"]:,.0f}', f'{c["beds"]:.0f}', f'{c["sqft"]:,.0f}',
+        values = (i, f'<a href="{e(c["url"])}">{e(c["address"])}</a>', type_label(c), e(c["city"]), f'${c["price"]:,.0f}', f'{c["beds"]:.0f}', f'{c["sqft"]:,.0f}',
                   c["year_built"], f'${c["estimated_monthly_rent"]:,.0f}', f'{c["rent_low"]:,}-{c["rent_high"]:,}', f'{c["cash_on_cash_pct"]:+.1f}%',
                   money(c["monthly_cash_flow"]), f'{c["cap_rate_pct"]:.1f}%', money(c["stress_cash_flow"]), f'${c["breakeven_price"]:,.0f}',
                   f'{-c["discount_needed_pct"]:+.0f}%', f'${c["hoa_monthly"]:.0f}', f'{c["tax_rate_pct"]:.2f}', tax_metric(c)[0], insurance_metric(c)[0], e(c["tax_source"]),
@@ -190,5 +224,5 @@ def render_table_page(shortlist, funnel, cfg, review_text=None):
         f'<title>Deal screen {datetime.date.today().isoformat()}</title></head>'
         '<body style="font-family:-apple-system,Segoe UI,Arial,sans-serif;font-size:16px;color:#222;margin:16px;">'
         f'<h2>Deal screen, {datetime.date.today().isoformat()}</h2>{_legend(funnel, cfg)}'
-        f'<div style="overflow-x:auto;"><table style="border-collapse:collapse;font-size:16px;min-width:3100px;"><tr>{head}</tr>{"".join(rows)}</table></div>'
+        f'<div style="overflow-x:auto;"><table style="border-collapse:collapse;font-size:16px;min-width:3250px;"><tr>{head}</tr>{"".join(rows)}</table></div>'
         f'{_review_html(review_text)}</body></html>')

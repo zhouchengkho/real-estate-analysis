@@ -1,12 +1,14 @@
-"""Fetch hospitals, supermarkets, freeways, freeway ramps and town centers around the corridor from OpenStreetMap (free, no key).
+"""Fetch hospitals, supermarkets, freeways, freeway ramps and town centers around a market from OpenStreetMap (free, no key).
 
-Writes cache/osm_poi.json. OpenStreetMap data is (c) OpenStreetMap contributors, ODbL. The public Overpass server is busy and
+Writes the config's `poi_file` (default cache/osm_poi.json, the Dallas corridor), covering the homes in that config's cached sale searches. OpenStreetMap data is (c) OpenStreetMap contributors, ODbL. The public Overpass server is busy and
 flaky, so each query retries with backoff. These features change slowly: refetch only every few months.
 
-Run: python3 -I tools/fetch_poi.py
+Run: python3 -I tools/fetch_poi.py --config config_pittsburgh.json   (after one pipeline run, so sale searches are cached)
 """
+import argparse
 import glob
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -14,13 +16,16 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "cache" / "osm_poi.json"
 SERVERS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
 
 
-def corridor_bbox(pad=0.06):
+def corridor_bbox(cfg, pad=0.06):
     lats, lons = [], []
-    for path in glob.glob(str(ROOT / "cache" / "sale_*.json")):
+    slugs = [re.sub(r"[^a-z0-9]+", "_", city.lower()).strip("_") for city in cfg["cities"]]
+    paths = [p for s in slugs for p in glob.glob(str(ROOT / "cache" / f"sale_*_{s}_p*.json"))]
+    if not paths:
+        raise SystemExit("No cached sale searches for this config's cities: run the pipeline once first")
+    for path in paths:
         for r in json.load(open(path)).get("searchResults", []):
             a = r.get("address") or {}
             if a.get("latitude"):
@@ -49,7 +54,11 @@ def point(e):
 
 
 def main():
-    bbox = corridor_bbox()
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--config", default=str(ROOT / "config.json"))
+    cfg = json.loads(Path(p.parse_args().config).read_text())
+    OUT = ROOT / cfg.get("poi_file", "cache/osm_poi.json")
+    bbox = corridor_bbox(cfg)
     print("bbox", bbox)
     poi = json.loads(OUT.read_text()) if OUT.exists() and json.loads(OUT.read_text()).get("bbox") == bbox else {}
     poi.update({"source": "OpenStreetMap contributors (ODbL)", "bbox": bbox, "fetched": time.strftime("%Y-%m-%d")})

@@ -100,7 +100,7 @@ class TestTablePage(unittest.TestCase):
     def test_wide_table_scrolls_and_has_extra_columns(self):
         out = render_table_page([HOME], "f", CFG)
         self.assertIn("overflow-x:auto", out)
-        self.assertIn("min-width:3100px", out)
+        self.assertIn("min-width:3250px", out)
         for header in ("Built", "Tax %", "Tax source", "Price cut", "Worst case"):
             self.assertIn(f">{header}</th>", out)
         self.assertLess(out.index(">Cash flow</th>"), out.index(">Cap rate</th>"))
